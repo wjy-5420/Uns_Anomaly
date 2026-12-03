@@ -1,0 +1,46 @@
+{
+  "version": "7.11.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "outer",
+      "points": [
+        [
+          591.8428530701474,
+          482.84192579223674
+        ],
+        [
+          230.2528735632184,
+          695.9080459770115
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    },
+    {
+      "label": "hole",
+      "points": [
+        [
+          591.7178945135207,
+          486.9448624402366
+        ],
+        [
+          470.0689655172414,
+          591.448275862069
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "circle",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "mint_0004_OK_C1_20230908132012.jpg",
+  "imageData": null,
+  "imageHeight": 1024,
+  "imageWidth": 1024
+}
