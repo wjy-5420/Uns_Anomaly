@@ -38,8 +38,24 @@ def run(args):
         filtered = delta-cv2.GaussianBlur(delta,(0,0),3)
         strong = (np.abs(filtered)>=12)&mask
         morphology_record = None
+        dominant_fraction = None
+        curve_rms = None
         if strong.sum()>=8:
-            morphology_record=morphology(strong,generated)
+            # Join nearby relief pixels without counting the added bridge as change.
+            connected = cv2.dilate(strong.astype(np.uint8),np.ones((5,5),np.uint8))
+            _,labels = cv2.connectedComponents(connected)
+            sizes = np.bincount(labels[strong])
+            sizes[0] = 0
+            dominant = strong & (labels==sizes.argmax())
+            dominant_fraction = float(dominant.sum()/strong.sum())
+            if dominant.sum()>=8:
+                morphology_record=morphology(dominant,generated)
+                path=np.array([np.nan if y is None else y for y in morphology_record['path_minor_offsets_px']])
+                sample=np.arange(len(path))
+                keep=np.isfinite(path)
+                if keep.sum()>=4:
+                    slope,offset=np.polyfit(sample[keep],path[keep],1)
+                    curve_rms=float(np.sqrt(np.mean((path[keep]-(slope*sample[keep]+offset))**2)))
         # Mark weak edits rather than rewarding them for having a small FFT peak.
         y,x=np.nonzero(strong)
         texture = mask & ~(cv2.dilate(strong.astype(np.uint8),np.ones((7,7),np.uint8))>0)
@@ -52,7 +68,8 @@ def run(args):
                      'strong_pixels':int(strong.sum()),
                      'contrast_p95':float(np.percentile(np.abs(delta[mask]),95)),
                      'strong_extent_px':float(np.hypot(np.ptp(x),np.ptp(y))) if x.size else 0.,
-                     'strong_morphology':morphology_record,
+                     'dominant_relief_morphology':morphology_record,
+                     'dominant_relief_fraction':dominant_fraction,'curvature_rms_proxy_px':curve_rms,
                      'adjacent_texture_correlation':float((p-p.mean())@(q-q.mean())/factor) if factor>0 else None})
     evaluation = [r for r in run_report['reference'] if r['split']=='evaluation']
     fields = ('major_extent_px','mean_width_proxy_px','width_std_px','signed_contrast',
