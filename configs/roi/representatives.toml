@@ -1,0 +1,184 @@
+[[roi]]
+item = "mint"
+view = "C1"
+representative_id = "mint/OK/S0002/20230908131600"
+image = "mint/OK/S0002/mint_0002_OK_C1_20230908131600.jpg"
+image_sha256 = "cfe5851faeb797e2d01761ddb54a9cf8bb6d5fbc7039fc7b3f132c56d815fadc"
+width = 1024
+height = 1024
+mask = "masks/mint-C1.png"
+excluded_mask = "masks/mint-C1-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "mint"
+view = "C2"
+representative_id = "mint/OK/S0002/20230908131600"
+image = "mint/OK/S0002/mint_0002_OK_C2_20230908131600.jpg"
+image_sha256 = "3d97ec7503b18d92fd21a057767e1088ba34fd6e1a182338f43f9ad1006a56d5"
+width = 1024
+height = 1024
+mask = "masks/mint-C2.png"
+excluded_mask = "masks/mint-C2-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "mint"
+view = "C3"
+representative_id = "mint/OK/S0002/20230908131600"
+image = "mint/OK/S0002/mint_0002_OK_C3_20230908131600.jpg"
+image_sha256 = "dfc011f0a96e69cb2e05a651d7389b4ee5bc2b5bb194c0ff48e70e49afe19c95"
+width = 1024
+height = 1024
+mask = "masks/mint-C3.png"
+excluded_mask = "masks/mint-C3-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "mint"
+view = "C4"
+representative_id = "mint/OK/S0002/20230908131600"
+image = "mint/OK/S0002/mint_0002_OK_C4_20230908131600.jpg"
+image_sha256 = "3be58a388a1b71aa0cc83527208242da2855c2c9f5de17ab1441afe3b39df182"
+width = 1024
+height = 1024
+mask = "masks/mint-C4.png"
+excluded_mask = "masks/mint-C4-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "mint"
+view = "C5"
+representative_id = "mint/OK/S0002/20230908131600"
+image = "mint/OK/S0002/mint_0002_OK_C5_20230908131600.jpg"
+image_sha256 = "789a59f71dc00936043415c851f7ffd83bcdb75b992cc1b8bd9a264b877860a0"
+width = 1024
+height = 1024
+mask = "masks/mint-C5.png"
+excluded_mask = "masks/mint-C5-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "end_cap"
+view = "C1"
+representative_id = "end_cap/OK/S0001/20231009173002"
+image = "end_cap/OK/S0001/end_cap_0001_OK_C1_20231009173002.jpg"
+image_sha256 = "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c"
+width = 1024
+height = 1024
+mask = "masks/end_cap-C1.png"
+excluded_mask = "masks/end_cap-C1-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "end_cap"
+view = "C2"
+representative_id = "end_cap/OK/S0001/20231009173002"
+image = "end_cap/OK/S0001/end_cap_0001_OK_C2_20231009173002.jpg"
+image_sha256 = "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec"
+width = 1024
+height = 1024
+mask = "masks/end_cap-C2.png"
+excluded_mask = "masks/end_cap-C2-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "end_cap"
+view = "C3"
+representative_id = "end_cap/OK/S0001/20231009173002"
+image = "end_cap/OK/S0001/end_cap_0001_OK_C3_20231009173002.jpg"
+image_sha256 = "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966"
+width = 1024
+height = 1024
+mask = "masks/end_cap-C3.png"
+excluded_mask = "masks/end_cap-C3-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "end_cap"
+view = "C4"
+representative_id = "end_cap/OK/S0001/20231009173002"
+image = "end_cap/OK/S0001/end_cap_0001_OK_C4_20231009173002.jpg"
+image_sha256 = "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180"
+width = 1024
+height = 1024
+mask = "masks/end_cap-C4.png"
+excluded_mask = "masks/end_cap-C4-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[roi]]
+item = "end_cap"
+view = "C5"
+representative_id = "end_cap/OK/S0001/20231009173002"
+image = "end_cap/OK/S0001/end_cap_0001_OK_C5_20231009173002.jpg"
+image_sha256 = "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be"
+width = 1024
+height = 1024
+mask = "masks/end_cap-C5.png"
+excluded_mask = "masks/end_cap-C5-excluded.png"
+version = "surface-v1"
+reviewed = true
+review_scope = "recorded representative image; agent visual review, not dataset-wide GT"
+
+[[alignment_review]]
+source_id = "mint/OK/S0003/20230908131935"
+view = "C1"
+image_sha256 = "2b8eaa009a9f459e2d942254691147a1dd765d6bf116a9145e8c3b8bc23323ef"
+mask_pixels_sha256 = "ff53accdbe3b3ee58c9284e8e5e70c9a7b91cb4ed554979f04d9e71714334b2d"
+representative_mask_sha256 = "1bbce35f5d65103cbb99cd444c421c29cd829c1e19f1b8a0eae23bbba15d8933"
+reviewer = "agent_visual_review_of_mint_S0003_C1_to_C5"
+rationale = "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+
+[[alignment_review]]
+source_id = "mint/OK/S0003/20230908131935"
+view = "C2"
+image_sha256 = "50d4c98479c5829b61bf9b2a9c8827171f55ed299afe674502fc276674df4752"
+mask_pixels_sha256 = "5cdaf769b2335eb56aca0c41dff85a7d9031b01c551a4ceb0c3c9ecb30531ea5"
+representative_mask_sha256 = "2ecbd095bfbe20e63407ffed33fcb7cdc5d0aa3c233b0e13f36dbefc2231c2ad"
+reviewer = "agent_visual_review_of_mint_S0003_C1_to_C5"
+rationale = "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+
+[[alignment_review]]
+source_id = "mint/OK/S0003/20230908131935"
+view = "C3"
+image_sha256 = "5633b5fe91e123ae5f994c62f4ab43f3126c590e082e1f6bd8cb03c9c1ca3cce"
+mask_pixels_sha256 = "6fc2e4da68258c8367fa0742706676e6d1d9a30336a904c4e206c275ec424f2e"
+representative_mask_sha256 = "1ed8ceed32686bbbedc0bc79508964d1f48de39a7165af8eeb0d6f98d0054839"
+reviewer = "agent_visual_review_of_mint_S0003_C1_to_C5"
+rationale = "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+
+[[alignment_review]]
+source_id = "mint/OK/S0003/20230908131935"
+view = "C4"
+image_sha256 = "5e518138d2e4a8f0dfe65fd58f147f8444e38eaeba3374b82c368f958e0a1953"
+mask_pixels_sha256 = "907448b320227346828f1954aea520daecf284f9b5b0fe7ee03eddff81e08de7"
+representative_mask_sha256 = "41a155e03c9809e1efb63d01e9e41d147d3e2ff8c86a3278e3f12ec45729c867"
+reviewer = "agent_visual_review_of_mint_S0003_C1_to_C5"
+rationale = "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+
+[[alignment_review]]
+source_id = "mint/OK/S0003/20230908131935"
+view = "C5"
+image_sha256 = "9d6239370a4de1c38fd7826f30fba6140580c1cb9e9c774808941c74f7544097"
+mask_pixels_sha256 = "017322422f9bb0c5fb88934c36b3cb538f1bd3820e88ac0c0ed1c6a23c87cf42"
+representative_mask_sha256 = "a76bbb32514370744998b0610b92d92e631a97c68934fe201f0ad473a500b439"
+reviewer = "agent_visual_review_of_mint_S0003_C1_to_C5"
+rationale = "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
