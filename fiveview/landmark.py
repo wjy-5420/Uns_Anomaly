@@ -181,6 +181,8 @@ def run_landmark(args):
         raise ValueError('Select a multiple-of-64 inference size and a nonempty denoising schedule')
     if args.radius < 2:
         raise ValueError('Landmark radius must be at least two pixels')
+    if args.pair_cache and args.vggt_source:
+        raise ValueError('Use a verified pair cache or infer pair VGGT, not both')
     if args.projection_review:
         raise ValueError('Full-surface review is separate from landmark transfer')
     if bool(args.mast3r_source) != bool(args.mast3r_weights) or bool(args.vggt_source) != bool(args.vggt_weights):
@@ -231,6 +233,24 @@ def run_landmark(args):
             models['landmark_vggt'] = model_identity(args.vggt_source, args.vggt_weights)
     pair_seconds = monotonic()-phase_started
     phase_started = monotonic()
+    if args.pair_cache:
+        cached = json.loads((args.pair_cache/'manifest.json').read_text())
+        views = {row['view']:row['image_sha256'] for row in cached['views']}
+        if (not cached['input_hashes_verified'] or views != image_hashes
+                or cached['source_id'] != args.source_id
+                or (cached['anchor_view'],cached['target_view']) != (VIEWS[anchor],VIEWS[target])
+                or cached['target_rotation_ccw_turns'] != turns):
+            raise ValueError('Pair cache does not match verified images, pair and rotation')
+        loaded=[]
+        for view in (VIEWS[anchor],VIEWS[target]):
+            path=args.pair_cache/f'{view}-pair-camera.npz'
+            expected=cached.get('pair_camera_sha256',{}).get(view)
+            if expected and file_sha(path) != expected:
+                raise ValueError('Cached pair camera checksum differs')
+            with np.load(path,allow_pickle=False) as data:
+                loaded.append(Camera(*(data[name] for name in ('extrinsic','intrinsic','depth','confidence'))))
+        anchor_camera,target_camera=loaded
+        models['landmark_vggt']=cached['models']['landmark_vggt']
     validate_cameras((anchor_camera, target_camera), (images[anchor], images[target]))
     pair_camera_inputs = (anchor_camera, target_camera)
     refinement = {'accepted': False, 'reason': 'not_requested'}
@@ -238,7 +258,7 @@ def run_landmark(args):
         candidates = roi_matches(matches, rois[anchor], rois[target])
         outside = np.linalg.norm(candidates.first_xy - center, axis=1) > 64
         distant = Correspondence(candidates.first_xy[outside], candidates.second_xy[outside])
-        if turns and args.vggt_source:
+        if turns and (args.vggt_source or args.pair_cache):
             # OpenCV PnP requires conventional intrinsics. Fit in the model's
             # rotated raster, then restore original pixel coordinates for checks.
             affine = rotation_affine(images[target].shape[:2], turns)
@@ -261,17 +281,20 @@ def run_landmark(args):
     masks[anchor], masks[target] = base, proposed
     output.mkdir(parents=True)
     np.savez_compressed(output/'local-matches.npz', **points)
-    if args.vggt_source:
+    pair_hashes = {}
+    if args.vggt_source or args.pair_cache:
         for view, camera in zip((VIEWS[anchor], VIEWS[target]), pair_camera_inputs, strict=True):
             np.savez_compressed(output/f'{view}-pair-camera.npz',
                                 extrinsic=camera.extrinsic, intrinsic=camera.intrinsic,
                                 depth=camera.depth, confidence=camera.confidence)
+            pair_hashes[view] = file_sha(output/f'{view}-pair-camera.npz')
 
     report = dict(mode='landmark_based_partial_generation', source_id=product.source_id,
                   defect_id=args.defect_id, defect_code=args.defect_code, anchor_view=VIEWS[anchor],
                   anchor_xy=center.tolist(), target_view=VIEWS[target], radius_px=args.radius,
                   plan_sha256=file_sha(args.landmark_plan), registration_sha256=file_sha(args.registration/'probe.json'),
                   roi_config_sha256=file_sha(args.roi_config), input_hashes_verified=verified,
+                  pair_camera_sha256=pair_hashes,
                   models=models, feature_rationale=plan['feature_rationale'], target_rotation_ccw_turns=turns,
                   prompt=args.prompt, normal_prompt=args.normal_prompt, seed=args.seed, size=args.size,
                   steps=args.steps, edit_fraction=args.edit_fraction, local_correspondences='local-matches.npz',

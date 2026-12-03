@@ -66,3 +66,21 @@ def discover_pair(first,second,dense=None,cameras=None,rois=None,radius=16,limit
     if any(c['numeric_pass'] for c in result['candidates']):
         result['reason']='Numerical candidate requires surface identity and visibility review'
     return result
+
+
+def endcap_candidate_roi(image):
+    """Conservative rim proposal for inspection without a reviewed instance ROI."""
+    from scipy.ndimage import binary_fill_holes
+    gray=cv2.cvtColor(image,cv2.COLOR_RGB2GRAY)
+    _, mask=cv2.threshold(gray,0,255,cv2.THRESH_BINARY_INV|cv2.THRESH_OTSU)
+    count,labels,stats,_=cv2.connectedComponentsWithStats(mask)
+    if count<2:
+        raise ValueError('No end_cap component')
+    selected=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
+    outer=binary_fill_holes(labels==selected)
+    x,y,w,h,area=stats[selected]
+    if x<8 or y<8 or x+w>gray.shape[1]-8 or y+h>gray.shape[0]-8:
+        raise ValueError('End cap silhouette touches frame boundary')
+    inner=cv2.erode(outer.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(31,31))).astype(bool)
+    inner[round(y+.04*h):round(y+.83*h),round(x+.25*w):round(x+.83*w)]=False
+    return inner

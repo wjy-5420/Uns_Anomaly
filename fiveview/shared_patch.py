@@ -86,6 +86,25 @@ def canonical_metrics(source, edited, target, target_edit, source_mask, target_m
     va,vb=a[usable],b[usable]
     va=va-va.mean();vb=vb-vb.mean()
     denom=np.linalg.norm(va)*np.linalg.norm(vb)
+    def shape(mask):
+        y, x = np.nonzero(mask)
+        if len(x) < 3:
+            return None
+        xy = np.c_[x, y].astype(float)
+        center = xy.mean(axis=0)
+        _, axes = np.linalg.eigh(np.cov(xy.T))
+        direction = float(np.degrees(np.arctan2(axes[1,-1],axes[0,-1])) % 180)
+        components = cv2.connectedComponents(mask.astype(np.uint8))[0]-1
+        return {'center_xy':center.tolist(),'direction_deg':direction,'components':components}
+
+    a_shape,b_shape=shape(a_set),shape(b_set)
+    displacement=direction_delta=None
+    if a_shape is not None and b_shape is not None:
+        displacement=float(np.linalg.norm(np.subtract(a_shape['center_xy'],b_shape['center_xy'])))
+        angle=abs(a_shape['direction_deg']-b_shape['direction_deg'])
+        direction_delta=min(angle,180-angle)
     return {'common_pixels':int(usable.sum()),'strong_relief_iou':float((a_set&b_set).sum()/union) if union else None,
             'highpass_correlation':float(va@vb/denom) if denom else None,
-            'reference_strong_pixels':int(a_set.sum()),'target_strong_pixels':int(b_set.sum())}
+            'reference_strong_pixels':int(a_set.sum()),'target_strong_pixels':int(b_set.sum()),
+            'reference_shape':a_shape,'target_shape':b_shape,
+            'center_displacement_px':displacement,'axis_displacement_deg':direction_delta}

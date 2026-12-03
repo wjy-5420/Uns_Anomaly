@@ -41,3 +41,30 @@ class QualityTests(unittest.TestCase):
         states['C3']=ViewState.OCCLUDED_VERIFIED
         self.assertFalse(product_eligible(states,False,True))
         self.assertTrue(product_eligible(states,True,True))
+
+    def test_checkpoint_is_preserved_when_memory_fails_and_lock_is_released(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from fiveview.experiment import experiment_lock, resumable_run
+        from fiveview.output import write_json
+
+        with TemporaryDirectory() as folder:
+            root=Path(folder)
+            args=SimpleNamespace(output=root/'output',data=root/'raw')
+
+            @resumable_run
+            def once(config):
+                write_json(config.output/'manifest.json', {'completed':['C2']})
+                raise MemoryError('test allocation failure')
+
+            with self.assertRaises(MemoryError):
+                once(args)
+            with experiment_lock(args.output):
+                with self.assertRaisesRegex(RuntimeError,'already running'):
+                    once(args)
+            self.assertEqual(json.loads((args.output/'manifest.json').read_text())['completed'],['C2'])
+            failure=json.loads(next(args.output.glob('failure-*.json')).read_text())
+            self.assertEqual(failure['state'],'RESOURCE_BLOCKED')
+            self.assertTrue(failure['resumable'])

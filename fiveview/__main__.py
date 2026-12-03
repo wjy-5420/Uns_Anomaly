@@ -326,6 +326,7 @@ def main():
     surface.add_argument('--mast3r-weights', type=Path)
     surface.add_argument('--vggt-source', type=Path)
     surface.add_argument('--vggt-weights', type=Path)
+    surface.add_argument('--pair-cache', type=Path, help='Reuse pair cameras for the same verified images')
     args = parser.parse_args()
     try:
         if args.command == "probe":

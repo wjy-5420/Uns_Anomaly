@@ -11,12 +11,14 @@ import torch
 
 from fiveview.anomalyany_cpu import AnomalyAnyCPU, native_region
 from fiveview.mint_roi import clip_defect, debris_guide, mint_masks, stress_mask
+from fiveview.experiment import resumable_run
 from fiveview.output import png, write_json
 from fiveview.preview import severe_guide, token_index
 from fiveview.roi import ROIRegistry, file_sha, overlay, product_input
 from fiveview.surface import validate_surface_edit
 
 
+@resumable_run
 def run(args):
     torch.set_num_threads(4)
     output = args.output.resolve()

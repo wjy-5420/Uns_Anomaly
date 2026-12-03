@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 import torch
 
 from fiveview.anomalyany_cpu import AnomalyAnyCPU, native_region
+from fiveview.experiment import resumable_run
 from fiveview.output import png, write_json
 from fiveview.preview import severe_guide, token_index
 from fiveview.roi import file_sha, product_input
@@ -43,6 +44,7 @@ def references(root):
     return observations
 
 
+@resumable_run
 def run(args):
     torch.set_num_threads(4)
     output=args.output.resolve()
@@ -91,6 +93,8 @@ def run(args):
                     condition=np.rint(.75*source.astype(float)+.25*guide).astype(np.uint8)
                 elif variant in ('E6','E7','E8'):
                     condition=scratch_guide(source,mask,seed,typical if variant=='E7' else None)
+                if condition is not None:
+                    condition = np.where(mask[...,None],condition,source)
                 if editor is None:
                     start=monotonic()
                     editor=AnomalyAnyCPU(args.models/'third_party/anomalyany',
