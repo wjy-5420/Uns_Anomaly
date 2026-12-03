@@ -1,6 +1,7 @@
 """Severe, independent-view AnomalyAny previews, separate from dataset export."""
 from collections import Counter
 from contextlib import redirect_stdout
+import hashlib
 from pathlib import Path
 import sys
 import json
@@ -15,6 +16,7 @@ from .data import inventory, load_product
 from .diagnostics import model_identity
 from .output import png, write_json
 from .split import stable_seed
+from .scratch import adaptive_scratch_surface, narrow_scratch_guide, preserve_scratch_surface, scratch_calibration
 
 TYPES = {
     "HS": ("scratch", "scratches"), "ZW": ("stain", "stain"),
@@ -148,7 +150,21 @@ def _run_preview(args):
         raise FileExistsError(f"Output already exists: {output}")
     if resume and not (output / "run.json").is_file():
         raise ValueError("Resume requires an existing preview run.json")
+    policy = getattr(args, "eraser_hs_policy", "legacy")
+    if policy not in ("legacy", "narrow", "preserve", "adaptive"):
+        raise ValueError("Unknown eraser HS policy")
+    calibration = None
+    if policy != "legacy":
+        calibration_path = getattr(args, "eraser_hs_calibration", None)
+        if calibration_path is None:
+            raise ValueError("Nonlegacy HS policy requires a calibration manifest")
+        raw = Path(calibration_path).read_bytes()
+        typical, cap = scratch_calibration(json.loads(raw)["reference"])
+        calibration = hashlib.sha256(raw).hexdigest()
     previous = json.loads((output / "run.json").read_text(encoding="utf-8")) if resume else {}
+    if resume and (previous.get("eraser_hs_policy", "legacy") != policy
+                   or previous.get("eraser_hs_calibration_sha256") != calibration):
+        raise ValueError("Resume HS policy/calibration differs")
     foreground_policy = getattr(args, "foreground_policy", None) or previous.get(
         "foreground_policy", "dark" if resume else "border")
     print("Scanning normal product sets...", file=sys.stderr, flush=True)
@@ -167,6 +183,7 @@ def _run_preview(args):
               "checkpoint": model_identity(args.source, args.weights),
               "clip_weights_sha256": model_identity(args.source, args.clip_weights)["weights_sha256"],
               "products": [], "generated_images": 0}
+    report.update(eraser_hs_policy=policy, eraser_hs_calibration_sha256=calibration)
     saved = {}
     if resume:
         for key in ("mode", "source_root", "size", "crop_size", "steps", "edit_fraction", "seed",
@@ -218,12 +235,16 @@ def _run_preview(args):
         for capture, image in zip(product.captures, images, strict=True):
             seed = stable_seed(args.seed, product.source_id, capture.view)
             mask, guide, bounds = severe_guide(image, code, seed, args.crop_size, foreground_policy)
+            hs_policy = policy if product.item == "eraser" and code == "HS" else "legacy"
+            if hs_policy != "legacy":
+                mask, guide = narrow_scratch_guide(image, mask, seed, typical)
             left, top, right, bottom = bounds
             region = np.s_[top:bottom, left:right]
             base = Path(product.item) / capture.view
             if capture.view in existing_rows:
                 row = existing_rows[capture.view]
-                if (row["image"] != (base / "image.png").as_posix() or row["seed"] != seed
+                if (row.get("eraser_hs_policy", "legacy") != hs_policy
+                        or row["image"] != (base / "image.png").as_posix() or row["seed"] != seed
                         or row["region_xyxy"] != list(bounds)):
                     raise ValueError("Saved preview coordinates or seed changed")
                 with Image.open(output / base / "image.png") as raster:
@@ -245,13 +266,17 @@ def _run_preview(args):
                     guide_image=guide[region])
             edited = image.copy()
             edited[region] = edited_region
+            if hs_policy == "adaptive":
+                edited, _ = adaptive_scratch_surface(image, edited, guide, mask, luminance_cap=cap)
+            elif hs_policy == "preserve":
+                edited, _ = preserve_scratch_surface(image, edited, guide, mask, luminance_cap=cap)
             delta = np.max(np.abs(edited.astype(np.int16) - image.astype(np.int16)), axis=2)
             if not (delta >= 2).any() or np.any(delta[~mask]):
                 raise ValueError(f"Preview pixel support check failed: {product.item}/{capture.view}")
             png(output / base / "image.png", edited)
             png(output / base / "guidance-mask.png", mask.astype(np.uint8) * 255)
             png(output / base / "guide.png", guide)
-            row = {"view": capture.view, "image": (base / "image.png").as_posix(),
+            row = {"view": capture.view, "eraser_hs_policy": hs_policy, "image": (base / "image.png").as_posix(),
                    "guidance_mask": (base / "guidance-mask.png").as_posix(),
                    "guide_image": (base / "guide.png").as_posix(),
                    "width": int(image.shape[1]), "height": int(image.shape[0]),

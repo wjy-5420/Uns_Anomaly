@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import resource
+import shutil
 from time import monotonic
 
 import cv2
@@ -15,7 +16,7 @@ from fiveview.experiment import resumable_run
 from fiveview.output import png, write_json
 from fiveview.preview import severe_guide, token_index
 from fiveview.roi import file_sha, product_input
-from fiveview.scratch import morphology, repeat_metrics, scratch_guide
+from fiveview.scratch import morphology, narrow_scratch_guide, repeat_metrics, scratch_calibration, scratch_guide
 from fiveview.surface import validate_surface_edit
 
 
@@ -54,25 +55,33 @@ def run(args):
     refs=references(args.data)
     if not refs or not any(r['split']=='evaluation' for r in refs):
         raise ValueError('Real HS calibration and evaluation masks are required')
-    samples=[r for r in refs if r['split']=='calibration']
-    typical=sorted(samples,key=lambda r:r['major_extent_px'])[len(samples)//2]
+    typical, _ = scratch_calibration(refs)
     file=output/'manifest.json'
     config={'cases':args.cases,'experiments':args.experiments,'seeds':args.seeds,'models':str(args.models.resolve()),'execution':args.execution}
     state=json.loads(file.read_text()) if file.exists() else {'config':config,'reference':refs,'edits':{}}
     state['config'].setdefault('execution','reuse')
+    if args.baseline_on:
+        config['baseline_on']=args.baseline_on
     if state['config'] != config:
         raise ValueError('Resume configuration changed')
+    reused_runs=[]
+    for directory in args.reuse_from:
+        report=json.loads((directory/'manifest.json').read_text())
+        if report['reference']!=refs or report['config']['models']!=config['models']:
+            raise ValueError('Reference split or model directory differs in reused run')
+        reused_runs.append((directory,report['edits']))
     editor=None
     normal='a photo of an eraser'
     for case in args.cases:
         product,views=product_input(args.data,case)
         source=views[0]
         image_sha=file_sha(product.captures[0].image)
+        variants=list(dict.fromkeys([*args.experiments,*(['E0'] if case in args.baseline_on else [])]))
         for seed in args.seeds:
             baseline,guide,bounds=severe_guide(source,'HS',seed,256)
             left,top,right,bottom=bounds
             region=np.s_[top:bottom,left:right]
-            for variant in args.experiments:
+            for variant in variants:
                 key=f'{product.serial}-{seed}-{variant}'
                 folder=output/key
                 if key in state['edits']:
@@ -92,18 +101,39 @@ def run(args):
                     mask=mask & (((xx-x.mean())/(np.ptp(x)*.51))**2+((yy-y.mean())/(np.ptp(y)*.32))**2 <= 1)
                 elif variant=='E5':
                     condition=np.rint(.75*source.astype(float)+.25*guide).astype(np.uint8)
-                elif variant in ('E6','E7','E8','E9'):
-                    condition=scratch_guide(source,mask,seed,typical if variant in ('E7','E9') else None)
-                    if variant=='E9':
-                        # Keep the calibrated guide and crop. Limit the allowed edit to
-                        # the guide trace and a halo for the model's latent grid.
-                        trace=np.max(np.abs(condition.astype(np.int16)-source),axis=-1)>3
-                        halo=cv2.dilate(trace.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))>0
-                        mask=mask & halo
-                        if int(mask.sum())<64:
-                            raise ValueError('Narrow scratch support too small')
+                elif variant=='E9':
+                    mask,condition=narrow_scratch_guide(source,baseline,seed,typical)
+                elif variant in ('E6','E7','E8'):
+                    condition=scratch_guide(source,mask,seed,typical if variant=='E7' else None)
                 if condition is not None:
                     condition = np.where(mask[...,None],condition,source)
+                found=False
+                for reused_dir,records in reused_runs:
+                    old=records.get(key)
+                    if not old:
+                        continue
+                    old_folder=reused_dir/key
+                    if (old['case']!=case or old['source_sha256']!=image_sha or old['seed']!=seed
+                            or old['variant']!=variant or old['prompt']!=prompt
+                            or old['edit_fraction']!=edit_fraction):
+                        raise ValueError('Reused edit configuration differs')
+                    with Image.open(old_folder/'mask.png') as raster:
+                        saved_mask=np.asarray(raster.convert('L'))>0
+                    with Image.open(old_folder/'guide.png') as raster:
+                        saved_guide=np.asarray(raster.convert('RGB'))
+                    if (not np.array_equal(saved_mask,mask) or file_sha(old_folder/'mask.png')!=old['mask_sha256']
+                            or not np.array_equal(saved_guide,source if condition is None else condition)
+                            or file_sha(old_folder/'generated.png')!=old['generated_sha256']):
+                        raise ValueError('Reused mask, guide or output fails verification')
+                    folder.mkdir(parents=True,exist_ok=True)
+                    for name in ('generated.png','mask.png','guide.png','crop.png'):
+                        shutil.copyfile(old_folder/name,folder/name)
+                    state['edits'][key]={**old,'reused_from':str(old_folder.resolve())}
+                    write_json(file,state)
+                    found=True
+                    break
+                if found:
+                    continue
                 if editor is None:
                     start=monotonic()
                     editor=AnomalyAnyCPU(args.models/'third_party/anomalyany',
@@ -131,7 +161,6 @@ def run(args):
                 if args.execution=='reload':
                     del editor
                     editor=None
-            variants=args.experiments
             sheet=Image.new('RGB',(200*(len(variants)+1),220),'white');draw=ImageDraw.Draw(sheet)
             for i,v in enumerate(['source',*variants]):
                 crop=Image.fromarray(source[region]) if v=='source' else Image.open(output/f'{product.serial}-{seed}-{v}'/'crop.png')
@@ -146,5 +175,7 @@ if __name__=='__main__':
     parser.add_argument('--execution',choices=('reuse','reload'),default='reuse')
     parser.add_argument('--experiments',nargs='+',choices=[f'E{x}' for x in range(10)],required=True)
     parser.add_argument('--seeds',nargs='+',type=int,required=True)
+    parser.add_argument('--reuse-from',nargs='*',type=Path,default=[])
+    parser.add_argument('--baseline-on',nargs='*',default=[])
     parser.add_argument('--cases',nargs='+',required=True)
     run(parser.parse_args())

@@ -4,6 +4,23 @@ import numpy as np
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 
 
+def scratch_calibration(reference):
+    samples = [row for row in reference if row["split"] == "calibration"]
+    if not samples:
+        raise ValueError("No HS calibration samples")
+    for row in samples:
+        measurements = [row[key] for key in (
+            "major_extent_px", "mean_width_proxy_px", "direction_deg", "signed_contrast",
+        )]
+        offsets = row["path_minor_offsets_px"]
+        if (not np.isfinite(measurements).all() or min(measurements[:2]) <= 0
+                or not offsets or not np.isfinite([value for value in offsets if value is not None]).all()):
+            raise ValueError("Invalid HS calibration measurements")
+    typical = sorted(samples, key=lambda row: row["major_extent_px"])[len(samples) // 2]
+    cap = float(np.clip(2.5 * np.median([abs(row["signed_contrast"]) for row in samples]), 24, 52))
+    return typical, cap
+
+
 def morphology(mask, image):
     y, x = np.nonzero(mask)
     if len(x) < 8:
@@ -76,3 +93,60 @@ def repeat_metrics(signal, mask):
             'direction_peak_fraction':float(hist.max()/max(hist.sum(),1e-12)),
             'autocorr_7_24px_max':float(corr[lags].max(initial=0)/max(corr[0,0],1e-12)),
             'direction_histogram':(hist/max(hist.sum(),1e-12)).tolist()}
+
+
+def scratch_zones(source, guide, mask):
+    """Use the guide trace only to locate protection zones in the model output."""
+    if (source.ndim != 3 or source.shape[2] != 3 or source.shape != guide.shape
+            or source.shape[:2] != mask.shape or mask.dtype != bool or not mask.any()):
+        raise ValueError('Expected a nonempty aligned scratch mask and guide')
+    if np.any(guide[~mask] != source[~mask]):
+        raise ValueError('Scratch guide extends outside the allowed mask')
+    trace = np.max(np.abs(guide.astype(np.int16)-source), axis=-1) >= 6
+    if np.count_nonzero(trace) < 12:
+        raise ValueError('Scratch trace does not contain enough core pixels')
+    distance = distance_transform_edt(~trace)
+    core = mask & (distance <= 2)
+    return core, mask & ~core, ~mask, distance
+
+
+def preserve_scratch_surface(source, model_edit, guide, mask, *, luminance_cap):
+    """Feather the inferred scratch residual into the original textured surface."""
+    if (source.shape != model_edit.shape or source.dtype != np.uint8
+            or model_edit.dtype != np.uint8 or not np.isfinite(luminance_cap) or luminance_cap <= 0):
+        raise ValueError('Model edit and original must be aligned uint8 RGB rasters')
+    _, _, _, distance = scratch_zones(source, guide, mask)
+    if np.any(model_edit[~mask] != source[~mask]):
+        raise ValueError('Model edit extends outside the allowed mask')
+    alpha = np.clip((7. - distance) / 5., 0., 1.) * mask
+    alpha = alpha * alpha * (3. - 2. * alpha)
+    rgb_residual = model_edit.astype(np.float32) - source
+    luminance = cv2.cvtColor(rgb_residual, cv2.COLOR_RGB2GRAY)
+    # Transfer the model's lightness change without copying the input guide.
+    bounded = luminance_cap * np.tanh(luminance / luminance_cap)
+    composed = np.rint(np.clip(source.astype(float) + (bounded * alpha)[..., None], 0, 255)).astype(np.uint8)
+    return composed, alpha
+
+
+def narrow_scratch_guide(source, baseline, seed, stats):
+    guide = scratch_guide(source, baseline, seed, stats)
+    trace = np.max(np.abs(guide.astype(np.int16) - source), axis=-1) > 3
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))
+    halo = cv2.dilate(trace.astype(np.uint8), kernel) > 0
+    mask = baseline & halo
+    if mask.sum() < 64:
+        raise ValueError('Narrow scratch support too small')
+    return mask, np.where(mask[..., None], guide, source)
+
+
+def adaptive_scratch_surface(source, model_edit, guide, mask, *, luminance_cap):
+    """Retain exact model RGB in the core and blend into the protected surface."""
+    protected, alpha = preserve_scratch_surface(
+        source, model_edit, guide, mask, luminance_cap=luminance_cap)
+    core, _, _, distance = scratch_zones(source, guide, mask)
+    weight = np.clip((5. - distance) / 3., 0., 1.) * mask
+    weight = weight * weight * (3. - 2. * weight)
+    out = np.rint(protected.astype(float) + weight[..., None] *
+                  (model_edit.astype(float) - protected)).astype(np.uint8)
+    out[core] = model_edit[core]
+    return out, alpha
