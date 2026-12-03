@@ -320,6 +320,12 @@ def main():
     surface.add_argument('--steps', type=int, default=4)
     surface.add_argument('--edit-fraction', type=float, default=.5)
     surface.add_argument('--threads', type=int, default=4)
+    surface.add_argument('--landmark-plan', type=Path,
+                         help='Explicit landmark-based partial generation instead of full surface validation')
+    surface.add_argument('--mast3r-source', type=Path)
+    surface.add_argument('--mast3r-weights', type=Path)
+    surface.add_argument('--vggt-source', type=Path)
+    surface.add_argument('--vggt-weights', type=Path)
     args = parser.parse_args()
     try:
         if args.command == "probe":
@@ -334,7 +340,11 @@ def main():
             report = run_roi(args)
         elif args.command == 'surface':
             from .surface import run_surface
-            report = run_surface(args)
+            if args.landmark_plan:
+                from .landmark import run_landmark
+                report = run_landmark(args)
+            else:
+                report = run_surface(args)
         elif args.data_root is None:
             parser.error("Provide --data-root or REALIAD_DATA_ROOT")
         elif args.command == "inventory":

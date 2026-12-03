@@ -139,6 +139,44 @@ def projection_for_view(mask, anchor_camera, target_camera, roi, registration_va
     return final, record
 
 
+def generate_surface_views(args, images, rois, masks, report, output, *, after_edit=None):
+    if None in (args.source,args.weights,args.clip_weights,args.prompt,args.normal_prompt):
+        raise ValueError('Generation requires official source, SD/CLIP weights and a fixed prompt pair')
+    regions = {row['view']:native_region(final,args.size)
+               for final,row in zip(masks,report['views'],strict=True) if row['status']=='visible'}
+    with redirect_stdout(sys.stderr):
+        editor = AnomalyAnyCPU(args.source,args.weights,args.clip_weights,variant=args.variant,
+            iterations=1,use_clip_loss=needs_clip_loss(args.steps,args.edit_fraction),release_text_encoder=False)
+    index = token_index(editor.pipeline.tokenizer,args.prompt,args.defect_word)
+    for image,roi,final,row in zip(images,rois,masks,report['views'],strict=True):
+        if row['status']!='visible':
+            if row['generation_status'] == 'not_run':
+                row['generation_status']='skipped_geometrically_invisible'
+            continue
+        bounds = regions[row['view']]
+        left,top,right,bottom=bounds
+        region=np.s_[top:bottom,left:right]
+        row['generation_status']='running'
+        write_json(output/'manifest.json',report)
+        with redirect_stdout(sys.stderr):
+            edited = editor.edit(image[region],final[region],prompt=args.prompt,
+                normal_prompt=args.normal_prompt,detailed_prompt=args.prompt,token_index=index,
+                size=args.size,steps=args.steps,seed=args.seed,edit_fraction=args.edit_fraction)
+        generated=image.copy(); generated[region]=edited
+        metrics=validate_surface_edit(image,generated,final,roi)
+        destination=output/row['view']/'generated.png'
+        png(destination,generated)
+        with Image.open(destination) as raster:
+            validate_surface_edit(image,np.asarray(raster.convert('RGB')),final,roi)
+        row.update(metrics,generation_status='real_inference_success',region_xyxy=list(bounds),
+                   generated_sha256=file_sha(destination),actual_change_check='passed')
+        png(output/row['view']/'generated-overlay.png',overlay(generated,final,~roi,f'{row["view"]}: actual edited pixels'))
+        if after_edit is not None:
+            after_edit(image, generated, final, row)
+        report['generated_views']+=1
+        write_json(output/'manifest.json',report)
+
+
 def _run_surface(args):
     import torch
 
@@ -235,38 +273,7 @@ def _run_surface(args):
     if args.generate and qualified and not reviewed:
         report.update(status='blocked',blocked_reason='Physical surface/visibility review not recorded; no generation performed')
     if args.generate and qualified and reviewed:
-        if None in (args.source,args.weights,args.clip_weights,args.prompt,args.normal_prompt):
-            raise ValueError('Generation requires official source, SD/CLIP weights and a fixed prompt pair')
-        regions = {row['view']:native_region(final,args.size)
-                   for final,row in zip(masks,report['views'],strict=True) if row['status']=='visible'}
-        with redirect_stdout(sys.stderr):
-            editor = AnomalyAnyCPU(args.source,args.weights,args.clip_weights,variant=args.variant,
-                iterations=1,use_clip_loss=needs_clip_loss(args.steps,args.edit_fraction),release_text_encoder=False)
-        index = token_index(editor.pipeline.tokenizer,args.prompt,args.defect_word)
-        for image,roi,final,row in zip(images,rois,masks,report['views'],strict=True):
-            if row['status']!='visible':
-                row['generation_status']='skipped_geometrically_invisible'
-                continue
-            bounds = regions[row['view']]
-            left,top,right,bottom=bounds
-            region=np.s_[top:bottom,left:right]
-            row['generation_status']='running'
-            write_json(output/'manifest.json',report)
-            with redirect_stdout(sys.stderr):
-                edited = editor.edit(image[region],final[region],prompt=args.prompt,
-                    normal_prompt=args.normal_prompt,detailed_prompt=args.prompt,token_index=index,
-                    size=args.size,steps=args.steps,seed=args.seed,edit_fraction=args.edit_fraction)
-            generated=image.copy(); generated[region]=edited
-            metrics=validate_surface_edit(image,generated,final,roi)
-            destination=output/row['view']/'generated.png'
-            png(destination,generated)
-            with Image.open(destination) as raster:
-                validate_surface_edit(image,np.asarray(raster.convert('RGB')),final,roi)
-            row.update(metrics,generation_status='real_inference_success',region_xyxy=list(bounds),
-                       generated_sha256=file_sha(destination),actual_change_check='passed')
-            png(output/row['view']/'generated-overlay.png',overlay(generated,final,~roi,f'{row["view"]}: actual edited pixels'))
-            report['generated_views']+=1
-            write_json(output/'manifest.json',report)
+        generate_surface_views(args, images, rois, masks, report, output)
         report['status']='generated_validated'
     report['five_visible_generated'] = report['generated_views']==5
     report['partial_visibility_generated'] = 0<report['generated_views']<5

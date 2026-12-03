@@ -1,0 +1,746 @@
+{
+  "c1_to_c4_attempt": {
+    "mode": "landmark_based_partial_generation",
+    "source_id": "end_cap/OK/S0001/20231009173002",
+    "defect_id": "endcap-landmark-ps02",
+    "defect_code": "PS",
+    "anchor_view": "C1",
+    "anchor_xy": [
+      220.0,
+      345.0
+    ],
+    "target_view": "C4",
+    "radius_px": 16,
+    "plan_sha256": "6ceef6f115b80c09693c988083e2d79de477a8b2c40860c961339a743fb3fb1b",
+    "registration_sha256": "69bbaf526034cbc1964ab8e1f5ac8bf39021208118883a4bff399f27c398fed7",
+    "roi_config_sha256": "bed72d3f43e36245beaf3f974f54344ca62b09e02997de4be71d6b85d24a7752",
+    "input_hashes_verified": false,
+    "models": {
+      "vggt": {
+        "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+        "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+      },
+      "mast3r": {
+        "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+        "checkpoint_files_sha256": {
+          "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+          "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+          "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+        }
+      }
+    },
+    "feature_rationale": "C1 engraving and rim are visible but the central structures and surface appearance differ; no unique corresponding C4 feature verified. Target point is a candidate only.",
+    "target_rotation_ccw_turns": 0,
+    "prompt": "a photo of an end cap with small surface damage",
+    "normal_prompt": "a photo of an end cap",
+    "seed": 42,
+    "size": 128,
+    "steps": 4,
+    "edit_fraction": 0.5,
+    "local_correspondences": "local-matches.npz",
+    "generated_views": 0,
+    "views": [
+      {
+        "status": "visible",
+        "reason": null,
+        "center_xy": [
+          220.0,
+          345.0
+        ],
+        "mask_method": "anchor_circle",
+        "view": "C1",
+        "roi_status": "valid",
+        "image_sha256": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+        "final_mask_pixels": 797,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "not_run",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C2",
+        "roi_status": "valid",
+        "image_sha256": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C3",
+        "roi_status": "valid",
+        "image_sha256": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "observed_landmark_xy": [
+          190.0,
+          345.0
+        ],
+        "matching_radius_px": 64,
+        "local_matches": 49,
+        "max_position_error_px": 8.0,
+        "depth_tolerance_fraction": 0.05,
+        "min_depth_confidence": 1.1,
+        "projected_xy": [
+          167.84744142465277,
+          313.87413665802745
+        ],
+        "vggt_center_to_feature_px": 38.20412569628234,
+        "vggt_center_depth_error_fraction": 0.005619733567999781,
+        "projected_center_depth": 1.0129539624715216,
+        "observed_center_depth": 1.0186786651611328,
+        "quadrant_counts": [
+          15,
+          13,
+          12,
+          9
+        ],
+        "heldout_matches": 24,
+        "affine_heldout_p90_px": 8.460670726875804,
+        "affine_center_xy": [
+          173.66791866889395,
+          343.72308654455315
+        ],
+        "affine_center_to_feature_px": 16.38192261544914,
+        "affine_linear_xy": [
+          [
+            1.0907264613854164,
+            -0.03231339586238535
+          ],
+          [
+            0.10209090277868169,
+            0.7554902296790904
+          ]
+        ],
+        "local_vggt_depth_support": 1.0,
+        "local_vggt_p90_px": 37.4281359768367,
+        "local_vggt_median_px": 32.81660859035777,
+        "reprojectable_matches": 49,
+        "status": "excluded",
+        "reason": "Same visible feature or target ROI unconfirmed",
+        "numeric_reason": "Landmark error exceeds half the defect radius",
+        "view": "C4",
+        "roi_status": "valid",
+        "image_sha256": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C5",
+        "roi_status": "valid",
+        "image_sha256": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      }
+    ],
+    "status": "evaluated"
+  },
+  "c2_to_c5_single_view_confirmation": {
+    "mode": "landmark_based_partial_generation",
+    "source_id": "end_cap/OK/S0001/20231009173002",
+    "defect_id": "endcap-landmark-ps02",
+    "defect_code": "PS",
+    "anchor_view": "C2",
+    "anchor_xy": [
+      197.0,
+      636.0
+    ],
+    "target_view": "C5",
+    "radius_px": 16,
+    "plan_sha256": "80a36e66467447d63e22dfa966ade761debe2367b55ecf91494e16ef7023ecb5",
+    "registration_sha256": "b6feaa7d16b98e231eb9cb91f7e85d3712ad0dec701431dba3e35984c9eafa2d",
+    "roi_config_sha256": "bed72d3f43e36245beaf3f974f54344ca62b09e02997de4be71d6b85d24a7752",
+    "input_hashes_verified": true,
+    "models": {
+      "vggt": {
+        "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+        "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+      },
+      "mast3r": {
+        "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+        "checkpoint_files_sha256": {
+          "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+          "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+          "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+        }
+      },
+      "landmark_mast3r": {
+        "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+        "checkpoint_files_sha256": {
+          "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+          "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+          "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+        }
+      }
+    },
+    "feature_rationale": "Candidate on the molded OB-3030 inscription near the rim. Its digit order, rim and latch must agree with the matching geometry. The visible text alone does not establish identity across the pair.",
+    "target_rotation_ccw_turns": 1,
+    "prompt": "a photo of an end cap with small surface damage",
+    "normal_prompt": "a photo of an end cap",
+    "seed": 42,
+    "size": 128,
+    "steps": 4,
+    "edit_fraction": 0.5,
+    "local_correspondences": "local-matches.npz",
+    "generated_views": 1,
+    "views": [
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C1",
+        "roi_status": "valid",
+        "image_sha256": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "visible",
+        "reason": null,
+        "center_xy": [
+          197.0,
+          636.0
+        ],
+        "mask_method": "anchor_circle",
+        "view": "C2",
+        "roi_status": "valid",
+        "image_sha256": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+        "final_mask_pixels": 797,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "real_inference_success",
+        "changed_pixels": 797,
+        "outside_roi_changed_pixels": 0,
+        "outside_mask_changed_pixels": 0,
+        "changed_pixels_ge2": 795,
+        "region_xyxy": [
+          133,
+          572,
+          261,
+          700
+        ],
+        "generated_sha256": "9636b23fe28e02ef7dd278f9ef71653d0b300955cd5cdf2853c4c60c972eea54",
+        "actual_change_check": "passed",
+        "changed_centroid_xy": [
+          197.0,
+          636.0
+        ],
+        "changed_centroid_distance_px": 0.0
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C3",
+        "roi_status": "valid",
+        "image_sha256": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C4",
+        "roi_status": "valid",
+        "image_sha256": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "observed_landmark_xy": [
+          320.0,
+          747.0
+        ],
+        "matching_radius_px": 64,
+        "local_matches": 41,
+        "max_position_error_px": 8.0,
+        "depth_tolerance_fraction": 0.05,
+        "min_depth_confidence": 1.1,
+        "projected_xy": [
+          483.1578310227774,
+          1282.227373011244
+        ],
+        "status": "excluded",
+        "reason": "Same visible feature or target ROI unconfirmed",
+        "numeric_reason": "Center lacks reliable projection inside target ROI",
+        "view": "C5",
+        "roi_status": "valid",
+        "image_sha256": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      }
+    ],
+    "status": "single_view_inference"
+  },
+  "c2_to_c4_five_input_geometry_attempt": {
+    "mode": "landmark_based_partial_generation",
+    "source_id": "end_cap/OK/S0001/20231009173002",
+    "defect_id": "endcap-latch-ps03",
+    "defect_code": "PS",
+    "anchor_view": "C2",
+    "anchor_xy": [
+      813.0,
+      482.0
+    ],
+    "target_view": "C4",
+    "radius_px": 16,
+    "plan_sha256": "d87c1e362ce2e04817436b2c2612b2d7e219c7b391738379da551f3c9677f939",
+    "registration_sha256": "b6feaa7d16b98e231eb9cb91f7e85d3712ad0dec701431dba3e35984c9eafa2d",
+    "roi_config_sha256": "bed72d3f43e36245beaf3f974f54344ca62b09e02997de4be71d6b85d24a7752",
+    "input_hashes_verified": true,
+    "models": {
+      "vggt": {
+        "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+        "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+      },
+      "mast3r": {
+        "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+        "checkpoint_files_sha256": {
+          "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+          "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+          "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+        }
+      }
+    },
+    "feature_rationale": "Visually matched the lower-left tip of the single rectangular right-side latch (approximately C2 831,482 / C4 799,508) and the adjacent wall and notch. The selected points are on the flat surface 18 pixels inward from that tip. Both patches show the latch edge, open recess and the inner rim in the same arrangement.",
+    "target_rotation_ccw_turns": 0,
+    "prompt": "a photo of an end cap with small surface damage",
+    "normal_prompt": "a photo of an end cap",
+    "seed": 42,
+    "size": 128,
+    "steps": 4,
+    "edit_fraction": 0.5,
+    "local_correspondences": "local-matches.npz",
+    "generated_views": 0,
+    "views": [
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C1",
+        "roi_status": "valid",
+        "image_sha256": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "visible",
+        "reason": null,
+        "center_xy": [
+          813.0,
+          482.0
+        ],
+        "mask_method": "anchor_circle",
+        "view": "C2",
+        "roi_status": "valid",
+        "image_sha256": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+        "final_mask_pixels": 797,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "not_run",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C3",
+        "roi_status": "valid",
+        "image_sha256": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "observed_landmark_xy": [
+          781.0,
+          508.0
+        ],
+        "matching_radius_px": 64,
+        "local_matches": 48,
+        "max_position_error_px": 8.0,
+        "depth_tolerance_fraction": 0.05,
+        "min_depth_confidence": 1.1,
+        "projected_xy": [
+          780.5928960038453,
+          508.37721292032916
+        ],
+        "vggt_center_to_feature_px": 0.554998424275551,
+        "vggt_center_depth_error_fraction": 0.06918546016892882,
+        "projected_center_depth": 1.060221869117032,
+        "observed_center_depth": 0.9868699312210083,
+        "quadrant_counts": [
+          13,
+          11,
+          13,
+          11
+        ],
+        "heldout_matches": 24,
+        "affine_heldout_p90_px": 1.7281358739541195,
+        "affine_center_xy": [
+          781.0,
+          508.75654940119773
+        ],
+        "affine_center_to_feature_px": 0.7565494011977307,
+        "affine_linear_xy": [
+          [
+            0.999999999999997,
+            7.105427357601002e-15
+          ],
+          [
+            0.0025145022455072543,
+            0.9761765531437163
+          ]
+        ],
+        "local_vggt_depth_support": 0.0,
+        "local_vggt_p90_px": 1.4503621036856458,
+        "local_vggt_median_px": 0.8407353530170015,
+        "reprojectable_matches": 48,
+        "status": "excluded",
+        "reason": "Local VGGT depth or reprojection disagrees with the visible feature",
+        "pose_refinement_outside_64px": {
+          "method": "pnp_ransac_pose_only",
+          "accepted": true,
+          "intrinsics_or_depth_scale_changed": false,
+          "train_matches": 544,
+          "train_inliers": 544,
+          "holdout_matches": 272,
+          "holdout_before": {
+            "matches": 272,
+            "reprojectable_matches": 272,
+            "median_reprojection_error_px": 225.0267390315951,
+            "p90_reprojection_error_px": 297.4045899722136
+          },
+          "holdout_after": {
+            "matches": 272,
+            "reprojectable_matches": 272,
+            "median_reprojection_error_px": 0.852555829162891,
+            "p90_reprojection_error_px": 1.4369825784141737
+          },
+          "candidate_extrinsic": [
+            [
+              0.9280255727481534,
+              0.36805567552854573,
+              -0.05747656945823833,
+              0.01602290636278031
+            ],
+            [
+              -0.2704495975570938,
+              0.7717901501270844,
+              0.5754971584187176,
+              -0.5760337112647408
+            ],
+            [
+              0.2561748455775232,
+              -0.5185315649775224,
+              0.8157815054383704,
+              0.2863817019548227
+            ]
+          ],
+          "reason": null
+        },
+        "view": "C4",
+        "roi_status": "valid",
+        "image_sha256": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C5",
+        "roi_status": "valid",
+        "image_sha256": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      }
+    ],
+    "status": "evaluated"
+  },
+  "c2_to_c4_pair_geometry_and_generation": {
+    "mode": "landmark_based_partial_generation",
+    "source_id": "end_cap/OK/S0001/20231009173002",
+    "defect_id": "endcap-latch-ps03",
+    "defect_code": "PS",
+    "anchor_view": "C2",
+    "anchor_xy": [
+      813.0,
+      482.0
+    ],
+    "target_view": "C4",
+    "radius_px": 16,
+    "plan_sha256": "d87c1e362ce2e04817436b2c2612b2d7e219c7b391738379da551f3c9677f939",
+    "registration_sha256": "b6feaa7d16b98e231eb9cb91f7e85d3712ad0dec701431dba3e35984c9eafa2d",
+    "roi_config_sha256": "bed72d3f43e36245beaf3f974f54344ca62b09e02997de4be71d6b85d24a7752",
+    "input_hashes_verified": true,
+    "models": {
+      "vggt": {
+        "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+        "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+      },
+      "mast3r": {
+        "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+        "checkpoint_files_sha256": {
+          "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+          "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+          "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+        }
+      },
+      "landmark_vggt": {
+        "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+        "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+      }
+    },
+    "feature_rationale": "Visually matched the lower-left tip of the single rectangular right-side latch (approximately C2 831,482 / C4 799,508) and the adjacent wall and notch. The selected points are on the flat surface 18 pixels inward from that tip. Both patches show the latch edge, open recess and the inner rim in the same arrangement.",
+    "target_rotation_ccw_turns": 0,
+    "prompt": "a photo of an end cap with small surface damage",
+    "normal_prompt": "a photo of an end cap",
+    "seed": 42,
+    "size": 128,
+    "steps": 4,
+    "edit_fraction": 0.5,
+    "local_correspondences": "local-matches.npz",
+    "generated_views": 2,
+    "views": [
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C1",
+        "roi_status": "valid",
+        "image_sha256": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "status": "visible",
+        "reason": null,
+        "center_xy": [
+          813.0,
+          482.0
+        ],
+        "mask_method": "anchor_circle",
+        "view": "C2",
+        "roi_status": "valid",
+        "image_sha256": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+        "final_mask_pixels": 797,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "real_inference_success",
+        "changed_pixels": 796,
+        "outside_roi_changed_pixels": 0,
+        "outside_mask_changed_pixels": 0,
+        "changed_pixels_ge2": 785,
+        "region_xyxy": [
+          749,
+          418,
+          877,
+          546
+        ],
+        "generated_sha256": "823c494ece8e0693b7cba0b8d9c353425b1299331580e7893ec05502376f721b",
+        "actual_change_check": "passed",
+        "changed_centroid_xy": [
+          813.0050251256281,
+          482.0113065326633
+        ],
+        "changed_centroid_distance_px": 0.012372936936893758
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C3",
+        "roi_status": "valid",
+        "image_sha256": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      },
+      {
+        "observed_landmark_xy": [
+          781.0,
+          508.0
+        ],
+        "matching_radius_px": 64,
+        "local_matches": 48,
+        "max_position_error_px": 8.0,
+        "depth_tolerance_fraction": 0.05,
+        "min_depth_confidence": 1.1,
+        "projected_xy": [
+          780.5877729197847,
+          508.0356183265656
+        ],
+        "vggt_center_to_feature_px": 0.4137630129073501,
+        "vggt_center_depth_error_fraction": 0.004634281767787866,
+        "projected_center_depth": 0.9845442144138459,
+        "observed_center_depth": 0.9891281127929688,
+        "quadrant_counts": [
+          13,
+          11,
+          13,
+          11
+        ],
+        "heldout_matches": 24,
+        "affine_heldout_p90_px": 1.7281358739541195,
+        "affine_center_xy": [
+          781.0,
+          508.75654940119773
+        ],
+        "affine_center_to_feature_px": 0.7565494011977307,
+        "affine_linear_xy": [
+          [
+            0.999999999999997,
+            7.105427357601002e-15
+          ],
+          [
+            0.0025145022455072543,
+            0.9761765531437163
+          ]
+        ],
+        "local_vggt_depth_support": 1.0,
+        "local_vggt_p90_px": 1.6192673169005163,
+        "local_vggt_median_px": 1.0811875694323918,
+        "reprojectable_matches": 48,
+        "status": "visible",
+        "reason": null,
+        "mask_method": "landmark_based_approximate_mask",
+        "center_xy": [
+          781.0,
+          508.75654940119773
+        ],
+        "pose_refinement_outside_64px": {
+          "method": "pnp_ransac_pose_only",
+          "accepted": true,
+          "intrinsics_or_depth_scale_changed": false,
+          "train_matches": 544,
+          "train_inliers": 525,
+          "holdout_matches": 272,
+          "holdout_before": {
+            "matches": 272,
+            "reprojectable_matches": 272,
+            "median_reprojection_error_px": 33.840311918886684,
+            "p90_reprojection_error_px": 35.285471074665836
+          },
+          "holdout_after": {
+            "matches": 272,
+            "reprojectable_matches": 272,
+            "median_reprojection_error_px": 0.9350607937524342,
+            "p90_reprojection_error_px": 1.7090503240580992
+          },
+          "candidate_extrinsic": [
+            [
+              0.9997411376945492,
+              0.001271700484880043,
+              -0.022716522160867277,
+              0.005160119943512148
+            ],
+            [
+              -0.0009986590649157861,
+              0.9999271765932991,
+              0.012026811307462804,
+              -0.007682741550714859
+            ],
+            [
+              0.022730162368106387,
+              -0.01200101195858122,
+              0.9996696031343003,
+              -0.0046404549317151655
+            ]
+          ],
+          "reason": null
+        },
+        "view": "C4",
+        "roi_status": "valid",
+        "image_sha256": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+        "final_mask_pixels": 781,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "real_inference_success",
+        "changed_pixels": 781,
+        "outside_roi_changed_pixels": 0,
+        "outside_mask_changed_pixels": 0,
+        "changed_pixels_ge2": 769,
+        "region_xyxy": [
+          717,
+          445,
+          845,
+          573
+        ],
+        "generated_sha256": "00cd5eca739d0d446cfb3754881e37dd689a132786c508bcf58cf562adcd3aba",
+        "actual_change_check": "passed",
+        "changed_centroid_xy": [
+          781.0,
+          508.8002560819462
+        ],
+        "changed_centroid_distance_px": 0.04370668074847117
+      },
+      {
+        "status": "excluded",
+        "reason": "Outside the explicitly selected landmark pair",
+        "view": "C5",
+        "roi_status": "valid",
+        "image_sha256": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be",
+        "final_mask_pixels": 0,
+        "final_mask_outside_roi_pixels": 0,
+        "generation_status": "excluded",
+        "changed_pixels": null,
+        "outside_roi_changed_pixels": null,
+        "outside_mask_changed_pixels": null
+      }
+    ],
+    "status": "two_view_landmark_demonstration"
+  }
+}
