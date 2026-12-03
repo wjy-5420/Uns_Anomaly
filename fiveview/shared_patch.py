@@ -108,3 +108,67 @@ def canonical_metrics(source, edited, target, target_edit, source_mask, target_m
             'reference_strong_pixels':int(a_set.sum()),'target_strong_pixels':int(b_set.sum()),
             'reference_shape':a_shape,'target_shape':b_shape,
             'center_displacement_px':displacement,'axis_displacement_deg':direction_delta}
+
+
+def defect_layers(source, edited, mask):
+    """Record geometric support, alpha, luminance, chroma and high-frequency residual."""
+    from scipy.ndimage import distance_transform_edt
+    residual = (edited.astype(np.float32)-source)*mask[..., None]
+    luma = cv2.cvtColor(residual, cv2.COLOR_RGB2GRAY)
+    texture = luma - cv2.GaussianBlur(luma, (0,0), 2)
+    chroma = residual-luma[..., None]
+    edge = np.clip(distance_transform_edt(mask)/3., 0, 1)
+    strength = np.max(np.abs(residual), axis=-1)
+    alpha = (edge*np.clip(strength/12.,0,1)).astype(np.float32)
+    return {'support': mask, 'alpha': alpha, 'luminance': luma,
+            'chrominance': chroma, 'texture': texture}
+
+
+def lighting_adjusted_residual(source, layers, target, target_mask, matrix):
+    """Adapt luminance and texture using unedited adjacent surfaces in each view."""
+    from scipy.ndimage import distance_transform_edt
+    def context(image, mask):
+        gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY).astype(np.float32)
+        distance = distance_transform_edt(~mask)
+        annulus = (distance>=5)&(distance<=16)
+        highpass = gray-cv2.GaussianBlur(gray,(0,0),2)
+        residual = highpass[annulus]
+        mad = np.median(np.abs(residual-np.median(residual)))
+        return float(np.median(gray[annulus])), float(mad)
+
+    source_light, source_mad = context(source,layers['support'])
+    target_light, target_mad = context(target,target_mask)
+    brightness = float(np.clip((target_light+8)/(source_light+8),.65,1.35))
+    contrast = float(np.clip((target_mad+.5)/(source_mad+.5),.7,1.3))
+    toned = ((layers['luminance']-layers['texture'])*brightness
+             + layers['texture']*contrast)[...,None] + layers['chrominance']
+    projected = warp((toned*layers['alpha'][...,None]).astype(np.float32),
+                     matrix,target_mask.shape,cv2.INTER_LINEAR)
+    alpha = warp(layers['alpha'],matrix,target_mask.shape,cv2.INTER_LINEAR)
+    keep = target_mask & (alpha>0)
+    out = target.copy()
+    out[keep] = np.rint(np.clip(target[keep]+projected[keep],0,255)).astype(np.uint8)
+    return out, {'brightness_scale':brightness,'texture_contrast_scale':contrast,
+                 'source_context_luma':source_light,'target_context_luma':target_light,
+                 'source_highpass_mad':source_mad,'target_highpass_mad':target_mad,
+                 'surface_normal_adaptation':'unavailable: no calibrated normals'}
+
+
+def threshold_audit(source, edited, target, target_edit, source_mask, target_mask, matrix):
+    """Use fixed cutoffs and evaluate delta support in the reference raster."""
+    inverse = cv2.invertAffineTransform(matrix)
+    anchor = edited.astype(np.float32)-source
+    other = target_edit.astype(np.float32)-target
+    common = source_mask & (warp(target_mask.astype(np.float32),inverse,source_mask.shape,cv2.INTER_LINEAR)>.85)
+    other = warp(other,inverse,source_mask.shape,cv2.INTER_LINEAR)
+    def highpass(residual):
+        lum = cv2.cvtColor(residual,cv2.COLOR_RGB2GRAY)
+        return np.abs(lum-cv2.GaussianBlur(lum,(0,0),3))
+    a,b = highpass(anchor),highpass(other)
+    def iou(one,two):
+        union = ((one|two)&common).sum()
+        return float(((one&two)&common).sum()/union) if union else None
+    return {'common_pixels':int(common.sum()),'rgb_delta_iou':{
+                str(t):iou(np.max(np.abs(anchor),axis=-1)>=t,np.max(np.abs(other),axis=-1)>=t)
+                for t in (1,2,8,16)},
+            'highpass_iou':{str(t):iou(a>=t,b>=t) for t in (6,12,18,24)}}

@@ -25,13 +25,15 @@ def run(args):
     if args.data in (output, *output.parents):
         raise ValueError('Output must be outside the dataset')
     output.mkdir(parents=True, exist_ok=True)
-    identity = {'products': args.products, 'view': args.view, 'seed': 42, 'steps': 4,
+    identity = {'products': args.products, 'view': args.view, 'extra_views':args.extra_views, 'roi_only':args.roi_only, 'seed': 42, 'steps': 4,
                 'size':128, 'roi_config':file_sha(args.roi), 'edit_fraction': .5,
                 'weights':str(args.models.resolve()), 'debris_guide':args.guide, 'execution':args.execution, 'prompt':'a photo of a mint with dark debris on its surface'}
     manifest = output/'manifest.json'
     state = json.loads(manifest.read_text()) if manifest.exists() else {'config': identity, 'roi': {}, 'edits': {}}
     state['config'].setdefault('debris_guide',False)
     state['config'].setdefault('execution','reuse')
+    state['config'].setdefault('extra_views',[])
+    state['config'].setdefault('roi_only',False)
     if state['config'] != identity:
         raise ValueError('Cannot resume with a different configuration')
     registry = ROIRegistry(args.roi, args.data)
@@ -71,7 +73,7 @@ def run(args):
             png(folder/'source.png',image)
             png(folder/'roi-overlay.png',overlay(image,masks['allowed'],masks['hole']|masks['background']))
             write_json(manifest,state)
-            if capture.view != args.view:
+            if args.roi_only or capture.view not in {args.view, *args.extra_views}:
                 continue
             if key in state['edits']:
                 if file_sha(folder/'generated.png') != state['edits'][key]['generated_sha256']:
@@ -123,6 +125,8 @@ if __name__=='__main__':
         parser.add_argument(f'--{key}',type=Path,required=True)
     parser.add_argument('--view',choices=('C1','C2','C3','C4','C5'),default='C1')
     parser.add_argument('--execution',choices=('reuse','reload','release_encoder'),default='reuse')
+    parser.add_argument('--roi-only',action='store_true')
+    parser.add_argument('--extra-views',nargs='+',choices=('C1','C2','C3','C4','C5'),default=[])
     parser.add_argument('--guide',action='store_true')
     parser.add_argument('products',nargs='+')
     run(parser.parse_args())

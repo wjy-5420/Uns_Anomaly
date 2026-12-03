@@ -1,0 +1,54 @@
+# 중단된 5시점 실험 복구
+
+WSL 재시작 이후 `/tmp/uns-anomaly-fiveview-quality-20261203`가 사라졌다. 마지막 원격 작업 커밋은 `55b7c18`였고 팀원의 mint C1 결과 `43886db`와 main `9f9b9bb`가 들어 있었다. 원래 사용자 worktree와 별개로 저장소의 `outputs/recovery-worktree`에 branch를 복구했다. 원본 데이터는 읽기 전용이며 실행 데이터는 `$HOME/Uns_Anomaly/outputs/fiveview-recovery`에 저장한다.
+
+Git에 보존된 [end_cap 기준 결과](../landmark/README.md)와 [팀원 mint C1 결과](../validation-20261203/mint-c1-yw/README.md)의 파일을 커밋의 바이트와 대조하고 대표 이미지를 열었다. [복구 감사 기록](recovery-audit.json)에 SHA256이 있다. 기존 `/tmp`에만 있던 원본 해상도 생성 PNG, 매칭·카메라 파일, eraser 초기 탐색·확인 manifest, 미커밋 문서는 찾지 못했다. 보고된 과거 수치는 비교 기준으로 유지한다. PNG를 확인하지 못한 과거 실행을 재검증 성공이나 이번 추론에 포함하지 않는다.
+
+## mint와 독립 주석
+
+세 정상 개체 S0002, S0003, S0004에서 모형을 호출하지 않고 ROI 분석만 다시 실행했다. 기존 M0가 계산한 마스크는 M2에서 추출한 구멍과 206,154픽셀 겹쳤다. M2는 15뷰 구멍과 배경 겹침 0, 최소 1,000픽셀의 최종 편집 영역을 확인했다. M1 결과도 15뷰 보호 검사 통과다. M3는 검수한 대표 또는 정렬 ROI가 있는 10뷰에만 적용했다. 기준은 추출된 구멍이며 독립 주석 기준의 IoU는 [#5](https://github.com/wjy-5420/Uns_Anomaly/issues/5)에 남긴다.
+
+![mint 3개체 15뷰 허용 영역](evidence/mint-topology.jpg)
+
+이미 닫힌 [#2](https://github.com/wjy-5420/Uns_Anomaly/issues/2)의 팀원 C1 추론 증거를 보존했다. 이전 세션의 C1 가이드 출력 3장(변경 1,024/1,037/1,025px, 구멍·ROI·마스크 외 0)은 새 추론 수에서 제외했다.
+
+## 지속 저장과 직렬 실행
+
+`scripts/serial_quality.sh OUT RUN command args...`는 사용자 작업에 신호를 보내지 않고 이 실험들의 모델 실행을 한 개로 제한한다. 잠금 후 MemAvailable이 4GiB 이상, MemAvailable과 SwapFree의 합이 8GiB 이상일 때 시작한다. 실행별 stdout/stderr, exit 코드, `time -v`의 elapsed/peak RSS, 시스템 메모리 관측을 보관한다. 초기 eraser 실행은 시작/종료 메모리와 이미지별 RSS를 기록한다. tmux는 도구 세션 단절과 독립적이며 WSL 자체 재시작 뒤에는 같은 명령을 지속 경로로 다시 실행한다.
+
+```bash
+ROOT="$HOME/Uns_Anomaly"
+OUT="$ROOT/outputs/fiveview-recovery"
+PY="$ROOT/.venv/bin/python"
+cd "$ROOT/outputs/recovery-worktree"
+export HF_HOME="$OUT/hf"
+
+bash scripts/serial_quality.sh "$OUT" eraser "$PY" -m scripts.eraser_quality \
+  --data "$HOME/MV/dataset" --models "$ROOT" --output "$OUT/eraser-confirmation" \
+  --experiments E6 E7 E0 E2 --seeds 11 42 73 \
+  --cases eraser/OK/S0020/20231004154631 eraser/OK/S0021/20231004154659 eraser/OK/S0022/20231004154717
+
+"$PY" -m scripts.rate_eraser --data "$HOME/MV/dataset" \
+  --run "$OUT/eraser-confirmation" --output "$OUT/eraser-rating"
+
+"$PY" -m scripts.mint_quality --roi-only --data "$HOME/MV/dataset" --models "$ROOT" \
+  --roi configs/roi/representatives.toml --output "$OUT/mint-roi" \
+  mint/OK/S0002/20230908131600 mint/OK/S0003/20230908131935 mint/OK/S0004/20230908132012
+
+for phase in match geometry; do
+  bash scripts/serial_quality.sh "$OUT" "registration-$phase" "$PY" -m scripts.recover_registration "$phase" \
+    --data "$HOME/MV/dataset" --models "$ROOT" --output "$OUT/endcap-s0001" \
+    --source-id end_cap/OK/S0001/20231009173002
+done
+```
+
+기준점 실증 재현은 [기존 명령](../landmark/README.md)을 사용한다. geometry 단계에서 `--generate`를 생략해 후보 마스크와 manifest를 저장하고 후속 작업에서 `--resume-landmark --generate`로 복구한다. 완료된 각 뷰의 PNG, 기준 원본, ROI·마스크, 모델 가중치와 실행 설정 해시를 검증한다. 유효한 기존 생성 뷰를 다시 호출하지 않는다. `scripts.endcap_pairs`는 `--phase match`, `geometry`, `audit`를 별도 프로세스로 실행해 대형 모델 동시 상주를 피한다.
+
+```bash
+bash scripts/serial_quality.sh "$OUT" anomalyany-residual "$PY" -m scripts.residual_quality \
+  --models "$ROOT" --landmark "$OUT/endcap-restored" --output "$OUT/endcap-residual"
+"$PY" -m unittest discover -s tests -v
+git diff --check
+```
+
+V4-A와 V4-B는 기준 실제 출력의 상대 잔차를 다른 시점에 투영한 합성이다. V4-C는 조명 적응 V4-B를 공식 RGB 초기 이미지 입력에 넣어 한 denoising step을 실행한다. 실제 변경·강한 변화 영역을 고정 cutoff 여러 값에서 비교하되 보정되지 않은 표면 방향과 자연스러움은 독립 검수 사항이다. 실제 이미지/마스크 tensor batch 2·5는 현재 어댑터에서 UNSUPPORTED이고 단일 호출 batch=1 순차 실행은 실제 결과를 내는 기본 모드다.

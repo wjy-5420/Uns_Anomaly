@@ -48,3 +48,5 @@ uv run --locked --extra anomalyany python -m fiveview preview \
 ```
 
 기본값인 새 `border` 전경 휴리스틱을 기존 예시의 `dark`와 혼동하지 않는다. 어느 휴리스틱도 정렬된 제품 표면 ROI의 정답은 아니다. 기존 ZIP에는 end_cap 정합 수치·P90·대응점 오버레이·제품 ROI 정답이 없다. 재추론·ROI 정렬·배치 실험은 이슈의 미완료 작업으로 남긴다. 가중치, 데이터셋, 전체 ZIP은 커밋하지 않는다.
+
+중단 복구, 직렬 실행 및 ROI 재검증 기록은 [실험 복구 보고서](recovery/README.md)에 있다.
