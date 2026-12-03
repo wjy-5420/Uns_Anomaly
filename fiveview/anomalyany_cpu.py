@@ -24,7 +24,7 @@ REPLACEMENTS = (
     (".cuda()\n                input = F.pad", ".to(device=image.device, dtype=image.dtype)\n                input = F.pad"),
     ('device = "cuda" if torch.cuda.is_available() else "cpu"', "device = self._execution_device"),
     ("from clip_loss import CLIPLoss", "from _fiveview_anomalyany_clip_loss import CLIPLoss"),
-    ("        model.zero_grad()", "        self.text_encoder.to('meta')"),
+    ("        model.zero_grad()", "        if self.cpu_release_text_encoder:\n            self.text_encoder.to('meta')"),
     ('height, "cuda", generator)', "height, device, generator)"),
     ("latent_mask, org_mask = read_mask(mask_image)",
      "latent_mask, org_mask = read_mask(mask_image, (latents.shape[-1], latents.shape[-2]), device, latents.dtype)"),
@@ -103,15 +103,38 @@ def needs_clip_loss(steps, edit_fraction):
     return active_steps - 1 > 0.7 * active_steps
 
 
+def validate_edit_input(image, mask, size, steps, edit_fraction, guide_image=None):
+    """Validate before allocating SD/CLIP models, including latent mask support."""
+    if size < 64 or size % 64 or steps < 2:
+        raise ValueError("Inference size must be a multiple of 64 and steps must be at least 2")
+    if not 0 < edit_fraction <= 1 or int(steps * edit_fraction) < 1:
+        raise ValueError("Edit fraction must select at least one denoising step")
+    if (image.ndim != 3 or image.shape[2] != 3 or image.dtype != np.uint8
+            or image.shape[:2] != mask.shape or mask.dtype != bool or not mask.any()):
+        raise ValueError("Expected uint8 RGB and a nonempty Boolean mask in original coordinates")
+    if guide_image is not None and (
+        guide_image.shape != image.shape or guide_image.dtype != image.dtype
+        or np.any(guide_image[~mask] != image[~mask])
+    ):
+        raise ValueError("Appearance guide must match the source RGB outside the mask")
+    guidance_mask = Image.fromarray(mask.astype(np.uint8) * 255)
+    if not np.asarray(guidance_mask.resize((size // 8, size // 8), Image.Resampling.NEAREST)).any():
+        raise ValueError("Mask disappears at the selected latent resolution")
+
+
 class AnomalyAnyCPU:
     def __init__(self, source, weights, clip_weights, *, variant=None, iterations=10,
-                 use_clip_loss=True):
+                 use_clip_loss=True, release_text_encoder=True):
+        if iterations < 1:
+            raise ValueError("Provide at least one refinement iteration")
+        if not weights.is_dir():
+            raise FileNotFoundError(f"Local Stable Diffusion 1.5 Diffusers directory required: {weights}")
+        if not clip_weights.is_file():
+            raise FileNotFoundError(f"Local OpenAI CLIP ViT-L/14 checkpoint required: {clip_weights}")
         import clip
         import torch
         from diffusers import DDIMScheduler, StableDiffusionPipeline
 
-        if iterations < 1 or not weights.is_dir() or not clip_weights.is_file():
-            raise ValueError("Provide local SD and CLIP weights and at least one refinement iteration")
         upstream = load_official(source)
         clip_loss = None
         if use_clip_loss:
@@ -137,6 +160,8 @@ class AnomalyAnyCPU:
         for module in (self.pipeline.unet, self.pipeline.vae, self.pipeline.text_encoder):
             module.eval().requires_grad_(False)
         self.pipeline.cpu_refinement_iterations = iterations
+        self.pipeline.cpu_release_text_encoder = release_text_encoder
+        self.release_text_encoder = release_text_encoder
         self.used = False
         from utils.ptp_utils import AttentionStore, register_attention_control
 
@@ -147,27 +172,16 @@ class AnomalyAnyCPU:
              size, steps, seed, edit_fraction=0.5, guide_image=None):
         import torch
 
-        if size < 64 or size % 64 or steps < 2:
-            raise ValueError("Inference size must be a multiple of 64 and steps must be at least 2")
-        if not 0 < edit_fraction <= 1 or int(steps * edit_fraction) < 1:
-            raise ValueError("Edit fraction must select at least one denoising step")
+        validate_edit_input(image, mask, size, steps, edit_fraction, guide_image)
         if needs_clip_loss(steps, edit_fraction) and self.pipeline.cpu_clip_loss is None:
             raise ValueError("The selected schedule requires CLIP image guidance")
         ids = self.pipeline.tokenizer(prompt)["input_ids"]
         if not 0 < token_index < min(len(ids) - 1, self.pipeline.tokenizer.model_max_length - 1):
             raise ValueError("Token index must point to a prompt token before EOS")
-        if image.shape[:2] != mask.shape or not mask.any():
-            raise ValueError("Expected a nonempty mask in the original image coordinates")
-        if guide_image is not None and (
-            guide_image.shape != image.shape or guide_image.dtype != image.dtype
-        ):
-            raise ValueError("Appearance guide must match the source RGB raster")
         guidance_mask = Image.fromarray(mask.astype(np.uint8) * 255)
-        if not np.asarray(guidance_mask.resize((size // 8, size // 8), Image.Resampling.NEAREST)).any():
-            raise ValueError("Mask disappears at the selected latent resolution")
-        if self.used:
+        if self.used and self.release_text_encoder:
             raise RuntimeError("Create a new AnomalyAny CPU probe for each image")
-        # The text encoder is released after prompt encoding to reduce the CPU peak.
+        # Single probes release the encoder; independent-view previews retain it for reuse.
         self.used = True
         controller = self.attention_store()
         self.register_attention(self.pipeline, controller)

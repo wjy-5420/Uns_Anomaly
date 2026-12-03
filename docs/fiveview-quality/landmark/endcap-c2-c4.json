@@ -1,0 +1,23 @@
+{
+  "source_id": "end_cap/OK/S0001/20231009173002",
+  "anchor_view": "C2",
+  "target_view": "C4",
+  "anchor_xy": [
+    813,
+    482
+  ],
+  "target_feature_xy": [
+    781,
+    508
+  ],
+  "target_rotation_ccw_turns": 0,
+  "image_sha256": {
+    "C1": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+    "C2": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+    "C3": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+    "C4": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+    "C5": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be"
+  },
+  "feature_rationale": "Visually matched the lower-left tip of the single rectangular right-side latch (approximately C2 831,482 / C4 799,508) and the adjacent wall and notch. The selected points are on the flat surface 18 pixels inward from that tip. Both patches show the latch edge, open recess and the inner rim in the same arrangement.",
+  "same_visible_feature_confirmed": true
+}

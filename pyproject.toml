@@ -2,7 +2,7 @@
 name = "uns-anomaly"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy==1.26.4", "pillow==11.3.0", "scipy==1.15.3", "torch==2.5.1", "torchvision==0.20.1", "huggingface-hub==0.30.2", "einops==0.8.1", "opencv-python-headless==4.11.0.86"]
+dependencies = ["numpy==1.26.4", "pillow==11.3.0", "scipy==1.15.3", "torch==2.5.1", "torchvision==0.20.1", "huggingface-hub==0.30.2", "einops==0.8.1", "opencv-python-headless==4.11.0.86", "accelerate==0.34.2"]
 
 [tool.uv]
 environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
@@ -17,4 +17,4 @@ torch = { index = "pytorch-cpu" }
 torchvision = { index = "pytorch-cpu" }
 
 [project.optional-dependencies]
-anomalyany = ["diffusers==0.30.3", "transformers==4.44.2", "openai-clip==1.0.1", "ftfy==6.3.1", "accelerate==0.34.2", "ipython==8.30.0", "setuptools==75.8.2"]
+anomalyany = ["diffusers==0.30.3", "transformers==4.44.2", "openai-clip==1.0.1", "ftfy==6.3.1", "ipython==8.30.0", "setuptools==75.8.2"]

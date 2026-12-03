@@ -17,6 +17,20 @@
 - VGGT의 OpenCV 좌표는 x 오른쪽, y 아래, z 전방이다. 앵커의 각 마스크 픽셀을 카메라 깊이로 역투영한 후 대상 카메라의 관측 깊이와 비교한다. 앞쪽 표면에 막힌 점은 가림, 화면을 벗어난 점은 화면 밖으로 처리한다. 깊이 신뢰도가 낮거나 가림/가시성 판단이 모호하면 샘플을 거부한다.
 - `register`의 전역 오차 기준(기본 대응점 16개, 중앙값 8px)은 초기 진단값이다. 실제 출고 전 결함 주변의 대응점 지지도, 표면 영역과 차폐 경계를 함께 검증해야 한다. 전방 splat은 밀도가 낮을 수 있고, 단순 RGB 변화량 전송은 조명과 반사 대응을 보장하지 않는다.
 
+## 실제 모델 실행 경계와 저장
+
+`python -m fiveview probe` → `VGGTGeometry.infer`, `MASt3RMatching.match`, `AnomalyAnyCPU.edit`로 실제 모델을 호출한다. `register`만 VGGT와 MASt3R를 연결한다. `generate --mode mock`은 해석적 카메라와 픽셀 편집을 쓰고 세 모델을 호출하지 않는다. `generate --mode real`은 검증된 표면 정합·GT가 없어 명시적으로 종료한다. AnomalyAny가 VGGT 깊이나 MASt3R 대응점을 받는 실제 경로는 없으며, 단일 시점 편집 성공은 다중 시점 일관성을 증명하지 않는다.
+
+`probe --output`과 `register --output`은 `probe.json`에 순서 있는 이미지 경로·시점 ID·원본 크기·소스 리비전·체크포인트 SHA-256을 남긴다. C1~C5는 Real-IAD 인벤토리 순서 또는 `--images` 지정 순서다. 좌표는 EXIF 회전이나 flip 없는 원본 래스터 픽셀 중심 `(x,y)`다.
+
+| 파일 | 배열·의미 |
+|---|---|
+| `C1-geometry.npz` 등 | `extrinsic[3,4]`, `intrinsic[3,3]`, `depth[H,W]`, `confidence[H,W]`, `world_points[H,W,3]`. `world_points`는 원본 해상도 깊이를 카메라로 역투영한 것이며 point head 출력과 구분한다. 모델 스케일이며 물리 단위 보정은 없다. |
+| `C1-C2-matches.npz` 등 | `first_xy[N,2]`, `second_xy[N,2]`. reciprocal dot NN 이후 내부 래스터 3px 경계, 유한성·원본 범위를 검사한다. 보고서에 원본→모델 affine과 양쪽 크기를 남긴다. confidence·RANSAC·제품 표면 필터는 적용하지 않는다. |
+| AnomalyAny `image.png` | C1 원본 크기 RGB, 입력 마스크 밖 원본 픽셀 유지. `guidance-mask.png`는 사용자가 준 영역이며 검증 GT가 아니다. `probe.json`에 프롬프트·seed·토큰 인덱스·크롭·리사이즈 여부를 남긴다. |
+
+기하·대응점 출력은 임시 디렉터리에 완성한 뒤 이동하며 기존 결과 디렉터리를 재사용하지 않는다. 입력·latent 마스크 검증은 SD/CLIP 로딩 전에 수행한다. 수치가 유효한 복원·대응점과 실제 제품 정합 정확도는 별도 검증 대상이다.
+
 ## 배치 및 검출 형식
 
 A/B/C 내 품목별 `images/`, `masks/`, `labels/` 디렉터리를 사용한다. 제품별 하위 디렉터리는 없다. 각 이름은 원본 시리얼·원본 코드·촬영 시각·생성 ID·신규 코드·시점을 담는다. `manifest.jsonl`은 한 제품당 한 줄, 각 제품에 C1~C5와 원본 경로, 생성 조건 및 가시성을 갖는다. `run.json`은 설정·백엔드 버전·수량, `rejected.jsonl`은 제품 단위 거부 사유를 기록한다. 원본을 복제하지 않는다.

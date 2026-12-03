@@ -88,20 +88,33 @@ def project(defect, cameras, *, min_confidence=1.1, depth_tolerance=0.05,
     return projections
 
 
-def registration_metrics(anchor, target, correspondence, *, min_confidence=1.1):
+def registration_samples(anchor, target, correspondence, *, min_confidence=1.1):
     first, second = correspondence.first_xy, correspondence.second_xy
+    if first.ndim != 2 or first.shape[1:] != (2,) or first.shape != second.shape:
+        raise ValueError('Expected equal Nx2 original-pixel correspondences')
+    finite = np.isfinite(first).all(axis=1) & np.isfinite(second).all(axis=1)
+    first, second = first[finite], second[finite]
     x, y = np.rint(first).astype(int).T
     keep = (x >= 0) & (x < anchor.depth.shape[1]) & (y >= 0) & (y < anchor.depth.shape[0])
     x, y = x[keep], y[keep]
+    first, second = first[keep], second[keep]
     depth = anchor.depth[y, x]
     valid = valid_depth(depth, anchor.confidence[y, x], min_confidence)
-    projected, z = reproject(target, backproject(anchor, first[keep][valid], depth[valid]))
-    errors = np.linalg.norm(projected - second[keep][valid], axis=1)
-    errors = errors[(z > 0) & np.isfinite(errors)]
+    first, second = first[valid], second[valid]
+    projected, z = reproject(target, backproject(anchor, first, depth[valid]))
+    errors = np.linalg.norm(projected - second, axis=1)
+    keep = (z > 0) & np.isfinite(errors)
+    return first[keep], second[keep], projected[keep], errors[keep]
+
+
+def registration_metrics(anchor, target, correspondence, *, min_confidence=1.1):
+    _, _, _, errors = registration_samples(anchor, target, correspondence,
+                                           min_confidence=min_confidence)
     return {
-        "matches": len(first),
+        "matches": len(correspondence.first_xy),
         "reprojectable_matches": len(errors),
         "median_reprojection_error_px": float(np.median(errors)) if len(errors) else None,
+        "p90_reprojection_error_px": float(np.percentile(errors, 90)) if len(errors) else None,
     }
 
 
