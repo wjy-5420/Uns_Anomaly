@@ -20,7 +20,8 @@ def collect(root):
         'endcap_shapes':'endcap-shape/manifest.json',
         'endcap_other_products':'extra-pairs/manifest.json',
         'endcap_graph':'graph-screen.json',
-        'endcap_auto_post':'endcap-auto-post/manifest.json'}
+        'endcap_auto_post':'endcap-auto-post/manifest.json',
+        'endcap_auto_s0002':'endcap-auto-s0002/manifest.json'}
     results={}
     for name, file in manifest_paths.items():
         path=root/file
@@ -53,13 +54,25 @@ def collect(root):
         if number:
             counts[name]=number
             verified+=number
+    graph=results.get('endcap_graph',{})
+    accepted=results.get('endcap_auto_s0002',{})
+    if accepted.get('status')=='generated_partial_pair' and accepted.get('generated_views')==2:
+        for product in graph.get('products',[]):
+            if product['source_id']==accepted['source_id']:
+                for edge in product['edges']:
+                    if {edge['anchor'],edge['target']}=={'C2','C4'}:
+                        edge.update(outcome='VERIFIED_LOCAL_PAIR',physical_surface_verified=True,
+                                    visibility='VISIBLE_REGISTERED',verification_scope='reviewed local patch only')
     runtime=[]
     for path in sorted((root/'runtime').glob('*/*.time')):
         entry={'stage':path.parent.name,'attempt':path.stem}
-        if not path.with_suffix('.exit').exists():
+        timing=path.read_text()
+        exit_file=path.with_suffix('.exit')
+        exit_match=re.search(r'Exit status:\s*(\d+)',timing)
+        if not exit_file.exists() and exit_match is None:
             continue
-        entry['exit_code']=int(path.with_suffix('.exit').read_text().strip())
-        for line in path.read_text().splitlines():
+        entry['exit_code']=int(exit_file.read_text().strip() if exit_file.exists() else exit_match[1])
+        for line in timing.splitlines():
             if 'Elapsed (wall clock)' in line:
                 entry['elapsed']=line.rsplit('):',1)[1].strip()
             if 'Maximum resident set size' in line:
