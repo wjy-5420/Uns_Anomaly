@@ -67,10 +67,11 @@ def save_diagnostic(destination: Path, report, *, cameras=(), pairs=()):
                                 world_points=world.reshape(height, width, 3).astype(np.float32))
             artifacts["geometry"].append({"view": view, "file": filename})
         for target_view, matches, preprocessing in pairs:
-            filename = f"C1-{target_view}-matches.npz"
+            anchor = report.get('anchor_view', 'C1')
+            filename = f"{anchor}-{target_view}-matches.npz"
             np.savez_compressed(staging / filename, first_xy=matches.first_xy,
                                 second_xy=matches.second_xy)
-            artifacts["pairs"].append({"first_view": "C1", "second_view": target_view,
+            artifacts["pairs"].append({"first_view": anchor, "second_view": target_view,
                                         "file": filename, "preprocessing": preprocessing})
         report.update(output=str(destination), artifacts=artifacts,
                       coordinates="original raster pixel centers; x right, y down")
