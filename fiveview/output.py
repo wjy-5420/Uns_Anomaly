@@ -1,6 +1,8 @@
 """Write flat class directories and the existing release's D1 detection IDs."""
 from collections import defaultdict
 import json
+import os
+from tempfile import NamedTemporaryFile
 
 from PIL import Image
 
@@ -12,8 +14,19 @@ D1_IDS = {code: index for index, code in enumerate(CODES)}
 
 
 def write_json(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
-                    encoding="utf-8")
+    content = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    temp_path = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+            temp_path = stream.name
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp_path, path)
+    finally:
+        if temp_path is not None and os.path.exists(temp_path):
+            os.unlink(temp_path)
+
 
 
 def png(path, pixels):

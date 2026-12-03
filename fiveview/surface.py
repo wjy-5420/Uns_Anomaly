@@ -1,8 +1,10 @@
 """ROI -> validated shared-surface projection -> sequential real AnomalyAny editing."""
 from contextlib import redirect_stdout
 import json
+import resource
 from pathlib import Path
 import sys
+from time import monotonic
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -144,9 +146,12 @@ def generate_surface_views(args, images, rois, masks, report, output, *, after_e
         raise ValueError('Generation requires official source, SD/CLIP weights and a fixed prompt pair')
     regions = {row['view']:native_region(final,args.size)
                for final,row in zip(masks,report['views'],strict=True) if row['status']=='visible'}
+    started = monotonic()
     with redirect_stdout(sys.stderr):
         editor = AnomalyAnyCPU(args.source,args.weights,args.clip_weights,variant=args.variant,
             iterations=1,use_clip_loss=needs_clip_loss(args.steps,args.edit_fraction),release_text_encoder=False)
+    report['inference_runtime'] = {'execution': 'one_model_sequential', 'tensor_batch_size': 1,
+                                   'model_load_seconds': monotonic()-started}
     index = token_index(editor.pipeline.tokenizer,args.prompt,args.defect_word)
     for image,roi,final,row in zip(images,rois,masks,report['views'],strict=True):
         if row['status']!='visible':
@@ -158,6 +163,7 @@ def generate_surface_views(args, images, rois, masks, report, output, *, after_e
         region=np.s_[top:bottom,left:right]
         row['generation_status']='running'
         write_json(output/'manifest.json',report)
+        started = monotonic()
         with redirect_stdout(sys.stderr):
             edited = editor.edit(image[region],final[region],prompt=args.prompt,
                 normal_prompt=args.normal_prompt,detailed_prompt=args.prompt,token_index=index,
@@ -169,7 +175,9 @@ def generate_surface_views(args, images, rois, masks, report, output, *, after_e
         with Image.open(destination) as raster:
             validate_surface_edit(image,np.asarray(raster.convert('RGB')),final,roi)
         row.update(metrics,generation_status='real_inference_success',region_xyxy=list(bounds),
-                   generated_sha256=file_sha(destination),actual_change_check='passed')
+                   generated_sha256=file_sha(destination),actual_change_check='passed',
+                   generation_seconds=monotonic()-started,
+                   peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
         png(output/row['view']/'generated-overlay.png',overlay(generated,final,~roi,f'{row["view"]}: actual edited pixels'))
         if after_edit is not None:
             after_edit(image, generated, final, row)

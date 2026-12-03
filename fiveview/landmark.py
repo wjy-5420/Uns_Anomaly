@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 import json
 import sys
+from time import monotonic
 
 import cv2
 import numpy as np
@@ -184,6 +185,7 @@ def run_landmark(args):
         raise ValueError('Full-surface review is separate from landmark transfer')
     if bool(args.mast3r_source) != bool(args.mast3r_weights) or bool(args.vggt_source) != bool(args.vggt_weights):
         raise ValueError('Supply source and weights together for each pair model')
+    run_started = monotonic()
     torch.set_num_threads(args.threads)
     output = args.output.resolve()
     if output.exists() or args.data_root.resolve() in (output, *output.parents):
@@ -193,7 +195,10 @@ def run_landmark(args):
     image_hashes = {c.view: file_sha(c.image) for c in product.captures}
     if plan['source_id'] != product.source_id or plan['image_sha256'] != image_hashes:
         raise ValueError('Landmark annotations must match the exact source rasters')
+    phase_started = monotonic()
     rois, exclusions, roi_records = ROIRegistry(args.roi_config, args.data_root).apply(product, images)
+    roi_seconds = monotonic()-phase_started
+    phase_started = monotonic()
     registration, cameras, pairs, verified = load_registration(args.registration, product, images)
     anchor = VIEWS.index(registration['anchor_view'])
     target = VIEWS.index(plan['target_view'])
@@ -224,7 +229,10 @@ def run_landmark(args):
             models['landmark_mast3r'] = model_identity(args.mast3r_source, args.mast3r_weights)
         if args.vggt_source:
             models['landmark_vggt'] = model_identity(args.vggt_source, args.vggt_weights)
+    pair_seconds = monotonic()-phase_started
+    phase_started = monotonic()
     validate_cameras((anchor_camera, target_camera), (images[anchor], images[target]))
+    pair_camera_inputs = (anchor_camera, target_camera)
     refinement = {'accepted': False, 'reason': 'not_requested'}
     if args.refine_pose:
         candidates = roi_matches(matches, rois[anchor], rois[target])
@@ -243,6 +251,7 @@ def run_landmark(args):
             target_camera, refinement = refine_pose(anchor_camera, target_camera, distant)
     proposed, local, points = check_local(
         anchor_camera, target_camera, matches, center, observed, args.radius, rois[anchor], rois[target])
+    projection_seconds = monotonic()-phase_started
     local['pose_refinement_outside_64px'] = refinement
     if plan['same_visible_feature_confirmed'] is not True or roi_records[target]['status'] != 'valid':
         local['numeric_reason'] = local['reason']
@@ -252,6 +261,12 @@ def run_landmark(args):
     masks[anchor], masks[target] = base, proposed
     output.mkdir(parents=True)
     np.savez_compressed(output/'local-matches.npz', **points)
+    if args.vggt_source:
+        for view, camera in zip((VIEWS[anchor], VIEWS[target]), pair_camera_inputs, strict=True):
+            np.savez_compressed(output/f'{view}-pair-camera.npz',
+                                extrinsic=camera.extrinsic, intrinsic=camera.intrinsic,
+                                depth=camera.depth, confidence=camera.confidence)
+
     report = dict(mode='landmark_based_partial_generation', source_id=product.source_id,
                   defect_id=args.defect_id, defect_code=args.defect_code, anchor_view=VIEWS[anchor],
                   anchor_xy=center.tolist(), target_view=VIEWS[target], radius_px=args.radius,
@@ -260,7 +275,9 @@ def run_landmark(args):
                   models=models, feature_rationale=plan['feature_rationale'], target_rotation_ccw_turns=turns,
                   prompt=args.prompt, normal_prompt=args.normal_prompt, seed=args.seed, size=args.size,
                   steps=args.steps, edit_fraction=args.edit_fraction, local_correspondences='local-matches.npz',
-                  generated_views=0, views=[], status='evaluated')
+                  generated_views=0, views=[], status='evaluated',
+                  timing={'roi_seconds':roi_seconds, 'pair_and_cache_seconds':pair_seconds,
+                          'projection_seconds':projection_seconds})
     for i, view in enumerate(VIEWS):
         info = {'status': 'excluded', 'reason': 'Outside the explicitly selected landmark pair'}
         if i == anchor:
@@ -309,5 +326,6 @@ def run_landmark(args):
             report['status'] = ('two_view_landmark_demonstration' if report['generated_views'] == 2
                                 else 'single_view_inference')
             comparison(output, report['views'])
+    report['timing']['total_seconds'] = monotonic()-run_started
     write_json(output/'manifest.json', report)
     return report
