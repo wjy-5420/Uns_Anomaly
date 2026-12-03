@@ -171,6 +171,76 @@ def comparison(output, rows):
     sheet.save(output/'comparison.jpg',quality=95)
 
 
+def finish_landmark(args, images, rois, masks, report, output):
+    if not report['input_hashes_verified']:
+        report.update(status='blocked', blocked_reason='Registration lacks verified source image hashes')
+        return
+    if args.source is None or args.weights is None or args.clip_weights is None:
+        raise ValueError('Provide the official AnomalyAny source and both sets of weights')
+    identity = {'anomalyany':model_identity(args.source,args.weights),
+                'clip_sha256':file_sha(args.clip_weights),'variant':args.variant,'defect_word':args.defect_word}
+    if 'generation_model' in report and report['generation_model'] != identity:
+        raise ValueError('Generation model or settings changed since the saved checkpoint')
+    report['generation_model'] = identity
+    try:
+        generate_surface_views(args, images, rois, masks, report, output,
+            after_edit=lambda source, generated, mask, row:
+                changed_overlay(source, generated, mask, row, output))
+    except Exception as error:
+        report.update(status='blocked', error=f'{type(error).__name__}: {error}')
+        for row in report['views']:
+            if row['generation_status'] == 'running':
+                row['generation_status'] = 'failed'
+        write_json(output/'manifest.json', report)
+        raise
+    report.pop('error', None)
+    report['status'] = ('two_view_landmark_demonstration' if report['generated_views'] == 2
+                        else 'single_view_inference')
+    comparison(output, report['views'])
+
+
+def resume_landmark(args, output):
+    from .surface import validate_surface_edit
+    started = monotonic()
+    if not args.generate:
+        raise ValueError('Landmark resume requires --generate')
+    report = json.loads((output/'manifest.json').read_text())
+    identity = {key:getattr(args,key) for key in ('source_id','defect_id','defect_code',
+                                                  'prompt','normal_prompt','seed','size','steps','edit_fraction')}
+    identity.update(radius_px=args.radius,plan_sha256=file_sha(args.landmark_plan),
+                    roi_config_sha256=file_sha(args.roi_config),
+                    registration_sha256=file_sha(args.registration/'probe.json'))
+    if not all(report.get(k)==v for k,v in identity.items()):
+        raise ValueError('Saved landmark configuration changed')
+    product, images = product_input(args.data_root,args.source_id)
+    masks, rois = [], []
+    completed = 0
+    for capture,image,row in zip(product.captures,images,report['views'],strict=True):
+        view = capture.view
+        folder = output/view
+        if row['view']!=view or row['image_sha256']!=file_sha(capture.image):
+            raise ValueError('Saved view IDs or source hashes differ')
+        for name, masks_list in (('roi',rois),('projected-mask',masks)):
+            path = folder/f'{name}.png'
+            if row['input_artifact_sha256'][name]!=file_sha(path):
+                raise ValueError('Saved ROI or mask hash differs')
+            with Image.open(path) as raster:
+                masks_list.append(np.asarray(raster.convert('L'))>0)
+        if row['generation_status']=='real_inference_success':
+            path = folder/'generated.png'
+            if file_sha(path)!=row['generated_sha256']:
+                raise ValueError('Previously generated view hash differs')
+            with Image.open(path) as raster:
+                validate_surface_edit(image,np.asarray(raster.convert('RGB')),masks[-1],rois[-1])
+            completed += 1
+    report['generated_views'] = completed
+    report['reused_generated_views'] = completed
+    finish_landmark(args,images,rois,masks,report,output)
+    report['timing']['resume_seconds'] = monotonic()-started
+    write_json(output/'manifest.json',report)
+    return report
+
+
 def run_landmark(args):
     import torch
 
@@ -190,8 +260,12 @@ def run_landmark(args):
     run_started = monotonic()
     torch.set_num_threads(args.threads)
     output = args.output.resolve()
-    if output.exists() or args.data_root.resolve() in (output, *output.parents):
-        raise ValueError('Use a new output directory outside original data')
+    if args.data_root.resolve() in (output, *output.parents):
+        raise ValueError('Use an output directory outside original data')
+    if getattr(args,'resume_landmark',False):
+        return resume_landmark(args,output)
+    if output.exists():
+        raise ValueError('Use a new output directory or --resume-landmark')
     plan = json.loads(args.landmark_plan.read_text())
     product, images = product_input(args.data_root, args.source_id)
     image_hashes = {c.view: file_sha(c.image) for c in product.captures}
@@ -318,6 +392,8 @@ def run_landmark(args):
         png(folder/'source.png', images[i])
         png(folder/'roi.png', rois[i].astype(np.uint8)*255)
         png(folder/'projected-mask.png', masks[i].astype(np.uint8)*255)
+        row['input_artifact_sha256'] = {name:file_sha(folder/f'{name}.png')
+                                       for name in ('roi','projected-mask')}
         visual = mark(overlay(images[i], rois[i], exclusions[i]), point)
         png(folder/'landmark-overlay.png', visual)
         if i == target:
@@ -332,23 +408,7 @@ def run_landmark(args):
             png(folder/'reprojection-overlay.png', np.asarray(raster))
     write_json(output/'manifest.json', report)
     if args.generate:
-        if not verified:
-            report.update(status='blocked', blocked_reason='Registration lacks verified source image hashes')
-        else:
-            try:
-                generate_surface_views(args, images, rois, masks, report, output,
-                    after_edit=lambda source, generated, mask, row:
-                        changed_overlay(source, generated, mask, row, output))
-            except Exception as error:
-                report.update(status='blocked', error=f'{type(error).__name__}: {error}')
-                for row in report['views']:
-                    if row['generation_status'] == 'running':
-                        row['generation_status'] = 'failed'
-                write_json(output/'manifest.json', report)
-                raise
-            report['status'] = ('two_view_landmark_demonstration' if report['generated_views'] == 2
-                                else 'single_view_inference')
-            comparison(output, report['views'])
+        finish_landmark(args,images,rois,masks,report,output)
     report['timing']['total_seconds'] = monotonic()-run_started
     write_json(output/'manifest.json', report)
     return report

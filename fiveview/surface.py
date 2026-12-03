@@ -144,6 +144,10 @@ def projection_for_view(mask, anchor_camera, target_camera, roi, registration_va
 def generate_surface_views(args, images, rois, masks, report, output, *, after_edit=None):
     if None in (args.source,args.weights,args.clip_weights,args.prompt,args.normal_prompt):
         raise ValueError('Generation requires official source, SD/CLIP weights and a fixed prompt pair')
+    pending = [row for row in report['views'] if row['status']=='visible'
+               and row['generation_status']!='real_inference_success']
+    if not pending:
+        return
     regions = {row['view']:native_region(final,args.size)
                for final,row in zip(masks,report['views'],strict=True) if row['status']=='visible'}
     started = monotonic()
@@ -157,6 +161,8 @@ def generate_surface_views(args, images, rois, masks, report, output, *, after_e
         if row['status']!='visible':
             if row['generation_status'] == 'not_run':
                 row['generation_status']='skipped_geometrically_invisible'
+            continue
+        if row['generation_status']=='real_inference_success':
             continue
         bounds = regions[row['view']]
         left,top,right,bottom=bounds

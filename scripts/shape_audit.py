@@ -47,7 +47,8 @@ def run(source,output):
     cameras=[]
     for view in (av,bv):
         with np.load(source/f'{view}-pair-camera.npz') as d:
-            ext=row['pose_refinement_outside_64px']['candidate_extrinsic'] if view==bv else d['extrinsic']
+            fit=row['pose_refinement_outside_64px']
+            ext=fit['candidate_extrinsic'] if view==bv and fit['accepted'] else d['extrinsic']
             cameras.append(Camera(np.asarray(ext),d['intrinsic'],d['depth'],d['confidence']))
     try:
         predicted=project(Defect(0,source_mask,report['defect_code'],{}),cameras)[1]
