@@ -1,0 +1,23 @@
+[
+  {
+    "case": "eraser/OK/S0020/20231004154631",
+    "E7_changed": 26524,
+    "E9_changed": 3884,
+    "E7_changed_outside_narrow_mask": 22641,
+    "E9_changed_outside_narrow_mask": 0
+  },
+  {
+    "case": "eraser/OK/S0021/20231004154659",
+    "E7_changed": 26565,
+    "E9_changed": 3886,
+    "E7_changed_outside_narrow_mask": 22678,
+    "E9_changed_outside_narrow_mask": 0
+  },
+  {
+    "case": "eraser/OK/S0022/20231004154717",
+    "E7_changed": 26551,
+    "E9_changed": 3885,
+    "E7_changed_outside_narrow_mask": 22666,
+    "E9_changed_outside_narrow_mask": 0
+  }
+]

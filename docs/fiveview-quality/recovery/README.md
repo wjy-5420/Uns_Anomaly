@@ -91,3 +91,83 @@ S0020/S0021/S0022의 C1을 고정하고 seed 11/42/73과 E0 기존 가이드, E2
 ![독립 실제 HS 확대 컷과 라벨](evidence/eraser-real-hs.jpg)
 
 [36장 데이터와 독립 HS 통계](eraser-confirmation.json)
+
+## 좁은 스크래치 마스크와 재로딩 대조
+
+E9는 E7의 가이드·crop·프롬프트·강도를 유지하고 가이드 흔적 주변에만 편집을 허용했다. 세 원본 seed 42에서 실제 추론해 변경 영역을 약 26,500픽셀에서 약 3,885픽셀로 줄였다. E7이 바꿨던 좁은 영역 밖 22,641–22,678픽셀을 E9는 모두 보존했다. S0021에서 큰 덩어리 형태가 줄었으나 일부 컷에는 복합 자국이 남았고 E9는 한 seed만 검증했다. 기본 정책은 보류한다.
+
+![같은 시드의 기존 E7과 좁은 E9 마스크 실제 결과](evidence/eraser-narrow.jpg)
+
+두 E9 컷의 B1 순차 재사용과 B0 재로딩 결과는 PNG SHA256이 각각 일치했다. 두 컷의 모델 로드+생성 합산은 B1 52.4초, B0 53.9초다. 전체 프로세스 B1은 세 장 83.33초, B0는 두 장 58.90초였다. 관측 피크 RSS는 각각 5,482,292KiB와 6,406,552KiB였다. CPU 기본 경로는 B1이다.
+
+## mint C2 실제 측면 검증
+
+독립 구멍 경계에 걸친 요청 마스크 52픽셀을 제거한 뒤 S0002 C2의 실제 AnomalyAny YW를 실행했다. 최종 마스크 1,081픽셀에서 RGB 변경이 있었고, 저장 PNG 기준 독립 구멍·독립 배경·허용 ROI 밖·최종 마스크 밖 변경은 각각 **0픽셀**이다. 확대 원본에서 구멍 바깥 제품 표면에 어두운 입자가 보였다. 팀원이 완료한 C1의 별도 실험과 구분한다.
+
+![독립 보호 영역을 사용한 mint C2 실제 YW](evidence/mint-c2-yw.jpg)
+
+C3–C5에서는 밝은 내부 벽을 포함하는 독립 윤곽의 승인 근거를 확보하지 않아 생성하지 않았다. [독립 픽셀 재검사](mint-c2-independent-pixel-check.json)
+
+## end_cap 복구와 자동 후보 실제 추론
+
+S0001의 원본 해상도 출력이 유실돼 두 뷰만 복원했다. 새 MASt3R 대응점과 VGGT 카메라를 독립 프로세스로 저장하고 pairwise VGGT 및 64px 밖 자세 보정으로 C2→C4를 재현했다. 이전과 같은 중심 오차 0.414px, 국소 P90 1.619px, 변경 C2 796 / C4 781픽셀, 외부 0이었다. affine 대비 마스크 IoU는 homography 0.973, 깊이 투영 0.923으로 재현됐다.
+
+새 S0002 C2→C4는 양방향 SIFT 자동 후보에 대해 원본의 오른쪽 걸쇠와 아래 홈, 인접 벽을 대조했다. 기준점 C2 (835.26, 457.67), 독립 대응점 C4 (803.15, 505.10), VGGT 투영 C4 (802.62, 501.39)다. 국소 대응 39개, 순·역방향 P90 2.24/3.31px, 중심 상대 깊이 차이 1.57%, 전체 마스크 affine 대비 깊이 투영 IoU 0.965다. 실제 PS는 C2 **806**, C4 **770**픽셀을 변경했고 두 뷰 모두 ROI 및 마스크 밖 0이었다. 모델 상대 깊이에 실제 물리 단위를 부여하지 않았다.
+
+![S0002 자동 후보의 원본 확대](evidence/endcap-auto-s0002-review.jpg)
+
+![다른 개체 S0002의 자동 C2→C4 실제 PS 결과](evidence/endcap-auto-s0002.jpg)
+
+네 개체 40쌍을 이미지 특징 수준에서 탐색했다. 자동 후보가 새 실제 생성까지 통과한 쌍은 1/40이고, S0001 수동 기준은 별도 재현이다. 새 모델로 검사한 S0002/S0003/S0004 C2→C4의 후보 수는 6/7/2, 양방향 수치 통과는 1/0/0이었다. S0001의 다른 위치인 짧은 돌기는 수치를 통과했지만 반복 구조에 대한 식별 근거가 부족해 제외했다. 두 부분 제품의 C1/C3/C5는 이 결함의 VISIBILITY_UNKNOWN 상태다. [#3](https://github.com/wjy-5420/Uns_Anomaly/issues/3) · [#7](https://github.com/wjy-5420/Uns_Anomaly/issues/7)
+
+## 기준 생성 잔차 전파
+
+S0001 C2의 실제 생성 차이를 지지 영역, alpha, 밝기, 색상, 고주파 성분으로 분리했다. V4-B는 주변 밝기·대비의 제한된 보정과 경계 blending을 적용했다. 외부 보정된 표면 법선은 확보하지 못했다. V4-C는 V4-B를 실제 공식 RGB 초기 이미지 입력으로 전달해 단일 denoising step을 적용했다.
+
+| C4 방식 | 종류 | 강한 변화 IoU, threshold 12 | 고주파 상관 | 중심 차이 px |
+|---|---|---:|---:|---:|
+| V2 | 실제 공통 마스크 생성 | 0.280 | 0.447 | 3.106 |
+| V3 | 이전 가이드 실험 보고값 | 0.316 | 0.621 | — |
+| V4-A | 잔차 투영 합성 | 0.863 | 0.992 | 0.757 |
+| V4-B | 조명 적응 합성 | 0.777 | 0.984 | 1.189 |
+| V4-C | 실제 AnomalyAny 제한 보정 | 0.391 | 0.741 | 1.583 |
+
+V4-A/B/C 모두 ROI·마스크 밖 변경 0픽셀이다. V4-C의 cutoff 6/12/18/24 IoU는 0.435/0.391/0.407/0.422다. 합성 방식은 동일 잔차를 옮기므로 수치만으로 자연스러움을 승인하지 않는다. V4-C는 확대에서 V2의 파란 반점보다 기준 생성의 어두운 흠집에 가까웠다. 품질 비교는 한 개체의 한 쌍이고 실제 5뷰 물리 일관성을 승인하지 않았다.
+
+![V2, 합성 V4-A/B, 실제 보정 V4-C](evidence/endcap-v4.jpg)
+
+## 최종 확인 범위
+
+해시가 검증된 신규 실제 모델 출력 **47회**다. eraser 확인 36, 좁은 마스크 3, 재로딩 벤치마크 2, mint C2 1, S0001 복원 2, S0002 자동 후보 2, V4-C 1회다. 재로딩 두 장은 재사용 조건과 동일한 바이트이므로 고유 출력은 45장이다. V4-A/B 합성은 집계에서 제외했다. 완전한 5뷰 승인 **0**, 부분 성공 **end_cap 2개체**다.
+
+모델별 최대 peak RSS는 MASt3R 5,704,876KiB, VGGT 5,480,360KiB, AnomalyAny 6,406,552KiB였다. RAM 9.71GiB, swap 8.86GiB WSL에서 기록한 최소 MemAvailable은 3,521,268KiB, 최소 SwapFree는 8,614,744KiB였다. GPU는 사용하지 못했다. [전체 수치·뷰별 판정·자원 계측](experiment-results.json)
+
+unittest 38개와 git diff --check를 통과했다. #2는 CLOSED 상태 유지, #1·#3·#4는 부분 해결 상태로 OPEN이다. #5~#8은 기존 후속 범위를 유지한다.
+
+### 재현 명령 추가
+
+정규화 점 및 조건을 바꿔가며 원본 결함이 없는 뷰에 편집을 억지로 배치하지 않는다. S0002의 실제 실행은 저장된 자동 수치와 원본 검수 이미지 해시를 연결한다.
+
+```bash
+ARGS=(--data "$HOME/MV/dataset" --models "$ROOT" --output "$OUT/extra-pairs"
+  --cases end_cap/OK/S0002/20231009173048 end_cap/OK/S0003/20231009173100 end_cap/OK/S0004/20231009173417)
+for phase in match geometry; do
+  bash scripts/serial_quality.sh "$OUT" "extra-$phase" "$PY" -m scripts.endcap_pairs --phase "$phase" "${ARGS[@]}"
+done
+"$PY" -m scripts.endcap_pairs --phase audit "${ARGS[@]}"
+"$PY" -m scripts.endcap_candidate_sheet --data "$HOME/MV/dataset" --output "$OUT/candidates" \
+  "$OUT/graph-screen.json" "$OUT/extra-pairs/manifest.json"
+bash scripts/serial_quality.sh "$OUT" auto-pair "$PY" -m scripts.auto_pair_edit \
+  --data "$HOME/MV/dataset" --models "$ROOT" --geometry "$OUT/extra-pairs/0002" \
+  --candidates "$OUT/candidates" --review docs/fiveview-quality/recovery/s0002-auto-review.json \
+  --output "$OUT/endcap-auto-s0002"
+
+bash scripts/serial_quality.sh "$OUT" mint-c2 "$PY" -m scripts.mint_quality \
+  --data "$HOME/MV/dataset" --models "$ROOT" --output "$OUT/mint-reviewed-c2" \
+  --roi configs/roi/representatives.toml --guide --view C2 \
+  --annotations docs/fiveview-quality/validation-20261203/mint-roi-annotations/S0002 \
+  mint/OK/S0002/20230908131600
+"$PY" -m scripts.summarize_recovery "$OUT" "$OUT/summary.json"
+```
+
+graph-screen.json은 scripts.endcap_graph에서 S0001 등록 경로를 --registration으로 전달하고, 실제 두 시점 추정 카메라를 --pair-geometry로 전달해 만든다. 입력 제품은 위 세 제품과 baseline S0001이다. 후보 번호와 이미지 해시는 이 선택 순서를 기준으로 한다. 렌더링 파일 해시가 달라지면 새 비교를 열어 실제 표면을 독립적으로 검수한다. Git에 기록된 재현 이력에서 복원한 S0001 C2/C4의 실제 PNG 해시는 이전 기준과 각각 완전히 일치했다.
