@@ -62,3 +62,11 @@ V4-A와 V4-B는 기준 실제 출력의 상대 잔차를 다른 시점에 투영
 ![독립 주석, 자동 제안과 보호 수정 비교](evidence/mint-annotation-audit.jpg)
 
 [주석별 IoU, 경계 P95, 동일 요청의 M0–M3 면적과 변경 후보](mint-annotation-audit.json)
+
+## 실제 다중 시점 PS 참조
+
+별도 NG 제품 S0001/S0003/S0004에서 원본과 PS 주석 15뷰를 읽었다. 동일 제품의 얇은 가장자리 결함은 여러 뷰에서 반대편처럼 보이는 경계에 나타난다. 예를 들어 NG S0001의 C2 마스크 중심은 원본 (665, 208), C4는 (640, 707)이다. 이 리그의 촬영은 위쪽 카메라와 주변 4대로 구성된다. 예측으로 맞춘 ROI의 낮은 잔차나 비슷한 외곽 위치만으로 다른 뷰의 동일 표면을 승인할 수 없다. NG의 가장자리 마스크는 정상 샘플의 내부 걸쇠 위치와 다른 표면이므로, 이 사례로 기존 국소 매칭을 직접 기각하거나 승인하지 않는다. [Real-IAD 논문](https://openaccess.thecvf.com/content/CVPR2024/papers/Wang_Real-IAD_A_Real-World_Multi-View_Dataset_for_Benchmarking_Versatile_Industrial_Anomaly_Detection_CVPR_2024_paper.pdf)
+
+![실제 end_cap PS 주석이 보이는 다중 시점 비교](evidence/endcap-real-ps.jpg)
+
+[각 NG 뷰의 면적, 중심, 주석 해시](endcap-real-ps.json)

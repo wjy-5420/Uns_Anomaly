@@ -15,6 +15,22 @@ from fiveview.surface import load_registration
 from fiveview.types import Camera, VIEWS
 
 
+def outcome(result, has_roi, has_geometry):
+    if not has_roi:
+        return 'ROI_UNVERIFIED'
+    if not has_geometry:
+        return 'GEOMETRY_NOT_RUN'
+    candidates=result['candidates']
+    if any(c['numeric_pass'] for c in candidates):
+        return 'NUMERIC_CANDIDATE_REVIEW'
+    diluted=[x.get('reason','') or '' for c in candidates for x in (c['forward'],c['reverse'])]
+    if any('depth' in text.lower() for text in diluted):
+        return 'DEPTH_OR_PROJECTION_DISAGREEMENT'
+    if not candidates or all('correspondence' in text.lower() for text in diluted):
+        return 'INSUFFICIENT_CORRESPONDENCES'
+    return 'SURFACE_OR_POSITION_UNCONFIRMED'
+
+
 def run(args):
     cv2.setNumThreads(2)
     registry=ROIRegistry(args.roi,args.data)
@@ -56,7 +72,9 @@ def run(args):
                 cams=(cams[i],cams[j])
             rois=(masks[i],masks[j]) if all(records[k]['status']=='valid' for k in (i,j)) else None
             result=discover_pair(features[i],features[j],dense,cams,rois)
-            result.update(anchor=view,target=target,dense_match_count=len(dense.first_xy) if dense else None)
+            result.update(anchor=view,target=target,dense_match_count=len(dense.first_xy) if dense else None,
+                          outcome=outcome(result,rois is not None,cams is not None),
+                          visibility='VISIBILITY_UNKNOWN',physical_surface_verified=False)
             report['edges'].append(result)
         product_results.append(report)
         write_json(args.output,{'products':product_results,'seconds':monotonic()-start})

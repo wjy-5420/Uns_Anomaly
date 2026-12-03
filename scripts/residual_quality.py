@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+from time import monotonic
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -46,15 +47,15 @@ def run(args):
                 **canonical_metrics(base,anchor_edit,target,raster,mask1,mask2,matrix),
                 **threshold_audit(base,anchor_edit,target,raster,mask1,mask2,matrix),
                 'sha256':file_sha(file),'method':kind}
-    layers = defect_layers(base,anchor_edit,mask1)
-    np.savez_compressed(args.output/'canonical-layers.npz', **layers)
-    raw = shared_residual(base,anchor_edit,mask1,target,mask2,matrix)
-    adapted,lighting = lighting_adjusted_residual(base,layers,target,mask2,matrix)
     results_path=args.output/'manifest.json'
     prior=json.loads(results_path.read_text()) if results_path.exists() else {}
     identity=file_sha(path)
     if prior and prior.get('landmark_sha256')!=identity:
         raise ValueError('Baseline inputs differ from checkpoint')
+    layers = defect_layers(base,anchor_edit,mask1)
+    np.savez_compressed(args.output/'canonical-layers.npz', **layers)
+    raw = shared_residual(base,anchor_edit,mask1,target,mask2,matrix)
+    adapted,lighting = lighting_adjusted_residual(base,layers,target,mask2,matrix)
     results={'landmark_sha256':identity,'source_id':record['source_id'],'defect_id':record['defect_id'],
              'pair':[av,bv],'relative_surface_coordinates':'anchor original pixels',
              'fiveview_approved':False,
@@ -63,6 +64,8 @@ def run(args):
              'V2':measure('V2',independent,'cached real AnomalyAny baseline'),
              'V4-A':measure('V4-A',raw,'residual transfer composition'),
              'V4-B':{**measure('V4-B',adapted,'illumination-adapted composition'),'lighting':lighting}}
+    if 'V4-C' in prior:
+        results['V4-C']=prior['V4-C']
     write_json(results_path,results)
     size=record['size']
     x,y,right,bottom=native_region(mask2,size)
@@ -73,17 +76,23 @@ def run(args):
             raise ValueError('Previously refined output hash differs')
         with Image.open(saved) as image:
             adjusted=np.asarray(image.convert('RGB'))
+        timing=prior['V4-C']['timing']
     else:
         root=args.models
+        started=monotonic()
         editor=AnomalyAnyCPU(root/'third_party/anomalyany',root/'weights/stable-diffusion-v1-5',
                              root/'weights/ViT-L-14.pt',variant='fp16',use_clip_loss=False,release_text_encoder=False)
+        timing={'model_load_seconds':monotonic()-started}
+        started=monotonic()
         adjusted=target.copy()
         prompt=record['prompt']
         adjusted[region]=editor.edit(target[region],mask2[region],prompt=prompt,
             normal_prompt=record['normal_prompt'],detailed_prompt=prompt,
             token_index=token_index(editor.pipeline.tokenizer,prompt,'damage'),
             size=size,steps=4,seed=record['seed'],edit_fraction=.25,guide_image=adapted[region])
-    results['V4-C']=measure('V4-C',adjusted,'real AnomalyAny single denoising step with adapted init image')
+        timing['generation_seconds']=monotonic()-started
+    results['V4-C']={**measure('V4-C',adjusted,'real AnomalyAny single denoising step with adapted init image'),
+                    'timing':timing}
     write_json(results_path,results)
     image=Image.new('RGB',(1250,275),'white')
     draw=ImageDraw.Draw(image)

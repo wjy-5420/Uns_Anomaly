@@ -1,0 +1,137 @@
+[
+  {
+    "image": "end_cap_0001_NG_PS_C1_20231011101041.jpg",
+    "mask_sha256": "2ec4d8855eae5ae58547104c1d8c43e0106ef039017e9be783836efebf294471",
+    "pixels": 841,
+    "centroid_xy": [
+      638.909631391201,
+      838.7098692033294
+    ]
+  },
+  {
+    "image": "end_cap_0001_NG_PS_C2_20231011101041.jpg",
+    "mask_sha256": "d61548786b9165c886bf6904e05e96651855e162ade3c68f07401e65ed0f3d0f",
+    "pixels": 435,
+    "centroid_xy": [
+      665.1379310344828,
+      208.2528735632184
+    ]
+  },
+  {
+    "image": "end_cap_0001_NG_PS_C3_20231011101041.jpg",
+    "mask_sha256": "d35510a950478b45134de224e45068644f82dc39c6ab463cf2a6384e3ce2af0a",
+    "pixels": 691,
+    "centroid_xy": [
+      897.9956584659914,
+      588.616497829233
+    ]
+  },
+  {
+    "image": "end_cap_0001_NG_PS_C4_20231011101041.jpg",
+    "mask_sha256": "8789f632088e71f131029a20bf1bec2a0b612cf9ff5524baee235fd410ad2631",
+    "pixels": 1038,
+    "centroid_xy": [
+      640.2890173410404,
+      706.806358381503
+    ]
+  },
+  {
+    "image": "end_cap_0001_NG_PS_C5_20231011101041.jpg",
+    "mask_sha256": "27b5e07c865337e789aa2ed49900eefc7d42b44d05ef7d2e19cf06f2b822063d",
+    "pixels": 1016,
+    "centroid_xy": [
+      899.875,
+      364.84645669291336
+    ]
+  },
+  {
+    "image": "end_cap_0003_NG_PS_C1_20231011101117.jpg",
+    "mask_sha256": "57a9b30f99528eb075db6cbd56f32f6e183023b734e9edd17f25599be894ed9b",
+    "pixels": 238,
+    "centroid_xy": [
+      619.6638655462185,
+      832.1512605042017
+    ]
+  },
+  {
+    "image": "end_cap_0003_NG_PS_C2_20231011101117.jpg",
+    "mask_sha256": "732ad71e721d6cce8a0a41327ea1d44d7d16f3854531b7e3936ed7a0089f8f8b",
+    "pixels": 167,
+    "centroid_xy": [
+      634.3892215568862,
+      215.91616766467067
+    ]
+  },
+  {
+    "image": "end_cap_0003_NG_PS_C3_20231011101117.jpg",
+    "mask_sha256": "b0412b31195bff3a15703f624aa5604dce08dad887d801f9cf61b7a00c9a377f",
+    "pixels": 186,
+    "centroid_xy": [
+      886.6612903225806,
+      569.494623655914
+    ]
+  },
+  {
+    "image": "end_cap_0003_NG_PS_C4_20231011101117.jpg",
+    "mask_sha256": "f718a9c3f8b633abf951a580ffffac49dbc87277c232f2a68a61370cea4c344b",
+    "pixels": 447,
+    "centroid_xy": [
+      617.0223713646533,
+      706.4026845637584
+    ]
+  },
+  {
+    "image": "end_cap_0003_NG_PS_C5_20231011101117.jpg",
+    "mask_sha256": "4dd735a3afcf3747a54922434bb495d9ae0f97403b0aaa9e01e52e6c9d7dab7a",
+    "pixels": 258,
+    "centroid_xy": [
+      891.7751937984497,
+      383.22093023255815
+    ]
+  },
+  {
+    "image": "end_cap_0004_NG_PS_C1_20231011101227.jpg",
+    "mask_sha256": "ec8f79c6c6d35d0ace9b65ec6f12ff63e16751fa33327878a378af5dc8b87732",
+    "pixels": 1013,
+    "centroid_xy": [
+      828.076011846002,
+      687.1312931885489
+    ]
+  },
+  {
+    "image": "end_cap_0004_NG_PS_C2_20231011101227.jpg",
+    "mask_sha256": "bc471d77d7687ed3c6de81e74d60aea0f1a7c2e14afd489070707167bf5869fb",
+    "pixels": 1382,
+    "centroid_xy": [
+      873.0832127351664,
+      315.48263386396525
+    ]
+  },
+  {
+    "image": "end_cap_0004_NG_PS_C3_20231011101227.jpg",
+    "mask_sha256": "37c0aebb2fe7177b0b004c09d777dfd70ee6cadfcb8fcc5f155caf3c6c57eb44",
+    "pixels": 1575,
+    "centroid_xy": [
+      719.1403174603174,
+      749.4050793650794
+    ]
+  },
+  {
+    "image": "end_cap_0004_NG_PS_C4_20231011101227.jpg",
+    "mask_sha256": "dca8ab677ac9246b6d5deebd44de5e228121bb183e21c8cb4bf5adc82e3c18f9",
+    "pixels": 815,
+    "centroid_xy": [
+      856.519018404908,
+      574.7914110429448
+    ]
+  },
+  {
+    "image": "end_cap_0004_NG_PS_C5_20231011101227.jpg",
+    "mask_sha256": "064e15289b64f421a0061d3cf282af10b992e80b53fb2febfa9bb39c777c6b99",
+    "pixels": 851,
+    "centroid_xy": [
+      730.4488836662749,
+      212.31257344300823
+    ]
+  }
+]

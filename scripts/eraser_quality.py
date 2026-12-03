@@ -57,8 +57,9 @@ def run(args):
     samples=[r for r in refs if r['split']=='calibration']
     typical=sorted(samples,key=lambda r:r['major_extent_px'])[len(samples)//2]
     file=output/'manifest.json'
-    config={'cases':args.cases,'experiments':args.experiments,'seeds':args.seeds,'models':str(args.models.resolve())}
+    config={'cases':args.cases,'experiments':args.experiments,'seeds':args.seeds,'models':str(args.models.resolve()),'execution':args.execution}
     state=json.loads(file.read_text()) if file.exists() else {'config':config,'reference':refs,'edits':{}}
+    state['config'].setdefault('execution','reuse')
     if state['config'] != config:
         raise ValueError('Resume configuration changed')
     editor=None
@@ -91,8 +92,16 @@ def run(args):
                     mask=mask & (((xx-x.mean())/(np.ptp(x)*.51))**2+((yy-y.mean())/(np.ptp(y)*.32))**2 <= 1)
                 elif variant=='E5':
                     condition=np.rint(.75*source.astype(float)+.25*guide).astype(np.uint8)
-                elif variant in ('E6','E7','E8'):
-                    condition=scratch_guide(source,mask,seed,typical if variant=='E7' else None)
+                elif variant in ('E6','E7','E8','E9'):
+                    condition=scratch_guide(source,mask,seed,typical if variant in ('E7','E9') else None)
+                    if variant=='E9':
+                        # Keep the calibrated guide and crop. Limit the allowed edit to
+                        # the guide trace and a halo for the model's latent grid.
+                        trace=np.max(np.abs(condition.astype(np.int16)-source),axis=-1)>3
+                        halo=cv2.dilate(trace.astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))>0
+                        mask=mask & halo
+                        if int(mask.sum())<64:
+                            raise ValueError('Narrow scratch support too small')
                 if condition is not None:
                     condition = np.where(mask[...,None],condition,source)
                 if editor is None:
@@ -119,6 +128,9 @@ def run(args):
                     'source_sha256':image_sha,'seconds':monotonic()-start,
                     'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
                 write_json(file,state)
+                if args.execution=='reload':
+                    del editor
+                    editor=None
             variants=args.experiments
             sheet=Image.new('RGB',(200*(len(variants)+1),220),'white');draw=ImageDraw.Draw(sheet)
             for i,v in enumerate(['source',*variants]):
@@ -131,7 +143,8 @@ def run(args):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for k in ('data','output','models'):parser.add_argument(f'--{k}',type=Path,required=True)
-    parser.add_argument('--experiments',nargs='+',choices=[f'E{x}' for x in range(9)],required=True)
+    parser.add_argument('--execution',choices=('reuse','reload'),default='reuse')
+    parser.add_argument('--experiments',nargs='+',choices=[f'E{x}' for x in range(10)],required=True)
     parser.add_argument('--seeds',nargs='+',type=int,required=True)
     parser.add_argument('--cases',nargs='+',required=True)
     run(parser.parse_args())

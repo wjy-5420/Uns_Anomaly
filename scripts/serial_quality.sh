@@ -18,6 +18,7 @@ done
 date -Is > "$prefix.started"
 awk '/^(MemTotal|MemAvailable|SwapTotal|SwapFree):/' /proc/meminfo > "$prefix.memory-before"
 (
+    exec 9>&-
     while true; do
         printf '%s ' "$(date -Is)"
         awk '/^(MemAvailable|SwapFree):/{printf "%s%s ",$1,$2} END{print ""}' /proc/meminfo
