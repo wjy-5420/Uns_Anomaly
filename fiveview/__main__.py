@@ -45,6 +45,7 @@ def input_identity(args, product, images):
             "input_mode": "ordered_images" if args.images else "realiad",
             "views": [c.view for c in product.captures[:len(images)]],
             "inputs": [{"view": c.view, "image": str(c.image.resolve()),
+                        "image_sha256": hashlib.sha256(c.image.read_bytes()).hexdigest(),
                         "height": int(image.shape[0]), "width": int(image.shape[1])}
                        for c, image in zip(product.captures, images)]}
 
@@ -73,6 +74,10 @@ def probe_input(args):
         return product, images, torch.__version__
     if args.data_root is None:
         raise ValueError("Provide --images, --data-root or REALIAD_DATA_ROOT")
+    if args.source_id is not None:
+        from .roi import product_input
+        product,images=product_input(args.data_root,args.source_id)
+        return product,images[:args.views],torch.__version__
     products, _, _ = inventory(args.data_root)
     product = next((p for p in products if p.code == "OK" and (
         args.source_id is None or p.source_id == args.source_id)), None)
@@ -185,16 +190,22 @@ def probe_appearance(args, product, image, result, started):
 
 def register(args):
     product, images, version = probe_input(args)
+    views = [c.view for c in product.captures[:len(images)]]
+    if args.anchor_view not in views:
+        raise ValueError('Anchor view is not among the selected input images')
+    anchor_index = views.index(args.anchor_view)
     started = monotonic()
     cameras = VGGTGeometry(args.vggt_source, args.vggt_weights, args.vggt_size).infer(images)
     validate_cameras(cameras, images)
     with redirect_stdout(sys.stderr):
         matcher = MASt3RMatching(args.mast3r_source, args.mast3r_weights, args.mast3r_size)
     results, pairs = {}, []
-    for index, target in enumerate(images[1:], 1):
-        matches = matcher.match(images[0], target)
+    for index, target in enumerate(images):
+        if index == anchor_index:
+            continue
+        matches = matcher.match(images[anchor_index], target)
         pairs.append((product.captures[index].view, matches, matcher.last_preprocessing))
-        metrics = registration_metrics(cameras[0], cameras[index], matches)
+        metrics = registration_metrics(cameras[anchor_index], cameras[index], matches)
         median = metrics["median_reprojection_error_px"]
         metrics["passes_diagnostic_thresholds"] = (
             metrics["reprojectable_matches"] >= args.min_matches
@@ -202,20 +213,26 @@ def register(args):
         )
         results[product.captures[index].view] = metrics
     report = {"mode": "real_model_registration_diagnostic", **input_identity(args, product, images),
-            "device": "cpu", "torch": version, "anchor_view": "C1", "results": results,
+            "device": "cpu", "torch": version, "anchor_view": args.anchor_view, "results": results,
             "min_matches": args.min_matches, "max_median_error_px": args.max_median_error,
             "seconds": round(monotonic() - started, 2),
             "models": {"vggt": model_identity(args.vggt_source, args.vggt_weights),
                        "mast3r": model_identity(args.mast3r_source, args.mast3r_weights)}}
     if args.output is not None:
         save_diagnostic(args.output, report, cameras=cameras, pairs=pairs)
+        from .registration import reprojection_overlay
+        for view, matches, _ in pairs:
+            index = views.index(view)
+            png(args.output / f'{args.anchor_view}-{view}-reprojection.png',
+                reprojection_overlay(images[index], cameras[anchor_index], cameras[index], matches,
+                                     f'{args.anchor_view}-{view}: green=match red=projection'))
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description="Real-IAD five-view dataset foundation")
     subcommands = parser.add_subparsers(dest="command", required=True)
-    commands = {name: subcommands.add_parser(name) for name in ("inventory", "plan", "generate", "probe", "register", "preview")}
+    commands = {name: subcommands.add_parser(name) for name in ("inventory", "plan", "generate", "probe", "register", "preview", "roi", "surface")}
     for command in commands.values():
         command.add_argument("--data-root", type=Path, default=os.getenv("REALIAD_DATA_ROOT"))
     for name in ("plan", "generate"):
@@ -258,6 +275,7 @@ def main():
         registration.add_argument(f"--{name}-size", type=int, default=size)
     registration.add_argument("--min-matches", type=int, default=16)
     registration.add_argument("--max-median-error", type=float, default=8.0)
+    registration.add_argument('--anchor-view', choices=['C1','C2','C3','C4','C5'], default='C1')
     preview = commands["preview"]
     for name in ("source", "weights", "clip-weights", "output"):
         preview.add_argument(f"--{name}", type=Path, required=True)
@@ -274,6 +292,34 @@ def main():
                          help="Default: estimate border background; resume keeps the saved policy")
     preview.add_argument("--max-new-products", type=int,
                          help="Limit newly processed products in this invocation; use --resume for the next batch")
+    roi = commands['roi']
+    roi.add_argument('--roi-config', type=Path, required=True)
+    roi.add_argument('--source-id', required=True)
+    roi.add_argument('--output', type=Path, required=True)
+    surface = commands['surface']
+    surface.add_argument('--source-id', required=True)
+    surface.add_argument('--roi-config', type=Path, required=True)
+    surface.add_argument('--registration', type=Path, required=True)
+    surface.add_argument('--output', type=Path, required=True)
+    surface.add_argument('--defect-id', required=True)
+    surface.add_argument('--defect-code', choices=['AK','BX','CH','HS','PS','QS','YW','ZW'], default='HS')
+    surface.add_argument('--radius', type=int, default=12)
+    surface.add_argument('--refine-pose', action='store_true')
+    surface.add_argument('--generate', action='store_true')
+    surface.add_argument('--projection-review', type=Path,
+                         help='Recorded surface/visibility review bound to registration, ROI and mask hashes')
+    surface.add_argument('--source', type=Path)
+    surface.add_argument('--weights', type=Path)
+    surface.add_argument('--clip-weights', type=Path)
+    surface.add_argument('--variant', default='fp16')
+    surface.add_argument('--normal-prompt')
+    surface.add_argument('--prompt')
+    surface.add_argument('--defect-word', default='scratch')
+    surface.add_argument('--seed', type=int, default=42)
+    surface.add_argument('--size', type=int, default=128)
+    surface.add_argument('--steps', type=int, default=4)
+    surface.add_argument('--edit-fraction', type=float, default=.5)
+    surface.add_argument('--threads', type=int, default=4)
     args = parser.parse_args()
     try:
         if args.command == "probe":
@@ -283,6 +329,12 @@ def main():
         elif args.command == "preview":
             from .preview import run_preview
             report = run_preview(args)
+        elif args.command == 'roi':
+            from .roi import run_roi
+            report = run_roi(args)
+        elif args.command == 'surface':
+            from .surface import run_surface
+            report = run_surface(args)
         elif args.data_root is None:
             parser.error("Provide --data-root or REALIAD_DATA_ROOT")
         elif args.command == "inventory":
@@ -311,7 +363,7 @@ def main():
         print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
-    return 0
+    return 3 if args.command == 'surface' and report['status'] == 'blocked' else 0
 
 
 if __name__ == "__main__":

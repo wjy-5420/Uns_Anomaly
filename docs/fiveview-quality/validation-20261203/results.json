@@ -1,0 +1,2814 @@
+{
+  "scope": "Real CPU VGGT/MASt3R; no new projected-mask AnomalyAny inference succeeded",
+  "tests": {
+    "count": 30,
+    "result": "passed",
+    "synthetic_editing_is_not_real_inference": true
+  },
+  "previous_results": {
+    "independent_2d_images": 50,
+    "outside_guide_changed_pixels": 0,
+    "outside_product_roi_changed_pixels": "not_measured",
+    "audiojack_register_pairs_passed": "0/4",
+    "not_endcap_pair_metrics": true
+  },
+  "roi": {
+    "mint-roi-self": {
+      "source_id": "mint/OK/S0002/20230908131600",
+      "config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "stage": "roi_alignment_only",
+      "actual_change_check": "not_run",
+      "views": [
+        {
+          "view": "C1",
+          "status": "valid",
+          "source_id": "mint/OK/S0002/20230908131600",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C1_20230908131600.jpg",
+          "mask": "masks/mint-C1.png",
+          "mask_sha256": "1bbce35f5d65103cbb99cd444c421c29cd829c1e19f1b8a0eae23bbba15d8933",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 421696,
+          "excluded_pixels": 595077
+        },
+        {
+          "view": "C2",
+          "status": "valid",
+          "source_id": "mint/OK/S0002/20230908131600",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C2_20230908131600.jpg",
+          "mask": "masks/mint-C2.png",
+          "mask_sha256": "2ecbd095bfbe20e63407ffed33fcb7cdc5d0aa3c233b0e13f36dbefc2231c2ad",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 298368,
+          "excluded_pixels": 726784
+        },
+        {
+          "view": "C3",
+          "status": "valid",
+          "source_id": "mint/OK/S0002/20230908131600",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C3_20230908131600.jpg",
+          "mask": "masks/mint-C3.png",
+          "mask_sha256": "1ed8ceed32686bbbedc0bc79508964d1f48de39a7165af8eeb0d6f98d0054839",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 289061,
+          "excluded_pixels": 735772
+        },
+        {
+          "view": "C4",
+          "status": "valid",
+          "source_id": "mint/OK/S0002/20230908131600",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C4_20230908131600.jpg",
+          "mask": "masks/mint-C4.png",
+          "mask_sha256": "41a155e03c9809e1efb63d01e9e41d147d3e2ff8c86a3278e3f12ec45729c867",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 297632,
+          "excluded_pixels": 725853
+        },
+        {
+          "view": "C5",
+          "status": "valid",
+          "source_id": "mint/OK/S0002/20230908131600",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C5_20230908131600.jpg",
+          "mask": "masks/mint-C5.png",
+          "mask_sha256": "a76bbb32514370744998b0610b92d92e631a97c68934fe201f0ad473a500b439",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 262223,
+          "excluded_pixels": 764593
+        }
+      ],
+      "valid": true,
+      "output": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/mint-roi-self"
+    },
+    "mint-roi-reviewed": {
+      "source_id": "mint/OK/S0003/20230908131935",
+      "config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "stage": "roi_alignment_only",
+      "actual_change_check": "not_run",
+      "views": [
+        {
+          "view": "C1",
+          "status": "valid",
+          "source_id": "mint/OK/S0003/20230908131935",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C1_20230908131600.jpg",
+          "mask": "masks/mint-C1.png",
+          "mask_sha256": "1bbce35f5d65103cbb99cd444c421c29cd829c1e19f1b8a0eae23bbba15d8933",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 42,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": null,
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 42,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "homography_failed"
+          },
+          "feature_alignment_reason": "homography_failed",
+          "silhouette_iou": 0.9959644420352729,
+          "boundary_p90_px": 1.4142135623730951,
+          "original_to_target": [
+            [
+              1.0059171597633136,
+              0.0,
+              -1.7455621301775182
+            ],
+            [
+              0.0,
+              1.0047281323877069,
+              -9.274231678486998
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "roi_clip_loss_fraction": 0.0,
+          "candidate_mask_pixels_sha256": "ff53accdbe3b3ee58c9284e8e5e70c9a7b91cb4ed554979f04d9e71714334b2d",
+          "alignment_review": {
+            "source_id": "mint/OK/S0003/20230908131935",
+            "view": "C1",
+            "image_sha256": "2b8eaa009a9f459e2d942254691147a1dd765d6bf116a9145e8c3b8bc23323ef",
+            "mask_pixels_sha256": "ff53accdbe3b3ee58c9284e8e5e70c9a7b91cb4ed554979f04d9e71714334b2d",
+            "representative_mask_sha256": "1bbce35f5d65103cbb99cd444c421c29cd829c1e19f1b8a0eae23bbba15d8933",
+            "reviewer": "agent_visual_review_of_mint_S0003_C1_to_C5",
+            "rationale": "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+          },
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 426307,
+          "excluded_pixels": 591546
+        },
+        {
+          "view": "C2",
+          "status": "valid",
+          "source_id": "mint/OK/S0003/20230908131935",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C2_20230908131600.jpg",
+          "mask": "masks/mint-C2.png",
+          "mask_sha256": "2ecbd095bfbe20e63407ffed33fcb7cdc5d0aa3c233b0e13f36dbefc2231c2ad",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 8,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": null,
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 8,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9875880041407654,
+          "boundary_p90_px": 4.47213595499958,
+          "original_to_target": [
+            [
+              1.004950495049505,
+              0.0,
+              -1.60891089108911
+            ],
+            [
+              0.0,
+              1.0159574468085106,
+              -25.67553191489361
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "roi_clip_loss_fraction": 0.0007387197494262976,
+          "candidate_mask_pixels_sha256": "5cdaf769b2335eb56aca0c41dff85a7d9031b01c551a4ceb0c3c9ecb30531ea5",
+          "alignment_review": {
+            "source_id": "mint/OK/S0003/20230908131935",
+            "view": "C2",
+            "image_sha256": "50d4c98479c5829b61bf9b2a9c8827171f55ed299afe674502fc276674df4752",
+            "mask_pixels_sha256": "5cdaf769b2335eb56aca0c41dff85a7d9031b01c551a4ceb0c3c9ecb30531ea5",
+            "representative_mask_sha256": "2ecbd095bfbe20e63407ffed33fcb7cdc5d0aa3c233b0e13f36dbefc2231c2ad",
+            "reviewer": "agent_visual_review_of_mint_S0003_C1_to_C5",
+            "rationale": "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+          },
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 304356,
+          "excluded_pixels": 721232
+        },
+        {
+          "view": "C3",
+          "status": "valid",
+          "source_id": "mint/OK/S0003/20230908131935",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C3_20230908131600.jpg",
+          "mask": "masks/mint-C3.png",
+          "mask_sha256": "1ed8ceed32686bbbedc0bc79508964d1f48de39a7165af8eeb0d6f98d0054839",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 8,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": null,
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 8,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9908387300584426,
+          "boundary_p90_px": 2.8284271247461903,
+          "original_to_target": [
+            [
+              1.005012531328321,
+              0.0,
+              -8.29072681704261
+            ],
+            [
+              0.0,
+              1.0072332730560578,
+              -19.757685352622048
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "roi_clip_loss_fraction": 0.0,
+          "candidate_mask_pixels_sha256": "6fc2e4da68258c8367fa0742706676e6d1d9a30336a904c4e206c275ec424f2e",
+          "alignment_review": {
+            "source_id": "mint/OK/S0003/20230908131935",
+            "view": "C3",
+            "image_sha256": "5633b5fe91e123ae5f994c62f4ab43f3126c590e082e1f6bd8cb03c9c1ca3cce",
+            "mask_pixels_sha256": "6fc2e4da68258c8367fa0742706676e6d1d9a30336a904c4e206c275ec424f2e",
+            "representative_mask_sha256": "1ed8ceed32686bbbedc0bc79508964d1f48de39a7165af8eeb0d6f98d0054839",
+            "reviewer": "agent_visual_review_of_mint_S0003_C1_to_C5",
+            "rationale": "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+          },
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 292770,
+          "excluded_pixels": 732141
+        },
+        {
+          "view": "C4",
+          "status": "valid",
+          "source_id": "mint/OK/S0003/20230908131935",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C4_20230908131600.jpg",
+          "mask": "masks/mint-C4.png",
+          "mask_sha256": "41a155e03c9809e1efb63d01e9e41d147d3e2ff8c86a3278e3f12ec45729c867",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 11,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": null,
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 11,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9919738004886417,
+          "boundary_p90_px": 3.0,
+          "original_to_target": [
+            [
+              1.0037313432835822,
+              0.0,
+              -3.358208955223887
+            ],
+            [
+              0.0,
+              1.0159574468085106,
+              -26.20744680851064
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "roi_clip_loss_fraction": 0.0,
+          "candidate_mask_pixels_sha256": "907448b320227346828f1954aea520daecf284f9b5b0fe7ee03eddff81e08de7",
+          "alignment_review": {
+            "source_id": "mint/OK/S0003/20230908131935",
+            "view": "C4",
+            "image_sha256": "5e518138d2e4a8f0dfe65fd58f147f8444e38eaeba3374b82c368f958e0a1953",
+            "mask_pixels_sha256": "907448b320227346828f1954aea520daecf284f9b5b0fe7ee03eddff81e08de7",
+            "representative_mask_sha256": "41a155e03c9809e1efb63d01e9e41d147d3e2ff8c86a3278e3f12ec45729c867",
+            "reviewer": "agent_visual_review_of_mint_S0003_C1_to_C5",
+            "rationale": "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+          },
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 303547,
+          "excluded_pixels": 720295
+        },
+        {
+          "view": "C5",
+          "status": "valid",
+          "source_id": "mint/OK/S0003/20230908131935",
+          "actual_change_check": "not_run",
+          "representative_id": "mint/OK/S0002/20230908131600",
+          "version": "surface-v1",
+          "representative_image": "mint/OK/S0002/mint_0002_OK_C5_20230908131600.jpg",
+          "mask": "masks/mint-C5.png",
+          "mask_sha256": "a76bbb32514370744998b0610b92d92e631a97c68934fe201f0ad473a500b439",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 7,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": null,
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 7,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.991308493893542,
+          "boundary_p90_px": 2.8284271247461903,
+          "original_to_target": [
+            [
+              1.0026007802340702,
+              0.0,
+              -8.278283485045506
+            ],
+            [
+              0.0,
+              1.0325670498084292,
+              -30.620689655172413
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "roi_clip_loss_fraction": 0.0,
+          "candidate_mask_pixels_sha256": "017322422f9bb0c5fb88934c36b3cb538f1bd3820e88ac0c0ed1c6a23c87cf42",
+          "alignment_review": {
+            "source_id": "mint/OK/S0003/20230908131935",
+            "view": "C5",
+            "image_sha256": "9d6239370a4de1c38fd7826f30fba6140580c1cb9e9c774808941c74f7544097",
+            "mask_pixels_sha256": "017322422f9bb0c5fb88934c36b3cb538f1bd3820e88ac0c0ed1c6a23c87cf42",
+            "representative_mask_sha256": "a76bbb32514370744998b0610b92d92e631a97c68934fe201f0ad473a500b439",
+            "reviewer": "agent_visual_review_of_mint_S0003_C1_to_C5",
+            "rationale": "Recorded overlays preserve the visible annulus and exclude central hole/background; 2D ROI review only, not 3D correspondence approval"
+          },
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 271697,
+          "excluded_pixels": 755429
+        }
+      ],
+      "valid": true,
+      "output": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/mint-roi-reviewed"
+    },
+    "endcap-roi-self": {
+      "source_id": "end_cap/OK/S0001/20231009173002",
+      "config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "stage": "roi_alignment_only",
+      "actual_change_check": "not_run",
+      "views": [
+        {
+          "view": "C1",
+          "status": "valid",
+          "source_id": "end_cap/OK/S0001/20231009173002",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C1_20231009173002.jpg",
+          "mask": "masks/end_cap-C1.png",
+          "mask_sha256": "2466c5f3819ed5a734c9541da9b6501345438ce59f7dc97717d4907feb0112f3",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 253221,
+          "excluded_pixels": 762210
+        },
+        {
+          "view": "C2",
+          "status": "valid",
+          "source_id": "end_cap/OK/S0001/20231009173002",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C2_20231009173002.jpg",
+          "mask": "masks/end_cap-C2.png",
+          "mask_sha256": "9a37252f44467ddb7d47a6616af48b916b30711a112643f66e08e14540c45f60",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 256708,
+          "excluded_pixels": 759869
+        },
+        {
+          "view": "C3",
+          "status": "valid",
+          "source_id": "end_cap/OK/S0001/20231009173002",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C3_20231009173002.jpg",
+          "mask": "masks/end_cap-C3.png",
+          "mask_sha256": "43db328907637cdb1fb22171fa8df4ab8b1d1463eaf15d10c88c3fd4df649d86",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 274451,
+          "excluded_pixels": 741423
+        },
+        {
+          "view": "C4",
+          "status": "valid",
+          "source_id": "end_cap/OK/S0001/20231009173002",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C4_20231009173002.jpg",
+          "mask": "masks/end_cap-C4.png",
+          "mask_sha256": "b33de0728759136f33f1ba68653f3fdf725071f914e24b2ef3e0ab8ad8a6c523",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 237144,
+          "excluded_pixels": 784080
+        },
+        {
+          "view": "C5",
+          "status": "valid",
+          "source_id": "end_cap/OK/S0001/20231009173002",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C5_20231009173002.jpg",
+          "mask": "masks/end_cap-C5.png",
+          "mask_sha256": "77903302f2664bb2e9e5c97c566e354d6a04503bff58f5164e7553e2821e1b02",
+          "method": "representative_self",
+          "reason": null,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 253789,
+          "excluded_pixels": 767795
+        }
+      ],
+      "valid": true,
+      "output": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/endcap-roi-self"
+    },
+    "endcap-roi-candidate-fast": {
+      "source_id": "end_cap/OK/S0002/20231009173048",
+      "config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "stage": "roi_alignment_only",
+      "actual_change_check": "not_run",
+      "views": [
+        {
+          "view": "C1",
+          "status": "review_required",
+          "source_id": "end_cap/OK/S0002/20231009173048",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C1_20231009173002.jpg",
+          "mask": "masks/end_cap-C1.png",
+          "mask_sha256": "2466c5f3819ed5a734c9541da9b6501345438ce59f7dc97717d4907feb0112f3",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 18,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": "silhouette_needs_surface_review",
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 18,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9811808445093388,
+          "boundary_p90_px": 6.0,
+          "original_to_target": [
+            [
+              1.0,
+              0.0,
+              9.0
+            ],
+            [
+              0.0,
+              1.002886002886003,
+              1.4141414141413975
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "roi_clip_loss_fraction": 0.008422794334902561,
+          "candidate_mask_pixels_sha256": "fa7b8a645562481ec34fa0e0634c58d36e8a7c4f201a1d4dd2f1f19d6a72fae3",
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 251697,
+          "excluded_pixels": 778308
+        },
+        {
+          "view": "C2",
+          "status": "review_required",
+          "source_id": "end_cap/OK/S0002/20231009173048",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C2_20231009173002.jpg",
+          "mask": "masks/end_cap-C2.png",
+          "mask_sha256": "9a37252f44467ddb7d47a6616af48b916b30711a112643f66e08e14540c45f60",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 14,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": "silhouette_threshold_failed",
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 14,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9734283742441878,
+          "boundary_p90_px": 11.0,
+          "original_to_target": [
+            [
+              1.0012376237623761,
+              0.0,
+              15.89851485148516
+            ],
+            [
+              0.0,
+              1.0145395799676897,
+              -11.588045234248767
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 0,
+          "excluded_pixels": 0
+        },
+        {
+          "view": "C3",
+          "status": "review_required",
+          "source_id": "end_cap/OK/S0002/20231009173048",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C3_20231009173002.jpg",
+          "mask": "masks/end_cap-C3.png",
+          "mask_sha256": "43db328907637cdb1fb22171fa8df4ab8b1d1463eaf15d10c88c3fd4df649d86",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 21,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": "silhouette_threshold_failed",
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 21,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9693993207374282,
+          "boundary_p90_px": 11.045361017187261,
+          "original_to_target": [
+            [
+              1.004872107186358,
+              0.0,
+              9.36662606577346
+            ],
+            [
+              0.0,
+              1.0,
+              10.0
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 0,
+          "excluded_pixels": 0
+        },
+        {
+          "view": "C4",
+          "status": "review_required",
+          "source_id": "end_cap/OK/S0002/20231009173048",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C4_20231009173002.jpg",
+          "mask": "masks/end_cap-C4.png",
+          "mask_sha256": "b33de0728759136f33f1ba68653f3fdf725071f914e24b2ef3e0ab8ad8a6c523",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 18,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": "silhouette_threshold_failed",
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 18,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9771558984948107,
+          "boundary_p90_px": 8.94427190999916,
+          "original_to_target": [
+            [
+              1.0037735849056604,
+              0.0,
+              1.7622641509433947
+            ],
+            [
+              0.0,
+              1.0083752093802345,
+              -2.742043551088784
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 0,
+          "excluded_pixels": 0
+        },
+        {
+          "view": "C5",
+          "status": "review_required",
+          "source_id": "end_cap/OK/S0002/20231009173048",
+          "actual_change_check": "not_run",
+          "representative_id": "end_cap/OK/S0001/20231009173002",
+          "version": "surface-v1",
+          "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C5_20231009173002.jpg",
+          "mask": "masks/end_cap-C5.png",
+          "mask_sha256": "77903302f2664bb2e9e5c97c566e354d6a04503bff58f5164e7553e2821e1b02",
+          "method": "silhouette_bbox_affine_candidate",
+          "matches": 13,
+          "sift_contrast_threshold": 0.01,
+          "ratio_threshold": 0.7,
+          "reason": "silhouette_threshold_failed",
+          "feature_alignment": {
+            "status": "review_required",
+            "method": "sift_homography_holdout_v2",
+            "matches": 13,
+            "sift_contrast_threshold": 0.01,
+            "ratio_threshold": 0.7,
+            "reason": "insufficient_matches"
+          },
+          "feature_alignment_reason": "insufficient_matches",
+          "silhouette_iou": 0.9765466827492678,
+          "boundary_p90_px": 10.0,
+          "original_to_target": [
+            [
+              1.0012706480304956,
+              0.0,
+              -3.1715374841168966
+            ],
+            [
+              0.0,
+              0.9952904238618524,
+              -4.0156985871271615
+            ]
+          ],
+          "not_physical_surface_registration": true,
+          "width": 1024,
+          "height": 1024,
+          "roi_pixels": 0,
+          "excluded_pixels": 0
+        }
+      ],
+      "valid": false,
+      "output": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/endcap-roi-candidate-fast"
+    }
+  },
+  "surface_runs": {
+    "endcap-after": {
+      "mode": "shared_surface_projected_masks",
+      "source_id": "end_cap/OK/S0001/20231009173002",
+      "defect_id": "endcap-s1-surface-001",
+      "anchor_view": "C1",
+      "anchor_parameters": {
+        "center_xy": [
+          242,
+          527
+        ],
+        "radius_px": 12,
+        "selection": "single anchor ROI with shared correspondence support"
+      },
+      "defect_code": "PS",
+      "independent_target_masks_used": false,
+      "status": "blocked",
+      "eligible_for_final_dataset": false,
+      "physical_consistency": "not_approved",
+      "registration_source": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/endcap-before",
+      "registration_sha256": "69bbaf526034cbc1964ab8e1f5ac8bf39021208118883a4bff399f27c398fed7",
+      "registration_input_hashes_verified": false,
+      "models": {
+        "vggt": {
+          "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+          "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+        },
+        "mast3r": {
+          "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+          "checkpoint_files_sha256": {
+            "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+            "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+            "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+          }
+        }
+      },
+      "roi_config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "roi_config_sha256": "13b5cdcb28514d7af0f5c859bb3e8772eddc5e48840e2030fc8069a90d9063e0",
+      "prompt": null,
+      "normal_prompt": null,
+      "seed": 42,
+      "size": 128,
+      "steps": 4,
+      "edit_fraction": 0.5,
+      "registration": {
+        "C2": {
+          "raw": {
+            "matches": 1860,
+            "reprojectable_matches": 1860,
+            "median_reprojection_error_px": 160.18086607117533,
+            "p90_reprojection_error_px": 260.8735272978661
+          },
+          "roi_before": {
+            "matches": 707,
+            "reprojectable_matches": 707,
+            "median_reprojection_error_px": 196.93918211545508,
+            "p90_reprojection_error_px": 252.862530969919
+          },
+          "roi_after": {
+            "matches": 707,
+            "reprojectable_matches": 707,
+            "median_reprojection_error_px": 196.93918211545508,
+            "p90_reprojection_error_px": 252.862530969919
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 471,
+            "train_inliers": 100,
+            "holdout_matches": 236,
+            "holdout_before": {
+              "matches": 236,
+              "reprojectable_matches": 236,
+              "median_reprojection_error_px": 198.43123980356046,
+              "p90_reprojection_error_px": 251.93106402882847
+            },
+            "holdout_after": {
+              "matches": 236,
+              "reprojectable_matches": 236,
+              "median_reprojection_error_px": 8.544913165124424,
+              "p90_reprojection_error_px": 61.37971962859866
+            },
+            "candidate_extrinsic": [
+              [
+                0.9991329174509946,
+                -0.03914396559802118,
+                -0.014183202146371879,
+                0.00906330276998539
+              ],
+              [
+                0.040937398100414205,
+                0.8615794572294129,
+                0.5059693353524881,
+                -0.5062426492454366
+              ],
+              [
+                -0.007585690649645305,
+                -0.5061112415640767,
+                0.8624348488203828,
+                0.08202639672502021
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 0.00011726282875969091,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C3": {
+          "raw": {
+            "matches": 1821,
+            "reprojectable_matches": 1821,
+            "median_reprojection_error_px": 85.34887621541095,
+            "p90_reprojection_error_px": 96.8823251907859
+          },
+          "roi_before": {
+            "matches": 657,
+            "reprojectable_matches": 657,
+            "median_reprojection_error_px": 81.58330536500563,
+            "p90_reprojection_error_px": 92.73883321485785
+          },
+          "roi_after": {
+            "matches": 657,
+            "reprojectable_matches": 657,
+            "median_reprojection_error_px": 5.70350351465383,
+            "p90_reprojection_error_px": 13.245770404898781
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": true,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 438,
+            "train_inliers": 108,
+            "holdout_matches": 219,
+            "holdout_before": {
+              "matches": 219,
+              "reprojectable_matches": 219,
+              "median_reprojection_error_px": 84.1544965202735,
+              "p90_reprojection_error_px": 92.59224256043449
+            },
+            "holdout_after": {
+              "matches": 219,
+              "reprojectable_matches": 219,
+              "median_reprojection_error_px": 5.738481017456506,
+              "p90_reprojection_error_px": 14.402223021136505
+            },
+            "candidate_extrinsic": [
+              [
+                0.9977869414828016,
+                -0.05006860349142421,
+                0.04375333531074911,
+                -0.01981424889344702
+              ],
+              [
+                0.01691981644003956,
+                0.8275475024160331,
+                0.5611406695799379,
+                -0.5625128573894842
+              ],
+              [
+                -0.06430349304689185,
+                -0.5591585340396803,
+                0.8265632429479092,
+                0.11855673052289628
+              ]
+            ],
+            "reason": null
+          },
+          "passes_surface_thresholds": true,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 7.227345653617484e-05,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C4": {
+          "raw": {
+            "matches": 2100,
+            "reprojectable_matches": 2100,
+            "median_reprojection_error_px": 35.881737707545035,
+            "p90_reprojection_error_px": 49.914389260336115
+          },
+          "roi_before": {
+            "matches": 773,
+            "reprojectable_matches": 773,
+            "median_reprojection_error_px": 30.459054488985387,
+            "p90_reprojection_error_px": 41.65411510599691
+          },
+          "roi_after": {
+            "matches": 773,
+            "reprojectable_matches": 773,
+            "median_reprojection_error_px": 3.276286177104634,
+            "p90_reprojection_error_px": 14.206956420683996
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": true,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 515,
+            "train_inliers": 230,
+            "holdout_matches": 258,
+            "holdout_before": {
+              "matches": 258,
+              "reprojectable_matches": 258,
+              "median_reprojection_error_px": 29.798055412057842,
+              "p90_reprojection_error_px": 41.76740039126553
+            },
+            "holdout_after": {
+              "matches": 258,
+              "reprojectable_matches": 258,
+              "median_reprojection_error_px": 3.1584032323909694,
+              "p90_reprojection_error_px": 14.963940812709357
+            },
+            "candidate_extrinsic": [
+              [
+                0.9999313128866999,
+                -0.004427574580845147,
+                -0.010852008662526804,
+                -0.001276526463992192
+              ],
+              [
+                0.009870828865275589,
+                0.8173592625301378,
+                0.5760437506767186,
+                -0.5728848827206237
+              ],
+              [
+                0.0063195131294226355,
+                -0.5761113022147024,
+                0.8173468243128413,
+                0.14566039885198323
+              ]
+            ],
+            "reason": null
+          },
+          "passes_surface_thresholds": true,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 1.6393325833198903e-05,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C5": {
+          "raw": {
+            "matches": 1645,
+            "reprojectable_matches": 1645,
+            "median_reprojection_error_px": 546.6625375007727,
+            "p90_reprojection_error_px": 1033.8059650657221
+          },
+          "roi_before": {
+            "matches": 672,
+            "reprojectable_matches": 672,
+            "median_reprojection_error_px": 634.8011180347057,
+            "p90_reprojection_error_px": 1052.9158620149863
+          },
+          "roi_after": {
+            "matches": 672,
+            "reprojectable_matches": 672,
+            "median_reprojection_error_px": 634.8011180347057,
+            "p90_reprojection_error_px": 1052.9158620149863
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 448,
+            "train_inliers": 119,
+            "holdout_matches": 224,
+            "holdout_before": {
+              "matches": 224,
+              "reprojectable_matches": 224,
+              "median_reprojection_error_px": 612.9173902705604,
+              "p90_reprojection_error_px": 1028.9389531865215
+            },
+            "holdout_after": {
+              "matches": 224,
+              "reprojectable_matches": 224,
+              "median_reprojection_error_px": 7.6496486430202175,
+              "p90_reprojection_error_px": 25.708660188186215
+            },
+            "candidate_extrinsic": [
+              [
+                0.9999419829784981,
+                -0.010767383077571975,
+                0.0003068202891695032,
+                0.015852171203271828
+              ],
+              [
+                0.009125282803060908,
+                0.861891373803363,
+                0.5070108371397161,
+                -0.5021769927931582
+              ],
+              [
+                -0.0057236256685068276,
+                -0.5069786220591675,
+                0.8619396248486285,
+                0.0731235157390705
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 0.00013719761801452688,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        }
+      },
+      "views": [
+        {
+          "status": "visible",
+          "reason": null,
+          "raw_projected_pixels": 441,
+          "final_mask_pixels": 441,
+          "roi_loss_fraction": 0.0,
+          "view": "C1",
+          "roi": {
+            "view": "C1",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C1_20231009173002.jpg",
+            "mask": "masks/end_cap-C1.png",
+            "mask_sha256": "2466c5f3819ed5a734c9541da9b6501345438ce59f7dc97717d4907feb0112f3",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 253221,
+            "excluded_pixels": 762210
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C1_20231009173002.jpg",
+          "source_sha256": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C2",
+          "roi": {
+            "view": "C2",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C2_20231009173002.jpg",
+            "mask": "masks/end_cap-C2.png",
+            "mask_sha256": "9a37252f44467ddb7d47a6616af48b916b30711a112643f66e08e14540c45f60",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 256708,
+            "excluded_pixels": 759869
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C2_20231009173002.jpg",
+          "source_sha256": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "Ambiguous visibility or low projection confidence",
+          "view": "C3",
+          "roi": {
+            "view": "C3",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C3_20231009173002.jpg",
+            "mask": "masks/end_cap-C3.png",
+            "mask_sha256": "43db328907637cdb1fb22171fa8df4ab8b1d1463eaf15d10c88c3fd4df649d86",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 274451,
+            "excluded_pixels": 741423
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C3_20231009173002.jpg",
+          "source_sha256": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "visible",
+          "reason": null,
+          "raw_projected_pixels": 357,
+          "final_mask_pixels": 357,
+          "roi_loss_fraction": 0.0,
+          "local_matches": 52,
+          "geometry_validated": true,
+          "depth_tolerance": 0.05,
+          "min_confidence": 1.1,
+          "view": "C4",
+          "roi": {
+            "view": "C4",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C4_20231009173002.jpg",
+            "mask": "masks/end_cap-C4.png",
+            "mask_sha256": "b33de0728759136f33f1ba68653f3fdf725071f914e24b2ef3e0ab8ad8a6c523",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 237144,
+            "excluded_pixels": 784080
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C4_20231009173002.jpg",
+          "source_sha256": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C5",
+          "roi": {
+            "view": "C5",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C5_20231009173002.jpg",
+            "mask": "masks/end_cap-C5.png",
+            "mask_sha256": "77903302f2664bb2e9e5c97c566e354d6a04503bff58f5164e7553e2821e1b02",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 253789,
+            "excluded_pixels": 767795
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C5_20231009173002.jpg",
+          "source_sha256": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        }
+      ],
+      "generated_views": 0,
+      "blocked_reason": "ROI, correspondence/depth/visibility gate failed, or legacy input hashes absent",
+      "five_visible_generated": false,
+      "partial_visibility_generated": false
+    },
+    "endcap-front-damage": {
+      "mode": "shared_surface_projected_masks",
+      "source_id": "end_cap/OK/S0001/20231009173002",
+      "defect_id": "endcap-s1-front-ps001",
+      "anchor_view": "C2",
+      "anchor_parameters": {
+        "center_xy": [
+          220,
+          621
+        ],
+        "radius_px": 12,
+        "selection": "single anchor ROI with shared correspondence support"
+      },
+      "defect_code": "PS",
+      "independent_target_masks_used": false,
+      "status": "blocked",
+      "eligible_for_final_dataset": false,
+      "physical_consistency": "not_approved",
+      "registration_source": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/endcap-front-register",
+      "registration_sha256": "b6feaa7d16b98e231eb9cb91f7e85d3712ad0dec701431dba3e35984c9eafa2d",
+      "registration_input_hashes_verified": true,
+      "models": {
+        "vggt": {
+          "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+          "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+        },
+        "mast3r": {
+          "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+          "checkpoint_files_sha256": {
+            "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+            "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+            "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+          }
+        }
+      },
+      "roi_config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "roi_config_sha256": "bed72d3f43e36245beaf3f974f54344ca62b09e02997de4be71d6b85d24a7752",
+      "prompt": "a photo of an end cap with small surface damage",
+      "normal_prompt": "a photo of an end cap",
+      "seed": 42,
+      "size": 128,
+      "steps": 4,
+      "edit_fraction": 0.5,
+      "registration": {
+        "C1": {
+          "raw": {
+            "matches": 1724,
+            "reprojectable_matches": 1724,
+            "median_reprojection_error_px": 201.1349437551114,
+            "p90_reprojection_error_px": 376.9090675169834
+          },
+          "roi_before": {
+            "matches": 716,
+            "reprojectable_matches": 716,
+            "median_reprojection_error_px": 187.7278297090753,
+            "p90_reprojection_error_px": 402.69348142759907
+          },
+          "roi_after": {
+            "matches": 716,
+            "reprojectable_matches": 716,
+            "median_reprojection_error_px": 187.7278297090753,
+            "p90_reprojection_error_px": 402.69348142759907
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 477,
+            "train_inliers": 117,
+            "holdout_matches": 239,
+            "holdout_before": {
+              "matches": 239,
+              "reprojectable_matches": 239,
+              "median_reprojection_error_px": 182.9641585334135,
+              "p90_reprojection_error_px": 393.0723984751294
+            },
+            "holdout_after": {
+              "matches": 239,
+              "reprojectable_matches": 239,
+              "median_reprojection_error_px": 4.413352079183928,
+              "p90_reprojection_error_px": 22.233031702676072
+            },
+            "candidate_extrinsic": [
+              [
+                0.9083897281414427,
+                0.3783641324320358,
+                -0.17795697540717165,
+                0.1434192331328295
+              ],
+              [
+                -0.33867213671198126,
+                0.9154114056165773,
+                0.21753882936621527,
+                -0.2242346344245532
+              ],
+              [
+                0.24521273544018235,
+                -0.1373409689642357,
+                0.9596917070715512,
+                0.16371637229803238
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 5.622590592846327e-06,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C3": {
+          "raw": {
+            "matches": 2734,
+            "reprojectable_matches": 2734,
+            "median_reprojection_error_px": 219.3440313505097,
+            "p90_reprojection_error_px": 388.42673557534
+          },
+          "roi_before": {
+            "matches": 862,
+            "reprojectable_matches": 862,
+            "median_reprojection_error_px": 258.6340175254608,
+            "p90_reprojection_error_px": 326.7641492303797
+          },
+          "roi_after": {
+            "matches": 862,
+            "reprojectable_matches": 862,
+            "median_reprojection_error_px": 1.9744197925373,
+            "p90_reprojection_error_px": 3.524247341290777
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": true,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 574,
+            "train_inliers": 424,
+            "holdout_matches": 288,
+            "holdout_before": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 262.69989230722933,
+              "p90_reprojection_error_px": 328.28330435869077
+            },
+            "holdout_after": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 1.8898335860107034,
+              "p90_reprojection_error_px": 3.392069449849662
+            },
+            "candidate_extrinsic": [
+              [
+                0.9467196805472285,
+                0.3220317703430531,
+                -0.004169574831177733,
+                0.004556355176527218
+              ],
+              [
+                -0.2616048982980679,
+                0.776497030326305,
+                0.5732497179073768,
+                -0.576871768289122
+              ],
+              [
+                0.18784228398050118,
+                -0.5416160086114041,
+                0.8193701090257322,
+                0.2652297702156272
+              ]
+            ],
+            "reason": null
+          },
+          "passes_surface_thresholds": true,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 7.227345653617484e-05,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C4": {
+          "raw": {
+            "matches": 2910,
+            "reprojectable_matches": 2910,
+            "median_reprojection_error_px": 207.53465024924878,
+            "p90_reprojection_error_px": 392.5439204872663
+          },
+          "roi_before": {
+            "matches": 864,
+            "reprojectable_matches": 864,
+            "median_reprojection_error_px": 230.96577343096527,
+            "p90_reprojection_error_px": 308.16029036339467
+          },
+          "roi_after": {
+            "matches": 864,
+            "reprojectable_matches": 864,
+            "median_reprojection_error_px": 0.8779301437981626,
+            "p90_reprojection_error_px": 1.4681512650938198
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": true,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 576,
+            "train_inliers": 575,
+            "holdout_matches": 288,
+            "holdout_before": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 231.13706745157174,
+              "p90_reprojection_error_px": 303.4121889295052
+            },
+            "holdout_after": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 0.9102097270539825,
+              "p90_reprojection_error_px": 1.45021806044773
+            },
+            "candidate_extrinsic": [
+              [
+                0.9279876097543437,
+                0.36812601933893163,
+                -0.057638789266365315,
+                0.01619061151954944
+              ],
+              [
+                -0.2703274249496499,
+                0.7716076880488345,
+                0.5757991481966814,
+                -0.576316075502882
+              ],
+              [
+                0.256441181292146,
+                -0.5187531297540334,
+                0.8155569329653717,
+                0.2863793606394964
+              ]
+            ],
+            "reason": null
+          },
+          "passes_surface_thresholds": true,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 1.6393325833198903e-05,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C5": {
+          "raw": {
+            "matches": 2662,
+            "reprojectable_matches": 2662,
+            "median_reprojection_error_px": 573.6242061059173,
+            "p90_reprojection_error_px": 1045.0084979344383
+          },
+          "roi_before": {
+            "matches": 869,
+            "reprojectable_matches": 869,
+            "median_reprojection_error_px": 649.2166507840197,
+            "p90_reprojection_error_px": 904.6421293248563
+          },
+          "roi_after": {
+            "matches": 869,
+            "reprojectable_matches": 869,
+            "median_reprojection_error_px": 1.2863291838846804,
+            "p90_reprojection_error_px": 2.2791010956349416
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": true,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 579,
+            "train_inliers": 552,
+            "holdout_matches": 290,
+            "holdout_before": {
+              "matches": 290,
+              "reprojectable_matches": 290,
+              "median_reprojection_error_px": 660.4419986396626,
+              "p90_reprojection_error_px": 900.5528330443794
+            },
+            "holdout_after": {
+              "matches": 290,
+              "reprojectable_matches": 290,
+              "median_reprojection_error_px": 1.239354857835004,
+              "p90_reprojection_error_px": 2.237387030525737
+            },
+            "candidate_extrinsic": [
+              [
+                0.9257721886980059,
+                0.373053318581352,
+                -0.061457921611002025,
+                0.050180831730601554
+              ],
+              [
+                -0.2808651122596552,
+                0.7873986368529841,
+                0.5487423579398932,
+                -0.5455021421839327
+              ],
+              [
+                0.2531020413759538,
+                -0.49074902768880035,
+                0.8337294216194017,
+                0.24343790625244632
+              ]
+            ],
+            "reason": null
+          },
+          "passes_surface_thresholds": true,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 0.00013719761801452688,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        }
+      },
+      "views": [
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C1",
+          "roi": {
+            "view": "C1",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C1_20231009173002.jpg",
+            "mask": "masks/end_cap-C1.png",
+            "mask_sha256": "2466c5f3819ed5a734c9541da9b6501345438ce59f7dc97717d4907feb0112f3",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 253221,
+            "excluded_pixels": 762210
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C1_20231009173002.jpg",
+          "source_sha256": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "visible",
+          "reason": null,
+          "raw_projected_pixels": 441,
+          "final_mask_pixels": 441,
+          "roi_loss_fraction": 0.0,
+          "view": "C2",
+          "roi": {
+            "view": "C2",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C2_20231009173002.jpg",
+            "mask": "masks/end_cap-C2.png",
+            "mask_sha256": "9a37252f44467ddb7d47a6616af48b916b30711a112643f66e08e14540c45f60",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 256708,
+            "excluded_pixels": 759869
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C2_20231009173002.jpg",
+          "source_sha256": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "occluded",
+          "reason": null,
+          "raw_projected_pixels": 0,
+          "roi_intersection_pixels": 0,
+          "final_mask_pixels": 0,
+          "roi_loss_fraction": 0.0,
+          "local_matches": 52,
+          "geometry_validated": true,
+          "depth_tolerance": 0.05,
+          "min_confidence": 1.1,
+          "view": "C3",
+          "roi": {
+            "view": "C3",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C3_20231009173002.jpg",
+            "mask": "masks/end_cap-C3.png",
+            "mask_sha256": "43db328907637cdb1fb22171fa8df4ab8b1d1463eaf15d10c88c3fd4df649d86",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 274451,
+            "excluded_pixels": 741423
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C3_20231009173002.jpg",
+          "source_sha256": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "occluded",
+          "reason": null,
+          "raw_projected_pixels": 0,
+          "roi_intersection_pixels": 0,
+          "final_mask_pixels": 0,
+          "roi_loss_fraction": 0.0,
+          "local_matches": 52,
+          "geometry_validated": true,
+          "depth_tolerance": 0.05,
+          "min_confidence": 1.1,
+          "view": "C4",
+          "roi": {
+            "view": "C4",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C4_20231009173002.jpg",
+            "mask": "masks/end_cap-C4.png",
+            "mask_sha256": "b33de0728759136f33f1ba68653f3fdf725071f914e24b2ef3e0ab8ad8a6c523",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 237144,
+            "excluded_pixels": 784080
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C4_20231009173002.jpg",
+          "source_sha256": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "visible",
+          "reason": null,
+          "raw_projected_pixels": 424,
+          "roi_intersection_pixels": 424,
+          "final_mask_pixels": 424,
+          "roi_loss_fraction": 0.0,
+          "local_matches": 52,
+          "geometry_validated": true,
+          "depth_tolerance": 0.05,
+          "min_confidence": 1.1,
+          "view": "C5",
+          "roi": {
+            "view": "C5",
+            "status": "valid",
+            "source_id": "end_cap/OK/S0001/20231009173002",
+            "actual_change_check": "not_run",
+            "representative_id": "end_cap/OK/S0001/20231009173002",
+            "version": "surface-v1",
+            "representative_image": "end_cap/OK/S0001/end_cap_0001_OK_C5_20231009173002.jpg",
+            "mask": "masks/end_cap-C5.png",
+            "mask_sha256": "77903302f2664bb2e9e5c97c566e354d6a04503bff58f5164e7553e2821e1b02",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 253789,
+            "excluded_pixels": 767795
+          },
+          "source_image": "/home/geonug/MV/dataset/end_cap/OK/S0001/end_cap_0001_OK_C5_20231009173002.jpg",
+          "source_sha256": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        }
+      ],
+      "generated_views": 0,
+      "blocked_reason": "ROI, correspondence/depth/visibility gate failed, or legacy input hashes absent",
+      "projection_review": null,
+      "five_visible_generated": false,
+      "partial_visibility_generated": false,
+      "comparison": "comparison.jpg"
+    },
+    "mint-surface": {
+      "mode": "shared_surface_projected_masks",
+      "source_id": "mint/OK/S0002/20230908131600",
+      "defect_id": "mint-s2-surface-001",
+      "anchor_view": "C1",
+      "anchor_parameters": {
+        "center_xy": [
+          332,
+          683
+        ],
+        "radius_px": 12,
+        "selection": "single anchor ROI with shared correspondence support"
+      },
+      "defect_code": "YW",
+      "independent_target_masks_used": false,
+      "status": "blocked",
+      "eligible_for_final_dataset": false,
+      "physical_consistency": "not_approved",
+      "registration_source": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/mint-register",
+      "registration_sha256": "19c02b4a9c3e4790937e8a2d75ffbbe9bf06d58d6f3548005bfc7396f2205890",
+      "registration_input_hashes_verified": true,
+      "models": {
+        "vggt": {
+          "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+          "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+        },
+        "mast3r": {
+          "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+          "checkpoint_files_sha256": {
+            "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+            "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+            "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+          }
+        }
+      },
+      "roi_config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "roi_config_sha256": "13b5cdcb28514d7af0f5c859bb3e8772eddc5e48840e2030fc8069a90d9063e0",
+      "prompt": "a photo of a mint with small dark debris on its surface",
+      "normal_prompt": "a photo of a mint",
+      "seed": 42,
+      "size": 128,
+      "steps": 4,
+      "edit_fraction": 0.5,
+      "registration": {
+        "C2": {
+          "raw": {
+            "matches": 1389,
+            "reprojectable_matches": 1381,
+            "median_reprojection_error_px": 386.79712976176023,
+            "p90_reprojection_error_px": 596.2876056668936
+          },
+          "roi_before": {
+            "matches": 928,
+            "reprojectable_matches": 928,
+            "median_reprojection_error_px": 414.67137306762095,
+            "p90_reprojection_error_px": 583.8337709577211
+          },
+          "roi_after": {
+            "matches": 928,
+            "reprojectable_matches": 928,
+            "median_reprojection_error_px": 414.67137306762095,
+            "p90_reprojection_error_px": 583.8337709577211
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 618,
+            "train_inliers": 20,
+            "holdout_matches": 310,
+            "holdout_before": {
+              "matches": 310,
+              "reprojectable_matches": 310,
+              "median_reprojection_error_px": 422.59418611680655,
+              "p90_reprojection_error_px": 577.0842561154612
+            },
+            "holdout_after": {
+              "matches": 310,
+              "reprojectable_matches": 310,
+              "median_reprojection_error_px": 38.148699425403684,
+              "p90_reprojection_error_px": 162.80227862223185
+            },
+            "candidate_extrinsic": [
+              [
+                -0.11416012711522666,
+                0.9723604673914268,
+                -0.20367274444893446,
+                0.24876531513264794
+              ],
+              [
+                -0.10159957535278868,
+                0.19251117225974096,
+                0.9760209909849855,
+                -0.9481568845461107
+              ],
+              [
+                0.9882535057692273,
+                0.13211574474492416,
+                0.07681431068053457,
+                0.5668408458207286
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 6.0006708552813164e-05,
+            "rotation_determinant": 0.9999999403953552,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C3": {
+          "raw": {
+            "matches": 1346,
+            "reprojectable_matches": 1321,
+            "median_reprojection_error_px": 351.31447134150966,
+            "p90_reprojection_error_px": 589.4113687486001
+          },
+          "roi_before": {
+            "matches": 863,
+            "reprojectable_matches": 863,
+            "median_reprojection_error_px": 369.51945631279904,
+            "p90_reprojection_error_px": 562.4425254187244
+          },
+          "roi_after": {
+            "matches": 863,
+            "reprojectable_matches": 863,
+            "median_reprojection_error_px": 369.51945631279904,
+            "p90_reprojection_error_px": 562.4425254187244
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 575,
+            "train_inliers": 24,
+            "holdout_matches": 288,
+            "holdout_before": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 370.80660472581894,
+              "p90_reprojection_error_px": 580.0245287714238
+            },
+            "holdout_after": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 57.336912581980954,
+              "p90_reprojection_error_px": 295.14108853258057
+            },
+            "candidate_extrinsic": [
+              [
+                -0.31975472750534895,
+                0.9132935668780708,
+                -0.2522930338656041,
+                0.24802957456553168
+              ],
+              [
+                -0.09449104909082728,
+                0.23420798633950513,
+                0.9675836195267618,
+                -0.951453764731389
+              ],
+              [
+                0.942776938559538,
+                0.33322887004868745,
+                0.011408956410647653,
+                0.40234774115928684
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 3.306766411827379e-05,
+            "rotation_determinant": 1.0000001192092896,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C4": {
+          "raw": {
+            "matches": 1911,
+            "reprojectable_matches": 1865,
+            "median_reprojection_error_px": 364.64900230127284,
+            "p90_reprojection_error_px": 592.0864506715666
+          },
+          "roi_before": {
+            "matches": 1243,
+            "reprojectable_matches": 1243,
+            "median_reprojection_error_px": 380.7329380842968,
+            "p90_reprojection_error_px": 555.406351514959
+          },
+          "roi_after": {
+            "matches": 1243,
+            "reprojectable_matches": 1243,
+            "median_reprojection_error_px": 380.7329380842968,
+            "p90_reprojection_error_px": 555.406351514959
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 828,
+            "train_inliers": 38,
+            "holdout_matches": 415,
+            "holdout_before": {
+              "matches": 415,
+              "reprojectable_matches": 415,
+              "median_reprojection_error_px": 380.9801113616125,
+              "p90_reprojection_error_px": 576.1931041063438
+            },
+            "holdout_after": {
+              "matches": 415,
+              "reprojectable_matches": 415,
+              "median_reprojection_error_px": 88.6693340738391,
+              "p90_reprojection_error_px": 386.3262530405847
+            },
+            "candidate_extrinsic": [
+              [
+                -0.4147636043376416,
+                0.8885200921892142,
+                -0.19622231853924893,
+                0.2158225582957587
+              ],
+              [
+                -0.09997878684587824,
+                0.16983998963274727,
+                0.9803869746698873,
+                -0.9680498380636827
+              ],
+              [
+                0.904419921661213,
+                0.42624690461939807,
+                0.018389714644519328,
+                0.42696377867699553
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 1.792292807236459e-05,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C5": {
+          "raw": {
+            "matches": 2006,
+            "reprojectable_matches": 1939,
+            "median_reprojection_error_px": 261.8166731292115,
+            "p90_reprojection_error_px": 445.97095081555335
+          },
+          "roi_before": {
+            "matches": 1257,
+            "reprojectable_matches": 1257,
+            "median_reprojection_error_px": 279.1313044391467,
+            "p90_reprojection_error_px": 408.8093677102008
+          },
+          "roi_after": {
+            "matches": 1257,
+            "reprojectable_matches": 1257,
+            "median_reprojection_error_px": 279.1313044391467,
+            "p90_reprojection_error_px": 408.8093677102008
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 838,
+            "train_inliers": 24,
+            "holdout_matches": 419,
+            "holdout_before": {
+              "matches": 419,
+              "reprojectable_matches": 419,
+              "median_reprojection_error_px": 285.71389808893923,
+              "p90_reprojection_error_px": 412.2792843054993
+            },
+            "holdout_after": {
+              "matches": 419,
+              "reprojectable_matches": 419,
+              "median_reprojection_error_px": 101.17376275077805,
+              "p90_reprojection_error_px": 1309.9669228973369
+            },
+            "candidate_extrinsic": [
+              [
+                -0.13113216936739555,
+                0.9369895872669349,
+                -0.3238130131886914,
+                0.34070199634083553
+              ],
+              [
+                -0.12709804667482766,
+                0.30804833759663086,
+                0.94284267416966,
+                -0.918353077984267
+              ],
+              [
+                0.9831838285328152,
+                0.16479300670019686,
+                0.07869449951721441,
+                0.21047393688353233
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 2.4719353974586135e-05,
+            "rotation_determinant": 0.9999998807907104,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        }
+      },
+      "views": [
+        {
+          "status": "visible",
+          "reason": null,
+          "raw_projected_pixels": 441,
+          "final_mask_pixels": 441,
+          "roi_loss_fraction": 0.0,
+          "view": "C1",
+          "roi": {
+            "view": "C1",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C1_20230908131600.jpg",
+            "mask": "masks/mint-C1.png",
+            "mask_sha256": "1bbce35f5d65103cbb99cd444c421c29cd829c1e19f1b8a0eae23bbba15d8933",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 421696,
+            "excluded_pixels": 595077
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C1_20230908131600.jpg",
+          "source_sha256": "cfe5851faeb797e2d01761ddb54a9cf8bb6d5fbc7039fc7b3f132c56d815fadc",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C2",
+          "roi": {
+            "view": "C2",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C2_20230908131600.jpg",
+            "mask": "masks/mint-C2.png",
+            "mask_sha256": "2ecbd095bfbe20e63407ffed33fcb7cdc5d0aa3c233b0e13f36dbefc2231c2ad",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 298368,
+            "excluded_pixels": 726784
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C2_20230908131600.jpg",
+          "source_sha256": "3d97ec7503b18d92fd21a057767e1088ba34fd6e1a182338f43f9ad1006a56d5",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C3",
+          "roi": {
+            "view": "C3",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C3_20230908131600.jpg",
+            "mask": "masks/mint-C3.png",
+            "mask_sha256": "1ed8ceed32686bbbedc0bc79508964d1f48de39a7165af8eeb0d6f98d0054839",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 289061,
+            "excluded_pixels": 735772
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C3_20230908131600.jpg",
+          "source_sha256": "dfc011f0a96e69cb2e05a651d7389b4ee5bc2b5bb194c0ff48e70e49afe19c95",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C4",
+          "roi": {
+            "view": "C4",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C4_20230908131600.jpg",
+            "mask": "masks/mint-C4.png",
+            "mask_sha256": "41a155e03c9809e1efb63d01e9e41d147d3e2ff8c86a3278e3f12ec45729c867",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 297632,
+            "excluded_pixels": 725853
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C4_20230908131600.jpg",
+          "source_sha256": "3be58a388a1b71aa0cc83527208242da2855c2c9f5de17ab1441afe3b39df182",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C5",
+          "roi": {
+            "view": "C5",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C5_20230908131600.jpg",
+            "mask": "masks/mint-C5.png",
+            "mask_sha256": "a76bbb32514370744998b0610b92d92e631a97c68934fe201f0ad473a500b439",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 262223,
+            "excluded_pixels": 764593
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C5_20230908131600.jpg",
+          "source_sha256": "789a59f71dc00936043415c851f7ffd83bcdb75b992cc1b8bd9a264b877860a0",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        }
+      ],
+      "generated_views": 0,
+      "blocked_reason": "ROI, correspondence/depth/visibility gate failed, or legacy input hashes absent",
+      "five_visible_generated": false,
+      "partial_visibility_generated": false
+    },
+    "mint-surface336": {
+      "mode": "shared_surface_projected_masks",
+      "source_id": "mint/OK/S0002/20230908131600",
+      "defect_id": "mint-s2-surface-336",
+      "anchor_view": "C1",
+      "anchor_parameters": {
+        "center_xy": [
+          332,
+          683
+        ],
+        "radius_px": 12,
+        "selection": "single anchor ROI with shared correspondence support"
+      },
+      "defect_code": "YW",
+      "independent_target_masks_used": false,
+      "status": "blocked",
+      "eligible_for_final_dataset": false,
+      "physical_consistency": "not_approved",
+      "registration_source": "/tmp/uns-anomaly-fiveview-quality-20261203/outputs/surface-pipeline/mint-register336",
+      "registration_sha256": "999e88bd8ca9c6d87200160389baf7a6594d2d2716b12bb5805bb3598cf471df",
+      "registration_input_hashes_verified": true,
+      "models": {
+        "vggt": {
+          "revision": "a288dd0f14786c93483e45524328726ab7b1b4ce",
+          "weights_sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0"
+        },
+        "mast3r": {
+          "revision": "f5209afc300cec36239a7ac992263f36847bbba0",
+          "checkpoint_files_sha256": {
+            "README.md": "3901981687f53f1340af7e83fff3dc3f899fe8424796dffea520f312ce9125c4",
+            "config.json": "718eb93dc4f9e4332b60cc0041af962d712cbd346d7770ce35c5b22cff68eae4",
+            "model.safetensors": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+          }
+        }
+      },
+      "roi_config": "/tmp/uns-anomaly-fiveview-quality-20261203/configs/roi/representatives.toml",
+      "roi_config_sha256": "13b5cdcb28514d7af0f5c859bb3e8772eddc5e48840e2030fc8069a90d9063e0",
+      "prompt": "a photo of a mint with small dark debris on its surface",
+      "normal_prompt": "a photo of a mint",
+      "seed": 42,
+      "size": 128,
+      "steps": 4,
+      "edit_fraction": 0.5,
+      "registration": {
+        "C2": {
+          "raw": {
+            "matches": 1389,
+            "reprojectable_matches": 1386,
+            "median_reprojection_error_px": 227.1226960679058,
+            "p90_reprojection_error_px": 429.57203292473355
+          },
+          "roi_before": {
+            "matches": 928,
+            "reprojectable_matches": 928,
+            "median_reprojection_error_px": 242.4999003865795,
+            "p90_reprojection_error_px": 415.7335550643838
+          },
+          "roi_after": {
+            "matches": 928,
+            "reprojectable_matches": 928,
+            "median_reprojection_error_px": 242.4999003865795,
+            "p90_reprojection_error_px": 415.7335550643838
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 618,
+            "train_inliers": 85,
+            "holdout_matches": 310,
+            "holdout_before": {
+              "matches": 310,
+              "reprojectable_matches": 310,
+              "median_reprojection_error_px": 254.95389310953215,
+              "p90_reprojection_error_px": 410.7086830509061
+            },
+            "holdout_after": {
+              "matches": 310,
+              "reprojectable_matches": 310,
+              "median_reprojection_error_px": 12.823597456850838,
+              "p90_reprojection_error_px": 76.9734195810353
+            },
+            "candidate_extrinsic": [
+              [
+                -0.35699076159425003,
+                0.9340849698537506,
+                -0.0065471543189054016,
+                0.046847576083305593
+              ],
+              [
+                -0.24768433053899447,
+                -0.08789781378773465,
+                0.9648452967894837,
+                -0.9275838181414546
+              ],
+              [
+                0.9006720094139751,
+                0.3460624848559216,
+                0.26273691791131604,
+                0.6211640635043916
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 2.937730616615618e-05,
+            "rotation_determinant": 1.000000238418579,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C3": {
+          "raw": {
+            "matches": 1346,
+            "reprojectable_matches": 1330,
+            "median_reprojection_error_px": 404.95268730855395,
+            "p90_reprojection_error_px": 693.0936885607201
+          },
+          "roi_before": {
+            "matches": 863,
+            "reprojectable_matches": 863,
+            "median_reprojection_error_px": 428.77523408980136,
+            "p90_reprojection_error_px": 616.8596414390203
+          },
+          "roi_after": {
+            "matches": 863,
+            "reprojectable_matches": 863,
+            "median_reprojection_error_px": 428.77523408980136,
+            "p90_reprojection_error_px": 616.8596414390203
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 575,
+            "train_inliers": 50,
+            "holdout_matches": 288,
+            "holdout_before": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 426.79413960236764,
+              "p90_reprojection_error_px": 612.5986921352536
+            },
+            "holdout_after": {
+              "matches": 288,
+              "reprojectable_matches": 288,
+              "median_reprojection_error_px": 15.675964772020473,
+              "p90_reprojection_error_px": 48.17510609422688
+            },
+            "candidate_extrinsic": [
+              [
+                -0.40041480735186397,
+                0.9160933428281043,
+                -0.020999268544374117,
+                0.01519224036914692
+              ],
+              [
+                -0.27536671594243056,
+                -0.09843931861044086,
+                0.9562859783049171,
+                -0.9331482223382216
+              ],
+              [
+                0.8739800648781699,
+                0.3886935653925095,
+                0.2916781761085462,
+                0.5318730924044276
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 3.221564632245462e-05,
+            "rotation_determinant": 0.9999999403953552,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C4": {
+          "raw": {
+            "matches": 1911,
+            "reprojectable_matches": 1876,
+            "median_reprojection_error_px": 421.75551543767807,
+            "p90_reprojection_error_px": 676.7132608874708
+          },
+          "roi_before": {
+            "matches": 1243,
+            "reprojectable_matches": 1243,
+            "median_reprojection_error_px": 432.9203625090648,
+            "p90_reprojection_error_px": 611.0640815277361
+          },
+          "roi_after": {
+            "matches": 1243,
+            "reprojectable_matches": 1243,
+            "median_reprojection_error_px": 432.9203625090648,
+            "p90_reprojection_error_px": 611.0640815277361
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 828,
+            "train_inliers": 102,
+            "holdout_matches": 415,
+            "holdout_before": {
+              "matches": 415,
+              "reprojectable_matches": 415,
+              "median_reprojection_error_px": 431.59940559201345,
+              "p90_reprojection_error_px": 632.9540866336885
+            },
+            "holdout_after": {
+              "matches": 415,
+              "reprojectable_matches": 415,
+              "median_reprojection_error_px": 13.901437132603812,
+              "p90_reprojection_error_px": 64.28387423397822
+            },
+            "candidate_extrinsic": [
+              [
+                -0.43113656150770635,
+                0.9021951755980842,
+                -0.012850309679296679,
+                0.03203108820643741
+              ],
+              [
+                -0.2743271106070237,
+                -0.11749975698476511,
+                0.9544309527118884,
+                -0.943158564972794
+              ],
+              [
+                0.8595730927136527,
+                0.4150152674734548,
+                0.2981550369298217,
+                0.6110349079677635
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 5.300703226559427e-05,
+            "rotation_determinant": 0.9999998807907104,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        },
+        "C5": {
+          "raw": {
+            "matches": 2006,
+            "reprojectable_matches": 1966,
+            "median_reprojection_error_px": 419.9789813849429,
+            "p90_reprojection_error_px": 583.1596205978699
+          },
+          "roi_before": {
+            "matches": 1257,
+            "reprojectable_matches": 1257,
+            "median_reprojection_error_px": 418.30815534876575,
+            "p90_reprojection_error_px": 538.9350176579613
+          },
+          "roi_after": {
+            "matches": 1257,
+            "reprojectable_matches": 1257,
+            "median_reprojection_error_px": 418.30815534876575,
+            "p90_reprojection_error_px": 538.9350176579613
+          },
+          "refinement": {
+            "method": "pnp_ransac_pose_only",
+            "accepted": false,
+            "intrinsics_or_depth_scale_changed": false,
+            "train_matches": 838,
+            "train_inliers": 81,
+            "holdout_matches": 419,
+            "holdout_before": {
+              "matches": 419,
+              "reprojectable_matches": 419,
+              "median_reprojection_error_px": 418.27043821815926,
+              "p90_reprojection_error_px": 537.2307604312564
+            },
+            "holdout_after": {
+              "matches": 419,
+              "reprojectable_matches": 419,
+              "median_reprojection_error_px": 27.411582520754056,
+              "p90_reprojection_error_px": 92.6564984208733
+            },
+            "candidate_extrinsic": [
+              [
+                -0.09870332978805443,
+                0.972598679130813,
+                -0.21049812835687665,
+                0.1881579967539622
+              ],
+              [
+                -0.2934984801956735,
+                0.17366866836036432,
+                0.9400520388535771,
+                -0.9235621215778526
+              ],
+              [
+                0.9508503009473047,
+                0.1545671471656747,
+                0.26831455831818796,
+                0.5814036124318092
+              ]
+            ],
+            "reason": "heldout_threshold_failed"
+          },
+          "passes_surface_thresholds": false,
+          "thresholds": {
+            "min_matches": 16,
+            "median_px": 8.0,
+            "p90_px": 16.0
+          },
+          "coordinate_audit": {
+            "world_to_camera_convention": "OpenCV [R|t]",
+            "depth": "positive camera z, model scale",
+            "self_roundtrip_max_px": 7.24420771773992e-05,
+            "rotation_determinant": 1.0,
+            "intrinsic_focal_positive": true,
+            "positive_roundtrip_depth": true,
+            "resize_crop_affine_roundtrip_max": 0.0,
+            "external_physical_calibration_verified": false
+          }
+        }
+      },
+      "views": [
+        {
+          "status": "visible",
+          "reason": null,
+          "raw_projected_pixels": 441,
+          "final_mask_pixels": 441,
+          "roi_loss_fraction": 0.0,
+          "view": "C1",
+          "roi": {
+            "view": "C1",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C1_20230908131600.jpg",
+            "mask": "masks/mint-C1.png",
+            "mask_sha256": "1bbce35f5d65103cbb99cd444c421c29cd829c1e19f1b8a0eae23bbba15d8933",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 421696,
+            "excluded_pixels": 595077
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C1_20230908131600.jpg",
+          "source_sha256": "cfe5851faeb797e2d01761ddb54a9cf8bb6d5fbc7039fc7b3f132c56d815fadc",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C2",
+          "roi": {
+            "view": "C2",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C2_20230908131600.jpg",
+            "mask": "masks/mint-C2.png",
+            "mask_sha256": "2ecbd095bfbe20e63407ffed33fcb7cdc5d0aa3c233b0e13f36dbefc2231c2ad",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 298368,
+            "excluded_pixels": 726784
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C2_20230908131600.jpg",
+          "source_sha256": "3d97ec7503b18d92fd21a057767e1088ba34fd6e1a182338f43f9ad1006a56d5",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C3",
+          "roi": {
+            "view": "C3",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C3_20230908131600.jpg",
+            "mask": "masks/mint-C3.png",
+            "mask_sha256": "1ed8ceed32686bbbedc0bc79508964d1f48de39a7165af8eeb0d6f98d0054839",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 289061,
+            "excluded_pixels": 735772
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C3_20230908131600.jpg",
+          "source_sha256": "dfc011f0a96e69cb2e05a651d7389b4ee5bc2b5bb194c0ff48e70e49afe19c95",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C4",
+          "roi": {
+            "view": "C4",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C4_20230908131600.jpg",
+            "mask": "masks/mint-C4.png",
+            "mask_sha256": "41a155e03c9809e1efb63d01e9e41d147d3e2ff8c86a3278e3f12ec45729c867",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 297632,
+            "excluded_pixels": 725853
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C4_20230908131600.jpg",
+          "source_sha256": "3be58a388a1b71aa0cc83527208242da2855c2c9f5de17ab1441afe3b39df182",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        },
+        {
+          "status": "registration_failed",
+          "reason": "surface_correspondence_gate_failed",
+          "raw_projected_pixels": null,
+          "roi_loss_fraction": null,
+          "view": "C5",
+          "roi": {
+            "view": "C5",
+            "status": "valid",
+            "source_id": "mint/OK/S0002/20230908131600",
+            "actual_change_check": "not_run",
+            "representative_id": "mint/OK/S0002/20230908131600",
+            "version": "surface-v1",
+            "representative_image": "mint/OK/S0002/mint_0002_OK_C5_20230908131600.jpg",
+            "mask": "masks/mint-C5.png",
+            "mask_sha256": "a76bbb32514370744998b0610b92d92e631a97c68934fe201f0ad473a500b439",
+            "method": "representative_self",
+            "reason": null,
+            "width": 1024,
+            "height": 1024,
+            "roi_pixels": 262223,
+            "excluded_pixels": 764593
+          },
+          "source_image": "/home/geonug/MV/dataset/mint/OK/S0002/mint_0002_OK_C5_20230908131600.jpg",
+          "source_sha256": "789a59f71dc00936043415c851f7ffd83bcdb75b992cc1b8bd9a264b877860a0",
+          "final_mask_outside_roi_pixels": 0,
+          "generation_status": "not_run",
+          "changed_pixels": null,
+          "outside_roi_changed_pixels": null,
+          "outside_mask_changed_pixels": null
+        }
+      ],
+      "generated_views": 0,
+      "blocked_reason": "ROI, correspondence/depth/visibility gate failed, or legacy input hashes absent",
+      "projection_review": null,
+      "five_visible_generated": false,
+      "partial_visibility_generated": false
+    }
+  }
+}
