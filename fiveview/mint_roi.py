@@ -74,3 +74,36 @@ def debris_guide(image, mask, seed):
     alpha=cv2.GaussianBlur(alpha,(0,0),.8)*mask
     debris=np.array([66,49,34],dtype=float)
     return np.rint((1-alpha[...,None])*image+alpha[...,None]*debris).astype(np.uint8)
+
+
+def label_masks(annotation, hw):
+    layers = {k:np.zeros(hw,np.uint8) for k in ('outer','hole')}
+    for shape in annotation['shapes']:
+        if shape['label'] not in layers:
+            raise ValueError(f'Unsupported annotation label: {shape["label"]}')
+        points = np.asarray(shape['points'],float)
+        layer = layers[shape['label']]
+        if shape['shape_type']=='circle' and points.shape==(2,2):
+            x,y = np.rint(points[0]).astype(int)
+            radius = round(float(np.linalg.norm(points[1]-points[0])))
+            cv2.circle(layer,(x,y),radius,1,cv2.FILLED)
+        elif shape['shape_type']=='polygon' and len(points)>=3:
+            cv2.fillPoly(layer,[np.rint(points).astype(np.int32)],1)
+        else:
+            raise ValueError('Expected LabelMe circle or polygon')
+    outer,hole = (layers[k].astype(bool) for k in ('outer','hole'))
+    if not hole.any() or not outer.any() or (hole&~outer).any():
+        raise ValueError('Annotation needs a hole contained in the product outer layer')
+    return outer,hole
+
+
+
+def reviewed_edit_masks(image, annotation):
+    """Use independent visible-hole boundaries, and conservatively intersect the exterior."""
+    outer, hole = label_masks(annotation,image.shape[:2])
+    automatic = mint_masks(image)
+    confirmed_outer = outer & automatic['outer']
+    protected = hole | automatic['hole']
+    allowed = (distance_transform_edt(confirmed_outer)>12) & (distance_transform_edt(~protected)>18)
+    return {'outer':confirmed_outer,'hole':protected,'surface':confirmed_outer&~protected,
+            'background':~confirmed_outer,'allowed':allowed}

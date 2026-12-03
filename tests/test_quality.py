@@ -68,3 +68,36 @@ class QualityTests(unittest.TestCase):
             failure=json.loads(next(args.output.glob('failure-*.json')).read_text())
             self.assertEqual(failure['state'],'RESOURCE_BLOCKED')
             self.assertTrue(failure['resumable'])
+
+    def test_independent_hole_protects_bright_inner_wall(self):
+        from fiveview.mint_roi import reviewed_edit_masks, stress_mask
+        image=np.zeros((240,240,3),np.uint8)
+        cv2.circle(image,(120,120),96,(200,200,200),-1)
+        cv2.ellipse(image,(120,125),(33,27),0,0,360,(170,170,170),-1)
+        cv2.ellipse(image,(120,130),(30,14),0,0,360,(0,0,0),-1)
+        label={'shapes':[
+            {'label':'outer','shape_type':'circle','points':[[120,120],[216,120]]},
+            {'label':'hole','shape_type':'polygon','points':[[82,100],[158,100],[158,154],[82,154]]}]}
+        masks=reviewed_edit_masks(image,label)
+        self.assertFalse(masks['allowed'][105,120])
+        final=clip_defect(stress_mask(masks),masks['allowed'])
+        self.assertGreater(final.sum(),64)
+        self.assertFalse((final&masks['hole']).any())
+
+    def test_lighting_adaptation_preserves_target_outside_and_strong_cutoff_sweep(self):
+        from fiveview.shared_patch import defect_layers, lighting_adjusted_residual, threshold_audit
+        light=np.full((96,96,3),100,np.uint8)
+        dark=np.full_like(light,70)
+        support=np.zeros((96,96),bool)
+        support[36:60,36:60]=True
+        edited=light.copy()
+        edited[44:52,45:52]=160
+        transform=np.array([[1.,0,4],[0,1.,0]])
+        shifted=np.roll(support,4,axis=1)
+        layer=defect_layers(light,edited,support)
+        out,meta=lighting_adjusted_residual(light,layer,dark,shifted,transform)
+        self.assertTrue(np.array_equal(out[~shifted],dark[~shifted]))
+        self.assertLess(meta['brightness_scale'],1)
+        audit=threshold_audit(light,edited,dark,out,support,shifted,transform)
+        self.assertEqual(audit['rgb_delta_iou']['1'],1)
+        self.assertEqual(set(audit['highpass_iou']),{'6','12','18','24'})

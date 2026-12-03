@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw
 import torch
 
 from fiveview.anomalyany_cpu import AnomalyAnyCPU, native_region
-from fiveview.mint_roi import clip_defect, debris_guide, mint_masks, stress_mask
+from fiveview.mint_roi import clip_defect, debris_guide, mint_masks, reviewed_edit_masks, stress_mask
 from fiveview.experiment import resumable_run
 from fiveview.output import png, write_json
 from fiveview.preview import severe_guide, token_index
@@ -25,7 +25,8 @@ def run(args):
     if args.data in (output, *output.parents):
         raise ValueError('Output must be outside the dataset')
     output.mkdir(parents=True, exist_ok=True)
-    identity = {'products': args.products, 'view': args.view, 'extra_views':args.extra_views, 'roi_only':args.roi_only, 'seed': 42, 'steps': 4,
+    identity = {'products': args.products, 'view': args.view, 'extra_views':args.extra_views, 'roi_only':args.roi_only,
+                'annotation_dir':str(args.annotations.resolve()) if args.annotations else None, 'seed': 42, 'steps': 4,
                 'size':128, 'roi_config':file_sha(args.roi), 'edit_fraction': .5,
                 'weights':str(args.models.resolve()), 'debris_guide':args.guide, 'execution':args.execution, 'prompt':'a photo of a mint with dark debris on its surface'}
     manifest = output/'manifest.json'
@@ -34,6 +35,7 @@ def run(args):
     state['config'].setdefault('execution','reuse')
     state['config'].setdefault('extra_views',[])
     state['config'].setdefault('roi_only',False)
+    state['config'].setdefault('annotation_dir',None)
     if state['config'] != identity:
         raise ValueError('Cannot resume with a different configuration')
     registry = ROIRegistry(args.roi, args.data)
@@ -48,19 +50,33 @@ def run(args):
             methods = {'M2': mint_masks(image)}
             methods['M1'] = mint_masks(image, 'contour')
             masks = methods['M2']
+            reviewed_sha = None
+            if args.annotations:
+                annotation_path=args.annotations/(capture.image.stem+'.json')
+                if annotation_path.is_file():
+                    ann=json.loads(annotation_path.read_text())
+                    if ann['imagePath']!=capture.image.name or (ann['imageHeight'],ann['imageWidth'])!=image.shape[:2]:
+                        raise ValueError('Independent mint annotation provenance differs')
+                    masks=reviewed_edit_masks(image,ann)
+                    reviewed_sha=file_sha(annotation_path)
             proposed = stress_mask(masks)
             final = clip_defect(proposed, masks['allowed'])
             m0, _, _ = severe_guide(image, 'YW', 42, 256, 'border')
-            options = {'M0': m0, 'M1': proposed & methods['M1']['allowed'], 'M2':final}
+            options = {'M0': m0, 'M1': proposed & methods['M1']['allowed'],
+                       'M2': proposed & methods['M2']['allowed']}
+            if reviewed_sha is not None:
+                options['reviewed_edit'] = final
             if ref_info['status']=='valid':
                 options['M3'] = final & ref
             sha = file_sha(capture.image)
-            if key in state['edits'] and state['edits'][key]['input_sha256'] != sha:
+            if key in state['edits'] and (state['edits'][key]['input_sha256'] != sha
+                    or state['edits'][key].get('annotation_sha256') != reviewed_sha):
                 raise ValueError('Resume source raster changed')
             row = {name: {'mask_pixels': int(candidate.sum()), 'hole_pixels': int((candidate&masks['hole']).sum()),
                           'background_pixels': int((candidate&masks['background']).sum())}
                    for name,candidate in options.items()}
             row.update(source_id=source_id, view=capture.view, input_sha256=sha,
+                       annotation_sha256=reviewed_sha,
                        proposed_hole_pixels=int((proposed&masks['hole']).sum()),
                        M1_M2_hole_iou=float((masks['hole']&methods['M1']['hole']).sum() /
                                             (masks['hole']|methods['M1']['hole']).sum()),
@@ -74,6 +90,8 @@ def run(args):
             png(folder/'roi-overlay.png',overlay(image,masks['allowed'],masks['hole']|masks['background']))
             write_json(manifest,state)
             if args.roi_only or capture.view not in {args.view, *args.extra_views}:
+                continue
+            if args.annotations and reviewed_sha is None:
                 continue
             if key in state['edits']:
                 if file_sha(folder/'generated.png') != state['edits'][key]['generated_sha256']:
@@ -112,7 +130,7 @@ def run(args):
             state['edits'][key] = {**metrics, 'hole_rgb_abs_sum':int(np.abs(out.astype(np.int16)-image)[masks['hole']].sum()),
                 'background_changed_pixels':int((delta[masks['background']]>0).sum()),'region_xyxy':[x1,y1,x2,y2],
                 'generation_seconds':monotonic()-start, 'peak_rss_kib':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-                'input_sha256':sha,'generated_sha256':file_sha(folder/'generated.png')}
+                'input_sha256':sha,'annotation_sha256':reviewed_sha,'generated_sha256':file_sha(folder/'generated.png')}
             write_json(manifest,state)
             if args.execution != 'reuse':
                 del model
@@ -125,6 +143,7 @@ if __name__=='__main__':
         parser.add_argument(f'--{key}',type=Path,required=True)
     parser.add_argument('--view',choices=('C1','C2','C3','C4','C5'),default='C1')
     parser.add_argument('--execution',choices=('reuse','reload','release_encoder'),default='reuse')
+    parser.add_argument('--annotations',type=Path,help='Generate only views covered by these independent labels')
     parser.add_argument('--roi-only',action='store_true')
     parser.add_argument('--extra-views',nargs='+',choices=('C1','C2','C3','C4','C5'),default=[])
     parser.add_argument('--guide',action='store_true')
