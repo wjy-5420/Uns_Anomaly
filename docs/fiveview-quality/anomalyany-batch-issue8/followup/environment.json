@@ -1,0 +1,19 @@
+{
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "pytorch": "2.5.1+cpu",
+  "torch_cuda_build": null,
+  "torch_cuda_available": false,
+  "cuda_device_count": 0,
+  "nvidia_smi_exit": 9,
+  "nvidia_smi_output": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+  "sandbox_dxg": false,
+  "elevated_dxg": true,
+  "elevated_nvidia_smi": "same driver communication failure",
+  "memory_kib": {
+    "MemTotal": 8000140,
+    "SwapTotal": 2097152
+  },
+  "cuda_device": null,
+  "cuda_vram_total": null,
+  "cuda_vram_available": null
+}

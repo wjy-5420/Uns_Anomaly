@@ -2,11 +2,11 @@
 import argparse
 from collections import Counter
 from dataclasses import replace
-import gc
 import hashlib
 import json
 from pathlib import Path
 import resource
+from tempfile import TemporaryDirectory
 from time import monotonic
 
 import numpy as np
@@ -55,22 +55,69 @@ def make_inputs(data, tokenizer, count):
 
 def run(args):
     torch.set_num_threads(4)
-    args.output.mkdir(parents=True, exist_ok=True)
-    state = dict(mode=args.mode, torch=torch.__version__, device='cpu', dtype='float32',
+    output = args.output.resolve()
+    if args.data.resolve() in (output, *output.parents):
+        raise ValueError('Output must be outside the original dataset')
+    output.mkdir(parents=True, exist_ok=True)
+    if (output / 'manifest.json').exists():
+        raise FileExistsError(f'Choose a fresh output directory: {output}')
+    device = torch.device(args.device)
+    cuda = device.type == 'cuda'
+    if (args.retry_oom or args.cuda_memory_fraction is not None) and not cuda:
+        raise ValueError('OOM split and memory fraction are CUDA-only options')
+    if cuda and not torch.cuda.is_available():
+        raise RuntimeError('CUDA requested but unavailable')
+    if cuda:
+        if args.cuda_memory_fraction is not None:
+            torch.cuda.set_per_process_memory_fraction(args.cuda_memory_fraction, device)
+        free, total = torch.cuda.mem_get_info(device)
+    else:
+        free = total = None
+
+    def synchronize():
+        if cuda:
+            torch.cuda.synchronize(device)
+
+    state = dict(mode=args.mode, torch=torch.__version__, device=str(device), dtype='float32',
+                 cuda_build=torch.version.cuda, cuda_device=torch.cuda.get_device_name(device) if cuda else None,
+                 free_vram_bytes=free, total_vram_bytes=total,
+                 cuda_allocator_cap_bytes=int(total * args.cuda_memory_fraction)
+                 if cuda and args.cuda_memory_fraction is not None else None,
+                 cuda_memory_fraction=args.cuda_memory_fraction, warmup_calls=0,
+                 clip_enabled=args.clip, clip_dtype=args.clip_dtype if args.clip else None,
+                 clip_checkpoint=args.clip_checkpoint,
                  weight_variant='fp16', upstream=REVISION, threads=torch.get_num_threads(),
-                 size=SIZE, steps=STEPS, edit_fraction=FRACTION, iterations=10, calls=[],
+                 size=SIZE, steps=args.steps, edit_fraction=FRACTION, iterations=args.iterations, calls=[],
                  cuda_peak_allocated=None, cuda_peak_reserved=None)
 
     def save_state():
         state['peak_rss_kib'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         write_json(args.output / 'manifest.json', state)
 
+    save_state()
+    synchronize()
     start = monotonic()
     weight_root = args.models / 'weights/stable-diffusion-v1-5'
     editor = AnomalyAnyCPU(args.models / 'third_party/anomalyany', weight_root,
                            args.models / 'weights/ViT-L-14.pt', variant='fp16',
-                           use_clip_loss=False, release_text_encoder=False)
+                           use_clip_loss=args.clip, release_text_encoder=False,
+                           iterations=args.iterations, device=device,
+                           clip_dtype=getattr(torch, args.clip_dtype),
+                           clip_checkpoint=args.clip_checkpoint)
+    synchronize()
     state['load_seconds'] = monotonic() - start
+    if cuda:
+        state.update(cuda_loaded_allocated=torch.cuda.memory_allocated(device),
+                     cuda_loaded_reserved=torch.cuda.memory_reserved(device))
+    state['parameters'] = {}
+    for name in ('unet', 'vae', 'text_encoder'):
+        param = next(getattr(editor.pipeline, name).parameters())
+        state['parameters'][name] = dict(device=str(param.device), dtype=str(param.dtype))
+    if args.clip:
+        state['clip_weights_sha256'] = file_sha(args.models / 'weights/ViT-L-14.pt')
+        parameters = list(editor.pipeline.cpu_clip_loss.model.parameters())
+        state['parameters']['clip'] = dict(device=str(parameters[0].device),
+                                           dtypes=sorted({str(p.dtype) for p in parameters}))
     state['weights_sha256'] = {str(p.relative_to(weight_root)): file_sha(p) for p in sorted(
         weight_root.rglob('*.safetensors'))}
     inputs = make_inputs(args.data, editor.pipeline.tokenizer, 5 if args.mode in ('b1-5', 'batch5') else 2)
@@ -78,26 +125,47 @@ def run(args):
     save_state()
 
     def execute(name, order, changed_seed=False, batch=True):
-        traces, unet = Counter(), Counter()
+        traces, unet, unet_placement, clip = Counter(), Counter(), Counter(), []
         selection = [inputs[key][0] for key in order]
         if changed_seed:
             selection[0] = replace(selection[0], seed=43)
-        hook = editor.pipeline.unet.register_forward_pre_hook(
-            lambda _, values: unet.update([str(list(values[0].shape))]))
+
+        def observe_unet(_, values):
+            tensor = values[0]
+            unet.update([str(list(tensor.shape))])
+            unet_placement.update([f'{tensor.device}/{tensor.dtype}'])
+
+        hook = editor.pipeline.unet.register_forward_pre_hook(observe_unet)
         call = dict(name=name, requested=len(order), attempted_tensor_batch=len(order) if batch else 1,
-                    order=order, samples=[])
+                    order=order, samples=[], attempts=[])
+        if cuda and not state['calls']:
+            torch.cuda.reset_peak_memory_stats(device)
+        synchronize()
+        run_kwargs = dict(size=SIZE, steps=args.steps, edit_fraction=FRACTION,
+                          enable_clip_guidance=args.clip)
         start = monotonic()
         try:
             if batch:
-                images = editor.edit_batch(selection, size=SIZE, steps=STEPS, edit_fraction=FRACTION,
-                                           trace=lambda name, shape: traces.update([f'{name} {shape}']))
+                options = dict(run_kwargs,
+                               trace=lambda name, shape: traces.update([f'{name} {shape}']),
+                               trace_clip=lambda i, event: clip.append(dict(event, key=order[i])))
+                if args.retry_oom:
+                    images = editor.edit_batch_with_retry(selection, observe_attempt=call['attempts'].append, **options)
+                else:
+                    images = editor.edit_batch(selection, **options)
             else:
                 sample, = selection
                 images = [editor.edit(
                     sample.image, sample.mask, prompt=sample.prompt, normal_prompt=sample.normal_prompt,
                     detailed_prompt=sample.detailed_prompt, token_index=sample.token_index, seed=sample.seed,
-                    size=SIZE, steps=STEPS, edit_fraction=FRACTION, guide_image=sample.guide_image)]
-            call['successful_tensor_batch'] = len(images)
+                    guide_image=sample.guide_image, **run_kwargs,
+                    trace_clip=lambda event: clip.append(dict(event, key=order[0])))]
+            synchronize()
+            if args.retry_oom and batch:
+                call['successful_sizes'] = [a['size'] for a in call['attempts'] if a['status'] == 'ok']
+                call['successful_tensor_batch'] = max(call['successful_sizes'])
+            else:
+                call['successful_tensor_batch'] = len(images)
         except (MemoryError, RuntimeError) as exc:
             description = str(exc)
             if not isinstance(exc, MemoryError) and not any(token in description.lower() for token in (
@@ -107,51 +175,56 @@ def run(args):
             images = None
         finally:
             hook.remove()
-            call.update(generation_seconds=monotonic() - start, tensor_shapes=dict(traces), unet_calls=dict(unet))
+            if cuda:
+                state.update(cuda_peak_allocated=torch.cuda.max_memory_allocated(device),
+                             cuda_peak_reserved=torch.cuda.max_memory_reserved(device))
+            call.update(generation_seconds=monotonic() - start, tensor_shapes=dict(traces),
+                        unet_calls=dict(unet), unet_placement=dict(unet_placement), clip_calls=clip)
             state['calls'].append(call)
             save_state()
         if images is None:
             return False
 
-        directory = args.output / name
-        directory.mkdir(exist_ok=True)
-        for key, sample, edited in zip(order, selection, images, strict=True):
-            _, image, mask, region, source_sha = inputs[key]
-            result = image.copy()
-            result[region] = edited
-            changed = np.any(result != image, axis=-1)
-            path = directory / f'{key}.png'
-            png(path, result)
-            png(directory / f'{key}-mask.png', mask.astype(np.uint8) * 255)
-            png(directory / f'{key}-source.png', image)
-            y, x = np.nonzero(changed)
-            call['samples'].append(dict(
-                key=key, seed=sample.seed, source_sha256=source_sha, prompt=sample.prompt,
-                normal_prompt=sample.normal_prompt, detailed_prompt=sample.detailed_prompt,
-                mask_sha256=file_sha(directory / f'{key}-mask.png'), guide_rgb_sha256=raster_sha(sample.guide_image),
-                crop_rgb_sha256=raster_sha(sample.image), output_sha256=file_sha(path),
-                changed_pixels=len(x), outside_changed=int((changed & ~mask).sum()),
-                changed_centroid=[float(x.mean()), float(y.mean())] if len(x) else None,
-                quality=repeat_metrics(luminance(result) - luminance(image), mask),
-            ))
+        with TemporaryDirectory(dir=args.output) as staging:
+            directory = Path(staging) / name
+            directory.mkdir()
+            for key, sample, edited in zip(order, selection, images, strict=True):
+                _, image, mask, region, source_sha = inputs[key]
+                result = image.copy()
+                result[region] = edited
+                changed = np.any(result != image, axis=-1)
+                path = directory / f'{key}.png'
+                png(path, result)
+                png(directory / f'{key}-mask.png', mask.astype(np.uint8) * 255)
+                png(directory / f'{key}-source.png', image)
+                y, x = np.nonzero(changed)
+                call['samples'].append(dict(
+                    key=key, seed=sample.seed, source_sha256=source_sha, prompt=sample.prompt,
+                    normal_prompt=sample.normal_prompt, detailed_prompt=sample.detailed_prompt,
+                    mask_sha256=file_sha(directory / f'{key}-mask.png'), guide_rgb_sha256=raster_sha(sample.guide_image),
+                    crop_rgb_sha256=raster_sha(sample.image), output_sha256=file_sha(path),
+                    changed_pixels=len(x), outside_changed=int((changed & ~mask).sum()),
+                    changed_centroid=[float(x.mean()), float(y.mean())] if len(x) else None,
+                    quality=repeat_metrics(luminance(result) - luminance(image), mask),
+                ))
+            directory.rename(args.output / name)
         save_state()
         return True
 
     if args.mode.startswith('b1'):
         for key in keys:
             if not execute(f'single-{key}', (key,), batch=False):
-                break
+                raise RuntimeError('Single-image run ran out of memory; see manifest.json')
     elif args.mode == 'batch2':
-        if execute('batch2', keys):
-            execute('reversed', keys[::-1])
-            execute('seed-43', keys, changed_seed=True)
-        else:
-            gc.collect()
-            for key in keys:
-                execute(f'oom-retry-{key}', (key,), batch=False)
+        if not execute('batch2', keys):
+            raise RuntimeError('Batch 2 ran out of memory; see manifest.json')
+        if not args.skip_isolation:
+            if not execute('reversed', keys[::-1]):
+                raise RuntimeError('Reverse-order batch ran out of memory; see manifest.json')
+            if not args.reverse_only and not execute('seed-43', keys, changed_seed=True):
+                raise RuntimeError('Seed intervention ran out of memory; see manifest.json')
     elif not execute('batch5', keys):
-        gc.collect()
-        execute('oom-retry-batch2', keys[:2])
+        raise RuntimeError('Batch 5 ran out of memory; see manifest.json')
 
 
 def read_rgb(path):
@@ -168,21 +241,25 @@ def difference(a, b):
 
 def compare(out):
     rows = {}
-    for mode in ('b1-5', 'batch2', 'batch5'):
+    for mode in ('b1-2', 'b1-5', 'batch2', 'batch5'):
         path = out / mode / 'manifest.json'
         if path.exists():
             rows[mode] = json.loads(path.read_text())
-    if 'b1-5' not in rows:
-        raise ValueError('Run the single-image baseline before comparison')
-    baseline = {s['key']: s for c in rows['b1-5']['calls'] for s in c['samples']}
     comparisons = []
     visuals = []
     for mode in ('batch2', 'batch5'):
         if mode not in rows:
             continue
-        for field in ('device', 'dtype', 'size', 'steps', 'edit_fraction', 'iterations',
-                      'threads', 'upstream', 'weights_sha256'):
-            if rows[mode][field] != rows['b1-5'][field]:
+        baseline_mode = 'b1-2' if mode == 'batch2' and 'b1-2' in rows else 'b1-5'
+        if baseline_mode not in rows:
+            raise ValueError(f'Run {baseline_mode} before comparing {mode}')
+        baseline = {s['key']: s for c in rows[baseline_mode]['calls'] for s in c['samples']}
+        for field in ('device', 'dtype', 'torch', 'parameters', 'size', 'steps', 'edit_fraction',
+                      'iterations', 'threads', 'upstream', 'weight_variant', 'weights_sha256',
+                      'clip_enabled', 'clip_dtype',
+                      'clip_weights_sha256', 'clip_checkpoint'):
+            default = False if field == 'clip_checkpoint' else None
+            if rows[mode].get(field, default) != rows[baseline_mode].get(field, default):
                 raise ValueError(f'Run configuration mismatch for {mode}: {field}')
         for call in rows[mode]['calls']:
             for sample in call['samples']:
@@ -190,7 +267,7 @@ def compare(out):
                 name = call['name']
                 directory = out / mode / name
                 candidate_path = directory / f'{key}.png'
-                expected_path = out / 'b1-5' / f'single-{key}' / f'{key}.png'
+                expected_path = out / baseline_mode / f'single-{key}' / f'{key}.png'
                 reference = baseline[key]
                 if (file_sha(candidate_path) != sample['output_sha256'] or
                         file_sha(expected_path) != reference['output_sha256']):
@@ -249,10 +326,20 @@ def compare(out):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=('b1-5', 'batch2', 'batch5', 'compare'))
+    parser.add_argument('mode', choices=('b1-2', 'b1-5', 'batch2', 'batch5', 'compare'))
     parser.add_argument('--data', type=Path, default=Path.home() / 'MV/dataset/raw')
     parser.add_argument('--models', type=Path, default=Path.cwd())
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--device', default='cpu')
+    parser.add_argument('--steps', type=int, default=STEPS)
+    parser.add_argument('--iterations', type=int, default=10)
+    parser.add_argument('--clip', action='store_true')
+    parser.add_argument('--clip-dtype', choices=('float32', 'bfloat16'), default='float32')
+    parser.add_argument('--clip-checkpoint', action='store_true')
+    parser.add_argument('--skip-isolation', action='store_true')
+    parser.add_argument('--reverse-only', action='store_true')
+    parser.add_argument('--retry-oom', action='store_true')
+    parser.add_argument('--cuda-memory-fraction', type=float)
     args = parser.parse_args()
     if args.mode == 'compare':
         compare(args.output)

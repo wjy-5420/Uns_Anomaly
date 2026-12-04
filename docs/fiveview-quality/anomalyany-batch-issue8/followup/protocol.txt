@@ -1,0 +1,15 @@
+S0020/S0021 E9 as before, 128px, edit fraction 0.25, seed 42, float32, fp16 checkpoint variant.
+CPU matrix: DDIM 4/16 configured steps, 1/4 active; CLIP off/on; 1 local refinement iteration
+across all conditions for CPU runtime, preserving the separate upstream five-iteration early search.
+CLIP weight 0.1, only when zero-based active step > 0.7 * count. With 4 active steps, step 3 only.
+Thresholds fixed before first run: maximum 8-bit channel error 1, outside-mask pixels 0,
+track edit IoU and centroid, reverse-order isolation requires exact PNG match.
+Float32 CLIP long-on pilot stopped after S0020 completed due to near full host swap
+and slow paging (manual termination, not CUDA OOM).
+Before retry: SD and UNet still float32; CLIP weights and computation bfloat16 on CLIP-on
+conditions, identical in single and batch. Other settings and pixel thresholds unchanged.
+After keeping CLIP LayerNorm in FP32, the BF16 active call still spent several minutes
+on a single-core fallback and was stopped, retaining the log.
+Before final retry: both SD and official CLIP use float32. CLIP vision residual blocks
+use non-reentrant activation checkpointing for both single and batch during backward.
+Inputs, schedule, gradient weights and comparison thresholds remain fixed.

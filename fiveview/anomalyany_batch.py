@@ -1,4 +1,4 @@
-"""Tensor-batched denoising using the pinned AnomalyAny CPU pipeline.
+"""Tensor-batched denoising using the pinned AnomalyAny pipeline.
 
 The upstream refinement has sample-dependent branches and single-sample
 attention reductions. Keep those updates local to each sample.
@@ -9,6 +9,8 @@ from types import SimpleNamespace
 
 import numpy as np
 from PIL import Image
+
+from .anomalyany_cpu import clip_guidance
 
 
 @dataclass(frozen=True)
@@ -21,6 +23,33 @@ class EditSample:
     token_index: int
     seed: int
     guide_image: np.ndarray | None = None
+
+
+def split_on_cuda_oom(samples, run, clear_cache, observe_attempt=None):
+    """Retry contiguous sub-batches, after releasing the failed traceback."""
+    from torch.cuda import OutOfMemoryError
+
+    def attempt(chunk, offset):
+        record = dict(offset=offset, size=len(chunk))
+        try:
+            result = run(chunk, offset)
+        except OutOfMemoryError as error:
+            if observe_attempt is not None:
+                observe_attempt(dict(record, status='oom', error=str(error)))
+            if len(chunk) == 1:
+                raise
+        else:
+            if len(result) != len(chunk):
+                raise RuntimeError('Batch returned the wrong number of outputs')
+            if observe_attempt is not None:
+                observe_attempt(dict(record, status='ok'))
+            return list(result)
+
+        clear_cache()
+        middle = len(chunk) // 2
+        return attempt(chunk[:middle], offset) + attempt(chunk[middle:], offset + middle)
+
+    return attempt(samples, 0)
 
 
 class SampleAttention:
@@ -40,7 +69,7 @@ class SampleAttention:
 
 
 def refine(pipe, latent, embedding, original, text, initial_attention, controller,
-           sample, timestep, step, active_steps, attention_res, scale, localization):
+           sample, timestep, step, active_steps, attention_res, scale, localization, enable_clip_guidance, trace_clip):
     import torch
 
     token = [sample.token_index]
@@ -53,9 +82,10 @@ def refine(pipe, latent, embedding, original, text, initial_attention, controlle
         store = initial_attention
         for _ in range(pipe.cpu_refinement_iterations):
             loss_image = 0
-            if step > .7 * active_steps:
+            if enable_clip_guidance and step > .7 * active_steps:
                 pixels = pipe.latent_process(pipe.decode_latents_new(latent))
-                loss_image = pipe.cpu_clip_loss.global_clip_loss(pixels, sample.detailed_prompt)
+                loss_image = clip_guidance(pipe.cpu_clip_loss, pixels, sample.detailed_prompt,
+                                           latent, step, timestep, trace_clip)
             _, maps = pipe._aggregate_and_get_max_attention_per_token(
                 attention_store=store, return_maps=True, **attention)
             maps = maps / maps.max()
@@ -90,7 +120,7 @@ def refine(pipe, latent, embedding, original, text, initial_attention, controlle
     return latent.detach(), embedding.detach()
 
 
-def generate_batch(editor, samples, size, steps, fraction, trace):
+def generate_batch(editor, samples, size, steps, fraction, trace, enable_clip_guidance, trace_clip):
     import torch
     from diffusers.utils.torch_utils import randn_tensor
 
@@ -172,7 +202,8 @@ def generate_batch(editor, samples, size, steps, fraction, trace):
                     value, prompt = refine(
                         pipe, latent[i:i+1], embeddings[ids], original[ids], sample_text,
                         SampleAttention(batch_store, i, count), sample_store, sample, timestep,
-                        step, active, size // 32, scales[step], localization[i])
+                        step, active, size // 32, scales[step], localization[i], enable_clip_guidance,
+                        None if trace_clip is None else lambda event: trace_clip(i, event))
                     sample_store.reset()
                     next_latents.append(value)
                     next_embeddings.append(prompt)
