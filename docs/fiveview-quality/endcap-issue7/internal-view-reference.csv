@@ -1,0 +1,61 @@
+sample,view,feature,visibility,approx_x,approx_y,reason
+S0001,C1,engraving_adjacent_post_top,visible,330,396,End-of-engraving corner and adjacent circular post top
+S0001,C2,engraving_adjacent_post_top,visible,313,570,End-of-engraving corner and adjacent circular post top
+S0001,C3,engraving_adjacent_post_top,visible,375,335,End-of-engraving corner and adjacent circular post top
+S0001,C4,engraving_adjacent_post_top,visible,294,354,End-of-engraving corner and adjacent circular post top
+S0001,C5,engraving_adjacent_post_top,visible,359,643,End-of-engraving corner and adjacent circular post top
+S0001,C1,latch_top,visible,795,542,Rectangular latch top between its rounded ends
+S0001,C2,latch_top,visible,845,403,Rectangular latch top between its rounded ends
+S0001,C3,latch_top,visible,542,695,Rectangular latch top between its rounded ends
+S0001,C4,latch_top,visible,,,Rectangular latch top; center not localized in dark C4 crop
+S0001,C5,latch_top,visible,520,221,Rectangular latch top between its rounded ends
+S0001,C1,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0001,C2,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0001,C3,latch_outer_face,visible,550,726,Near vertical face identified relative to the cavity and top ridge; representative point on that visible face
+S0001,C4,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0001,C5,latch_outer_face,occluded,,,Far vertical face hidden behind the latch top ridge from this viewpoint
+S0001,C1,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0001,C2,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0001,C3,latch_inner_face,occluded,,,Far vertical face hidden behind the latch top ridge from this viewpoint
+S0001,C4,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0001,C5,latch_inner_face,visible,520,245,Near vertical face identified relative to the cavity and top ridge; representative point on that visible face
+S0002,C1,engraving_adjacent_post_top,visible,341,399,End-of-engraving corner and adjacent circular post top
+S0002,C2,engraving_adjacent_post_top,visible,324,568,End-of-engraving corner and adjacent circular post top
+S0002,C3,engraving_adjacent_post_top,visible,375,345,End-of-engraving corner and adjacent circular post top
+S0002,C4,engraving_adjacent_post_top,visible,302,354,End-of-engraving corner and adjacent circular post top
+S0002,C5,engraving_adjacent_post_top,visible,359,632,End-of-engraving corner and adjacent circular post top
+S0002,C1,latch_top,visible,805,552,Rectangular latch top between its rounded ends
+S0002,C2,latch_top,visible,853,399,Rectangular latch top between its rounded ends
+S0002,C3,latch_top,visible,555,705,Rectangular latch top between its rounded ends
+S0002,C4,latch_top,visible,,,Rectangular latch top; center not localized in dark C4 crop
+S0002,C5,latch_top,visible,533,213,Rectangular latch top between its rounded ends
+S0002,C1,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0002,C2,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0002,C3,latch_outer_face,visible,548,731,Near vertical face identified relative to the cavity and top ridge; representative point on that visible face
+S0002,C4,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0002,C5,latch_outer_face,occluded,,,Far vertical face hidden behind the latch top ridge from this viewpoint
+S0002,C1,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0002,C2,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0002,C3,latch_inner_face,occluded,,,Far vertical face hidden behind the latch top ridge from this viewpoint
+S0002,C4,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0002,C5,latch_inner_face,visible,530,240,Near vertical face identified relative to the cavity and top ridge; representative point on that visible face
+S0003,C1,engraving_adjacent_post_top,visible,338,415,End-of-engraving corner and adjacent circular post top
+S0003,C2,engraving_adjacent_post_top,visible,321,567,End-of-engraving corner and adjacent circular post top
+S0003,C3,engraving_adjacent_post_top,visible,390,348,End-of-engraving corner and adjacent circular post top
+S0003,C4,engraving_adjacent_post_top,visible,302,363,End-of-engraving corner and adjacent circular post top
+S0003,C5,engraving_adjacent_post_top,visible,368,638,End-of-engraving corner and adjacent circular post top
+S0003,C1,latch_top,visible,804,549,Rectangular latch top between its rounded ends
+S0003,C2,latch_top,visible,853,400,Rectangular latch top between its rounded ends
+S0003,C3,latch_top,visible,550,701,Rectangular latch top between its rounded ends
+S0003,C4,latch_top,visible,,,Rectangular latch top; center not localized in dark C4 crop
+S0003,C5,latch_top,visible,532,211,Rectangular latch top between its rounded ends
+S0003,C1,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0003,C2,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0003,C3,latch_outer_face,visible,546,729,Near vertical face identified relative to the cavity and top ridge; representative point on that visible face
+S0003,C4,latch_outer_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0003,C5,latch_outer_face,occluded,,,Far vertical face hidden behind the latch top ridge from this viewpoint
+S0003,C1,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0003,C2,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0003,C3,latch_inner_face,occluded,,,Far vertical face hidden behind the latch top ridge from this viewpoint
+S0003,C4,latch_inner_face,undetermined,,,Grazing angle or inadequate face boundary contrast
+S0003,C5,latch_inner_face,visible,528,239,Near vertical face identified relative to the cavity and top ridge; representative point on that visible face

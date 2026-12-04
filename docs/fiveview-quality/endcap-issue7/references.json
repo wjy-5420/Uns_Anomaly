@@ -1,0 +1,13 @@
+{
+  "coordinate_system": "Original image xy pixel centers. Approximate visual annotations from contrast-enhanced crops, frozen before inference.",
+  "landmarks": ["terminal_zero", "first_three"],
+  "terminal_zero_reference": "Manually estimated outer glyph ellipse [xmin,ymin,xmax,ymax]; a shape proxy, not a defect mask.",
+  "development": ["S0001"],
+  "holdout": ["S0002", "S0003"],
+  "samples": {
+    "S0001": [[[221,280,253,308],[233,393]],[[199,667,240,695],[216,619]],[[244,280,276,323],[332,301]],[[169,285,210,309],[190,371]],[[222,717,255,760],[307,738]]],
+    "S0002": [[[232,278,266,308],[244,392]],[[201,681,243,712],[219,625]],[[253,291,283,333],[341,312]],[[180,289,223,313],[200,375]],[[223,712,257,755],[309,730]]],
+    "S0003": [[[227,295,264,325],[240,411]],[[199,675,242,702],[218,619]],[[265,288,297,330],[354,310]],[[179,302,222,328],[201,391]],[[234,719,269,762],[323,738]]]
+  },
+  "visibility": "Both glyphs are provisionally visible in each view. Original-image review is single-reviewer; no physical calibration or independent second reviewer. Latch and repeated posts excluded from scored reference due to uncertain correspondence or visibility."
+}

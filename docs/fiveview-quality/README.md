@@ -31,6 +31,7 @@
 | 제품별 프롬프트 최적화 | [eraser 사례](01-eraser-prompt.md) |
 | 대표 표면 ROI 적용 | [mint 사례](02-mint-roi.md) |
 | 공간정합과 마스크 투영 | [end_cap 사례](03-end-cap-registration.md) |
+| end_cap 독립 참조 검증 | [이슈 #7 정합·PS 마스크 결과](endcap-issue7/README.md) |
 | 5시점 생성 검증 | [생성 실험](04-fiveview-generation.md) |
 
 ROI와 정합·투영을 먼저 검증하고, 두 작업이 통과한 입력으로 5시점 생성을 검증한다. 프롬프트 비교는 병렬로 진행할 수 있다.
