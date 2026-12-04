@@ -313,7 +313,7 @@ def shallow_visibility_candidates(source, cameras, roi, primary, evidence, refer
 
 
 def run_case(case, product, images, baseline, code, center_override=None, model_cache=None, calibration=None,
-             reference=ANCHOR):
+             reference=ANCHOR, mask_override=None):
     cameras, pairs, provenance = cache_for_case(model_cache or case, product, baseline, reference)
     report = {"source_id": product.source_id, "defect_code": code, "anchor_view": reference,
               "image_sha256": {c.view: file_sha(c.image) for c in product.captures},
@@ -339,9 +339,26 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         anchor_center = center_override
         if anchor_center is None and signed_roi and reference == ANCHOR:
             anchor_center = np.array([813., 482.])
-        center, curve, mask = anchor_patch(rois[ai], anchor_center)
-        source = cameras[reference]
         radius = 26
+        if mask_override is None:
+            center, curve, mask = anchor_patch(rois[ai], anchor_center)
+        else:
+            if (mask_override.shape != rois[ai].shape or mask_override.dtype != bool or mask_override.sum() < 8
+                    or (mask_override & ~rois[ai]).any()):
+                raise ValueError("Transferred candidate must lie inside the original-grid surface ROI")
+            if product.item == "eraser" and code == "HS" and calibration is not None:
+                raise ValueError("E13 needs its own calibration-bound mask around the transferred center")
+            mask = mask_override
+            # Sample the long axis of the transferred shape for the line diagnostic.
+            y, x = np.nonzero(mask)
+            coords = np.c_[x, y].astype(float)
+            center = coords.mean(axis=0)
+            radius = max(radius, float(np.linalg.norm(coords - center, axis=1).max()))
+            _, axes = np.linalg.eigh(np.cov(coords.T))
+            along = coords @ axes[:, 1]
+            curve = np.array([section.mean(axis=0)
+                              for section in np.array_split(coords[np.argsort(along)], 7)])
+        source = cameras[reference]
         if product.item == "eraser" and code == "HS" and calibration is not None:
             typical, cap = scratch_calibration(json.loads(calibration.read_text())["reference"])
             y, x = np.ogrid[:mask.shape[0], :mask.shape[1]]
@@ -461,6 +478,8 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         if row.get("pose_refinement_accepted"):
             row["evaluated_extrinsic"] = target.extrinsic.tolist()
         png(case / view / "projected-mask.png", target_mask.astype(np.uint8) * 255)
+        if center_override is not None or mask_override is not None:
+            png(case / view / "diagnostic-forward-mask.png", candidate * 255)
         png(case / view / "roi.png", roi.astype(np.uint8) * 255)
         np.savez_compressed(case / view / "canonical-map.npz", anchor_xy=mapping)
         row["mapping_sha256"] = file_sha(case / view / "canonical-map.npz")
