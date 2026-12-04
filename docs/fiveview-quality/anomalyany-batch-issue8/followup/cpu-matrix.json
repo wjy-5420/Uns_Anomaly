@@ -1,0 +1,4778 @@
+{
+  "short-off": {
+    "label": "4-step / CLIP 끔",
+    "measurements": {
+      "b1-2": {
+        "mode": "b1-2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9e772b3b9b5cc13483c59cc3ecfc5d4d171f9b571dde2762b30d7cc85ebe8c1f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035066908680054555,
+                  "direction_peak_fraction": 0.6949447330581427,
+                  "autocorr_7_24px_max": 0.8310625753958567,
+                  "direction_histogram": [
+                    0.018893501570909736,
+                    0.0138943012907784,
+                    0.016659462940685443,
+                    0.013897340064187,
+                    0.015541737924066391,
+                    0.010925354981946219,
+                    0.013044618810736583,
+                    0.013966932530399668,
+                    0.14114909894052927,
+                    0.6949447330581427,
+                    0.03430790806896355,
+                    0.012775009818654964
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 15.601725382999575,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a1aa2b810133d5260459ffb6c03e10caae1ff4c987eb675ebf32529459f667d4",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02342391450734659,
+                  "direction_peak_fraction": 0.29058500289982975,
+                  "autocorr_7_24px_max": 0.5469224842502617,
+                  "direction_histogram": [
+                    0.0690624564428427,
+                    0.085395057975551,
+                    0.08902952060624174,
+                    0.051593203451798075,
+                    0.04904728528499303,
+                    0.03637240848589923,
+                    0.05965817985691304,
+                    0.07185050058239717,
+                    0.0874691805944528,
+                    0.29058500289982975,
+                    0.07850868219406308,
+                    0.03142852162501838
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 15.458892794998974,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6235484,
+        "load_seconds": 16.81552417399871,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "batch2": {
+        "mode": "batch2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch2",
+            "requested": 2,
+            "attempted_tensor_batch": 2,
+            "order": [
+              "0020",
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9e772b3b9b5cc13483c59cc3ecfc5d4d171f9b571dde2762b30d7cc85ebe8c1f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035066908680054555,
+                  "direction_peak_fraction": 0.6949447330581427,
+                  "autocorr_7_24px_max": 0.8310625753958567,
+                  "direction_histogram": [
+                    0.018893501570909736,
+                    0.0138943012907784,
+                    0.016659462940685443,
+                    0.013897340064187,
+                    0.015541737924066391,
+                    0.010925354981946219,
+                    0.013044618810736583,
+                    0.013966932530399668,
+                    0.14114909894052927,
+                    0.6949447330581427,
+                    0.03430790806896355,
+                    0.012775009818654964
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "898b0c124970c58e33d8c6aa22e4eda73de16e632d1726df01e87f8ac86c8fc0",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02337110729990778,
+                  "direction_peak_fraction": 0.29116295053639624,
+                  "autocorr_7_24px_max": 0.5465935586841956,
+                  "direction_histogram": [
+                    0.06890189571451542,
+                    0.08551428175279417,
+                    0.08891970164056838,
+                    0.05163558703325124,
+                    0.04911072220122783,
+                    0.036351884685728995,
+                    0.059433486554348554,
+                    0.07146069839760698,
+                    0.08762297882018591,
+                    0.29116295053639624,
+                    0.07847642157041337,
+                    0.031409391092963014
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 2,
+            "generation_seconds": 28.799110418000055,
+            "tensor_shapes": {
+              "prompt_cfg [4, 77, 768]": 1,
+              "vae_encode [2, 3, 128, 128]": 1,
+              "latent_mask [2, 1, 16, 16]": 1,
+              "latent [2, 4, 16, 16]": 1,
+              "unet_cfg [4, 4, 16, 16]": 2,
+              "scheduler_step [2, 4, 16, 16]": 1,
+              "vae_decode [2, 4, 16, 16]": 1,
+              "decoded [2, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[4, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 36
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 38
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6099100,
+        "load_seconds": 7.0502072449999105,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "b1-5": {
+        "mode": "b1-5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "clip_checkpoint": false,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9e772b3b9b5cc13483c59cc3ecfc5d4d171f9b571dde2762b30d7cc85ebe8c1f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035066908680054555,
+                  "direction_peak_fraction": 0.6949447330581427,
+                  "autocorr_7_24px_max": 0.8310625753958567,
+                  "direction_histogram": [
+                    0.018893501570909736,
+                    0.0138943012907784,
+                    0.016659462940685443,
+                    0.013897340064187,
+                    0.015541737924066391,
+                    0.010925354981946219,
+                    0.013044618810736583,
+                    0.013966932530399668,
+                    0.14114909894052927,
+                    0.6949447330581427,
+                    0.03430790806896355,
+                    0.012775009818654964
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 15.612600923001082,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a1aa2b810133d5260459ffb6c03e10caae1ff4c987eb675ebf32529459f667d4",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02342391450734659,
+                  "direction_peak_fraction": 0.29058500289982975,
+                  "autocorr_7_24px_max": 0.5469224842502617,
+                  "direction_histogram": [
+                    0.0690624564428427,
+                    0.085395057975551,
+                    0.08902952060624174,
+                    0.051593203451798075,
+                    0.04904728528499303,
+                    0.03637240848589923,
+                    0.05965817985691304,
+                    0.07185050058239717,
+                    0.0874691805944528,
+                    0.29058500289982975,
+                    0.07850868219406308,
+                    0.03142852162501838
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 14.995522493998578,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0022",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0022"
+            ],
+            "samples": [
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "1378cf1f27ad56c7793426e6c122e1bb460b0360b8cd68c22ded22c9a9b71bc9",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9348777348778,
+                  489.87155727155726
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.023145921539294814,
+                  "direction_peak_fraction": 0.5020128411448543,
+                  "autocorr_7_24px_max": 0.5694134468222328,
+                  "direction_histogram": [
+                    0.037247735804059746,
+                    0.020637586958310566,
+                    0.02595708875862799,
+                    0.04122785741647215,
+                    0.045326967945934,
+                    0.035620377319908025,
+                    0.04273011020347612,
+                    0.041284898957313965,
+                    0.12297835233871404,
+                    0.5020128411448543,
+                    0.05255784400821569,
+                    0.03241833914411352
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 15.542343892000645,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0023",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0023"
+            ],
+            "samples": [
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "bbce791a6cac60ea82b9863c3a95038a549014ca2fe832f1853cf4c284803939",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.94541709577754,
+                  499.8831101956746
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.024081141889192872,
+                  "direction_peak_fraction": 0.6340581826606962,
+                  "autocorr_7_24px_max": 0.6479736618321285,
+                  "direction_histogram": [
+                    0.029876471162584323,
+                    0.024128711927324836,
+                    0.021867806573720214,
+                    0.015138447509555397,
+                    0.021165668364380687,
+                    0.02197729746828156,
+                    0.052756172023188164,
+                    0.0410701661329333,
+                    0.09065803998427827,
+                    0.6340581826606962,
+                    0.031083129089122828,
+                    0.01621990710393401
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 14.54062720299953,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0024",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "529d1ffbda735ba837e5507a4776dce88e155a899da248b4d0685ffea18ddd1a",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.93434603501544,
+                  496.8686920700309
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03340572230990884,
+                  "direction_peak_fraction": 0.5938520216841292,
+                  "autocorr_7_24px_max": 0.7266128289545013,
+                  "direction_histogram": [
+                    0.0306632393604761,
+                    0.020278836791382076,
+                    0.023892399624007205,
+                    0.02707826827114407,
+                    0.032013566174181766,
+                    0.022871584059561374,
+                    0.02674826322828141,
+                    0.026123046853306565,
+                    0.1333130641185011,
+                    0.5938520216841292,
+                    0.04195273561161848,
+                    0.021212974223410706
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 15.789195997998831,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 5930752,
+        "load_seconds": 6.892483595000158,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "batch5": {
+        "mode": "batch5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "clip_checkpoint": false,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch5",
+            "requested": 5,
+            "attempted_tensor_batch": 5,
+            "order": [
+              "0020",
+              "0021",
+              "0022",
+              "0023",
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "ed4b897c0a81e403510fd7690f6e6cae44d7238ffff9bc24577479672ab32edf",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03507094536580616,
+                  "direction_peak_fraction": 0.6950490817465607,
+                  "autocorr_7_24px_max": 0.8311613213689576,
+                  "direction_histogram": [
+                    0.01886143492635779,
+                    0.013886779437456163,
+                    0.01662557197187512,
+                    0.01386857276511144,
+                    0.015524363058912232,
+                    0.010910592881498517,
+                    0.013040379342645462,
+                    0.013963164900001023,
+                    0.14121536436378548,
+                    0.6950490817465607,
+                    0.03431399332153046,
+                    0.012740701284265629
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "cc4133a49b64b4777dd245c2ed8f56c5ef3a8e56134f45a7a7ad9318d634ff0f",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02342187226287948,
+                  "direction_peak_fraction": 0.2906610331680971,
+                  "autocorr_7_24px_max": 0.5471613425611116,
+                  "direction_histogram": [
+                    0.06901127492361725,
+                    0.08529145229481841,
+                    0.08897032812624837,
+                    0.05164982339327301,
+                    0.049084657912743676,
+                    0.036359547141742284,
+                    0.059714634664060205,
+                    0.07200386069716481,
+                    0.08753299050379801,
+                    0.2906610331680971,
+                    0.07839454232467562,
+                    0.03132585484976108
+                  ]
+                }
+              },
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "30d3c150319d9d9621e4197535c997782f81e22b625bd1e3e8c5aebd346d74fb",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9348777348778,
+                  489.87155727155726
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.023145921539294814,
+                  "direction_peak_fraction": 0.5020128411448543,
+                  "autocorr_7_24px_max": 0.5694134468222328,
+                  "direction_histogram": [
+                    0.037247735804059746,
+                    0.020637586958310566,
+                    0.02595708875862799,
+                    0.04122785741647215,
+                    0.045326967945934,
+                    0.035620377319908025,
+                    0.04273011020347612,
+                    0.041284898957313965,
+                    0.12297835233871404,
+                    0.5020128411448543,
+                    0.05255784400821569,
+                    0.03241833914411352
+                  ]
+                }
+              },
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "b1bfba6f50d49e1ccddc340e7c7ae855ff030c2b9c0b0502e7e5be8aab07720f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.94541709577754,
+                  499.8831101956746
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.024081141889192872,
+                  "direction_peak_fraction": 0.6340581826606962,
+                  "autocorr_7_24px_max": 0.6479736618321285,
+                  "direction_histogram": [
+                    0.029876471162584323,
+                    0.024128711927324836,
+                    0.021867806573720214,
+                    0.015138447509555397,
+                    0.021165668364380687,
+                    0.02197729746828156,
+                    0.052756172023188164,
+                    0.0410701661329333,
+                    0.09065803998427827,
+                    0.6340581826606962,
+                    0.031083129089122828,
+                    0.01621990710393401
+                  ]
+                }
+              },
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "387fe60cefb0bc264e906416f6ef3f5cf4f97b06edd07052b89f20bf67723517",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.93434603501544,
+                  496.8686920700309
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03340572230990884,
+                  "direction_peak_fraction": 0.5938520216841292,
+                  "autocorr_7_24px_max": 0.7266128289545013,
+                  "direction_histogram": [
+                    0.0306632393604761,
+                    0.020278836791382076,
+                    0.023892399624007205,
+                    0.02707826827114407,
+                    0.032013566174181766,
+                    0.022871584059561374,
+                    0.02674826322828141,
+                    0.026123046853306565,
+                    0.1333130641185011,
+                    0.5938520216841292,
+                    0.04195273561161848,
+                    0.021212974223410706
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 5,
+            "generation_seconds": 72.46504435099996,
+            "tensor_shapes": {
+              "prompt_cfg [10, 77, 768]": 1,
+              "vae_encode [5, 3, 128, 128]": 1,
+              "latent_mask [5, 1, 16, 16]": 1,
+              "latent [5, 4, 16, 16]": 1,
+              "unet_cfg [10, 4, 16, 16]": 2,
+              "scheduler_step [5, 4, 16, 16]": 1,
+              "vae_decode [5, 4, 16, 16]": 1,
+              "decoded [5, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[10, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 90
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 92
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 5450004,
+        "load_seconds": 12.76839059699887,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      }
+    },
+    "comparison": {
+      "max_channel_tolerance": 1,
+      "results": [
+        {
+          "mode": "batch2",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch2",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 107,
+            "max_channel_error": 1,
+            "mean_channel_error": 3.4014383951822914e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 107,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.009175885430066031,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 84,
+            "max_channel_error": 1,
+            "mean_channel_error": 2.765655517578125e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 84,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.007460766658091073,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 113,
+            "max_channel_error": 1,
+            "mean_channel_error": 3.7511189778645836e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 113,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.01011920075465226,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0022",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 5,
+            "max_channel_error": 1,
+            "mean_channel_error": 1.5894571940104167e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 5,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0004287796929937398,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0023",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 4,
+            "max_channel_error": 1,
+            "mean_channel_error": 1.2715657552083333e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 4,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.00034302375439499187,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0024",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 7,
+            "max_channel_error": 1,
+            "mean_channel_error": 2.2252400716145835e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 7,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0006002915701912358,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        }
+      ]
+    }
+  },
+  "short-on-bf16": {
+    "label": "4-step / CLIP 켬",
+    "measurements": {
+      "b1-2": {
+        "mode": "b1-2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "bfloat16",
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9e772b3b9b5cc13483c59cc3ecfc5d4d171f9b571dde2762b30d7cc85ebe8c1f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035066908680054555,
+                  "direction_peak_fraction": 0.6949447330581427,
+                  "autocorr_7_24px_max": 0.8310625753958567,
+                  "direction_histogram": [
+                    0.018893501570909736,
+                    0.0138943012907784,
+                    0.016659462940685443,
+                    0.013897340064187,
+                    0.015541737924066391,
+                    0.010925354981946219,
+                    0.013044618810736583,
+                    0.013966932530399668,
+                    0.14114909894052927,
+                    0.6949447330581427,
+                    0.03430790806896355,
+                    0.012775009818654964
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 20.096720003000883,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a1aa2b810133d5260459ffb6c03e10caae1ff4c987eb675ebf32529459f667d4",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02342391450734659,
+                  "direction_peak_fraction": 0.29058500289982975,
+                  "autocorr_7_24px_max": 0.5469224842502617,
+                  "direction_histogram": [
+                    0.0690624564428427,
+                    0.085395057975551,
+                    0.08902952060624174,
+                    0.051593203451798075,
+                    0.04904728528499303,
+                    0.03637240848589923,
+                    0.05965817985691304,
+                    0.07185050058239717,
+                    0.0874691805944528,
+                    0.29058500289982975,
+                    0.07850868219406308,
+                    0.03142852162501838
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 14.813898929998686,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6265340,
+        "load_seconds": 32.46979775,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.bfloat16",
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "batch2": {
+        "mode": "batch2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "bfloat16",
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch2",
+            "requested": 2,
+            "attempted_tensor_batch": 2,
+            "order": [
+              "0020",
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9e772b3b9b5cc13483c59cc3ecfc5d4d171f9b571dde2762b30d7cc85ebe8c1f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035066908680054555,
+                  "direction_peak_fraction": 0.6949447330581427,
+                  "autocorr_7_24px_max": 0.8310625753958567,
+                  "direction_histogram": [
+                    0.018893501570909736,
+                    0.0138943012907784,
+                    0.016659462940685443,
+                    0.013897340064187,
+                    0.015541737924066391,
+                    0.010925354981946219,
+                    0.013044618810736583,
+                    0.013966932530399668,
+                    0.14114909894052927,
+                    0.6949447330581427,
+                    0.03430790806896355,
+                    0.012775009818654964
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "898b0c124970c58e33d8c6aa22e4eda73de16e632d1726df01e87f8ac86c8fc0",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02337110729990778,
+                  "direction_peak_fraction": 0.29116295053639624,
+                  "autocorr_7_24px_max": 0.5465935586841956,
+                  "direction_histogram": [
+                    0.06890189571451542,
+                    0.08551428175279417,
+                    0.08891970164056838,
+                    0.05163558703325124,
+                    0.04911072220122783,
+                    0.036351884685728995,
+                    0.059433486554348554,
+                    0.07146069839760698,
+                    0.08762297882018591,
+                    0.29116295053639624,
+                    0.07847642157041337,
+                    0.031409391092963014
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 2,
+            "generation_seconds": 33.13627257299959,
+            "tensor_shapes": {
+              "prompt_cfg [4, 77, 768]": 1,
+              "vae_encode [2, 3, 128, 128]": 1,
+              "latent_mask [2, 1, 16, 16]": 1,
+              "latent [2, 4, 16, 16]": 1,
+              "unet_cfg [4, 4, 16, 16]": 2,
+              "scheduler_step [2, 4, 16, 16]": 1,
+              "vae_decode [2, 4, 16, 16]": 1,
+              "decoded [2, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[4, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 36
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 38
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6352456,
+        "load_seconds": 52.225352276000194,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.bfloat16",
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "b1-5": {
+        "mode": "b1-5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "bfloat16",
+        "clip_checkpoint": false,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9e772b3b9b5cc13483c59cc3ecfc5d4d171f9b571dde2762b30d7cc85ebe8c1f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035066908680054555,
+                  "direction_peak_fraction": 0.6949447330581427,
+                  "autocorr_7_24px_max": 0.8310625753958567,
+                  "direction_histogram": [
+                    0.018893501570909736,
+                    0.0138943012907784,
+                    0.016659462940685443,
+                    0.013897340064187,
+                    0.015541737924066391,
+                    0.010925354981946219,
+                    0.013044618810736583,
+                    0.013966932530399668,
+                    0.14114909894052927,
+                    0.6949447330581427,
+                    0.03430790806896355,
+                    0.012775009818654964
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 26.547006752000016,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a1aa2b810133d5260459ffb6c03e10caae1ff4c987eb675ebf32529459f667d4",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02342391450734659,
+                  "direction_peak_fraction": 0.29058500289982975,
+                  "autocorr_7_24px_max": 0.5469224842502617,
+                  "direction_histogram": [
+                    0.0690624564428427,
+                    0.085395057975551,
+                    0.08902952060624174,
+                    0.051593203451798075,
+                    0.04904728528499303,
+                    0.03637240848589923,
+                    0.05965817985691304,
+                    0.07185050058239717,
+                    0.0874691805944528,
+                    0.29058500289982975,
+                    0.07850868219406308,
+                    0.03142852162501838
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 14.880439391999971,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0022",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0022"
+            ],
+            "samples": [
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "1378cf1f27ad56c7793426e6c122e1bb460b0360b8cd68c22ded22c9a9b71bc9",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9348777348778,
+                  489.87155727155726
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.023145921539294814,
+                  "direction_peak_fraction": 0.5020128411448543,
+                  "autocorr_7_24px_max": 0.5694134468222328,
+                  "direction_histogram": [
+                    0.037247735804059746,
+                    0.020637586958310566,
+                    0.02595708875862799,
+                    0.04122785741647215,
+                    0.045326967945934,
+                    0.035620377319908025,
+                    0.04273011020347612,
+                    0.041284898957313965,
+                    0.12297835233871404,
+                    0.5020128411448543,
+                    0.05255784400821569,
+                    0.03241833914411352
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 14.980542274999607,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0023",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0023"
+            ],
+            "samples": [
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "bbce791a6cac60ea82b9863c3a95038a549014ca2fe832f1853cf4c284803939",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.94541709577754,
+                  499.8831101956746
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.024081141889192872,
+                  "direction_peak_fraction": 0.6340581826606962,
+                  "autocorr_7_24px_max": 0.6479736618321285,
+                  "direction_histogram": [
+                    0.029876471162584323,
+                    0.024128711927324836,
+                    0.021867806573720214,
+                    0.015138447509555397,
+                    0.021165668364380687,
+                    0.02197729746828156,
+                    0.052756172023188164,
+                    0.0410701661329333,
+                    0.09065803998427827,
+                    0.6340581826606962,
+                    0.031083129089122828,
+                    0.01621990710393401
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 14.954551531998732,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0024",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "529d1ffbda735ba837e5507a4776dce88e155a899da248b4d0685ffea18ddd1a",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.93434603501544,
+                  496.8686920700309
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03340572230990884,
+                  "direction_peak_fraction": 0.5938520216841292,
+                  "autocorr_7_24px_max": 0.7266128289545013,
+                  "direction_histogram": [
+                    0.0306632393604761,
+                    0.020278836791382076,
+                    0.023892399624007205,
+                    0.02707826827114407,
+                    0.032013566174181766,
+                    0.022871584059561374,
+                    0.02674826322828141,
+                    0.026123046853306565,
+                    0.1333130641185011,
+                    0.5938520216841292,
+                    0.04195273561161848,
+                    0.021212974223410706
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 14.818495354998959,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 18
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 20
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6234596,
+        "load_seconds": 43.70238218899976,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.bfloat16",
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "batch5": {
+        "mode": "batch5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "bfloat16",
+        "clip_checkpoint": false,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 4,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch5",
+            "requested": 5,
+            "attempted_tensor_batch": 5,
+            "order": [
+              "0020",
+              "0021",
+              "0022",
+              "0023",
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "ed4b897c0a81e403510fd7690f6e6cae44d7238ffff9bc24577479672ab32edf",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.94284243048406,
+                  506.8771884654995
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03507094536580616,
+                  "direction_peak_fraction": 0.6950490817465607,
+                  "autocorr_7_24px_max": 0.8311613213689576,
+                  "direction_histogram": [
+                    0.01886143492635779,
+                    0.013886779437456163,
+                    0.01662557197187512,
+                    0.01386857276511144,
+                    0.015524363058912232,
+                    0.010910592881498517,
+                    0.013040379342645462,
+                    0.013963164900001023,
+                    0.14121536436378548,
+                    0.6950490817465607,
+                    0.03431399332153046,
+                    0.012740701284265629
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "cc4133a49b64b4777dd245c2ed8f56c5ef3a8e56134f45a7a7ad9318d634ff0f",
+                "changed_pixels": 3886,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9536798764797,
+                  499.890118373649
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02342187226287948,
+                  "direction_peak_fraction": 0.2906610331680971,
+                  "autocorr_7_24px_max": 0.5471613425611116,
+                  "direction_histogram": [
+                    0.06901127492361725,
+                    0.08529145229481841,
+                    0.08897032812624837,
+                    0.05164982339327301,
+                    0.049084657912743676,
+                    0.036359547141742284,
+                    0.059714634664060205,
+                    0.07200386069716481,
+                    0.08753299050379801,
+                    0.2906610331680971,
+                    0.07839454232467562,
+                    0.03132585484976108
+                  ]
+                }
+              },
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "30d3c150319d9d9621e4197535c997782f81e22b625bd1e3e8c5aebd346d74fb",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9348777348778,
+                  489.87155727155726
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.023145921539294814,
+                  "direction_peak_fraction": 0.5020128411448543,
+                  "autocorr_7_24px_max": 0.5694134468222328,
+                  "direction_histogram": [
+                    0.037247735804059746,
+                    0.020637586958310566,
+                    0.02595708875862799,
+                    0.04122785741647215,
+                    0.045326967945934,
+                    0.035620377319908025,
+                    0.04273011020347612,
+                    0.041284898957313965,
+                    0.12297835233871404,
+                    0.5020128411448543,
+                    0.05255784400821569,
+                    0.03241833914411352
+                  ]
+                }
+              },
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "b1bfba6f50d49e1ccddc340e7c7ae855ff030c2b9c0b0502e7e5be8aab07720f",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.94541709577754,
+                  499.8831101956746
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.024081141889192872,
+                  "direction_peak_fraction": 0.6340581826606962,
+                  "autocorr_7_24px_max": 0.6479736618321285,
+                  "direction_histogram": [
+                    0.029876471162584323,
+                    0.024128711927324836,
+                    0.021867806573720214,
+                    0.015138447509555397,
+                    0.021165668364380687,
+                    0.02197729746828156,
+                    0.052756172023188164,
+                    0.0410701661329333,
+                    0.09065803998427827,
+                    0.6340581826606962,
+                    0.031083129089122828,
+                    0.01621990710393401
+                  ]
+                }
+              },
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "387fe60cefb0bc264e906416f6ef3f5cf4f97b06edd07052b89f20bf67723517",
+                "changed_pixels": 3884,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.93434603501544,
+                  496.8686920700309
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03340572230990884,
+                  "direction_peak_fraction": 0.5938520216841292,
+                  "autocorr_7_24px_max": 0.7266128289545013,
+                  "direction_histogram": [
+                    0.0306632393604761,
+                    0.020278836791382076,
+                    0.023892399624007205,
+                    0.02707826827114407,
+                    0.032013566174181766,
+                    0.022871584059561374,
+                    0.02674826322828141,
+                    0.026123046853306565,
+                    0.1333130641185011,
+                    0.5938520216841292,
+                    0.04195273561161848,
+                    0.021212974223410706
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 5,
+            "generation_seconds": 73.8499291879998,
+            "tensor_shapes": {
+              "prompt_cfg [10, 77, 768]": 1,
+              "vae_encode [5, 3, 128, 128]": 1,
+              "latent_mask [5, 1, 16, 16]": 1,
+              "latent [5, 4, 16, 16]": 1,
+              "unet_cfg [10, 4, 16, 16]": 2,
+              "scheduler_step [5, 4, 16, 16]": 1,
+              "vae_decode [5, 4, 16, 16]": 1,
+              "decoded [5, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[10, 4, 16, 16]": 2,
+              "[1, 4, 16, 16]": 90
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 92
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6401700,
+        "load_seconds": 34.08706446399992,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.bfloat16",
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      }
+    },
+    "comparison": {
+      "max_channel_tolerance": 1,
+      "results": [
+        {
+          "mode": "batch2",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch2",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 107,
+            "max_channel_error": 1,
+            "mean_channel_error": 3.4014383951822914e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 107,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.009175885430066031,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 84,
+            "max_channel_error": 1,
+            "mean_channel_error": 2.765655517578125e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 84,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.007460766658091073,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 113,
+            "max_channel_error": 1,
+            "mean_channel_error": 3.7511189778645836e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 113,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.01011920075465226,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0022",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 5,
+            "max_channel_error": 1,
+            "mean_channel_error": 1.5894571940104167e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 5,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0004287796929937398,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0023",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 4,
+            "max_channel_error": 1,
+            "mean_channel_error": 1.2715657552083333e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 4,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.00034302375439499187,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0024",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 7,
+            "max_channel_error": 1,
+            "mean_channel_error": 2.2252400716145835e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 7,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0006002915701912358,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        }
+      ]
+    }
+  },
+  "long-off": {
+    "label": "16-step / CLIP 끔",
+    "measurements": {
+      "b1-2": {
+        "mode": "b1-2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9459f8a296fcf6151d66a7f86fc6fc06402072e83abbe204462509ac4f0e0319",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035341637960196896,
+                  "direction_peak_fraction": 0.3529072310364939,
+                  "autocorr_7_24px_max": 0.6863450843302215,
+                  "direction_histogram": [
+                    0.1201656553822357,
+                    0.04433029755457405,
+                    0.033707704754414106,
+                    0.018676244287573515,
+                    0.020512392749891317,
+                    0.012121511062585582,
+                    0.03183760601013767,
+                    0.07405949842833193,
+                    0.13674801117904728,
+                    0.3529072310364939,
+                    0.07171011507696244,
+                    0.08322373247775253
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 26.873078481999983,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a0ce328f04301cdb37e6ce9e3c72560980e66d7130e7554c2bab426d8c33b714",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03536543087212932,
+                  "direction_peak_fraction": 0.3937244680135618,
+                  "autocorr_7_24px_max": 0.6878529443193774,
+                  "direction_histogram": [
+                    0.09123188827336798,
+                    0.03855923576773664,
+                    0.03463746201560309,
+                    0.02580444158051355,
+                    0.02528478766302968,
+                    0.011139848180331263,
+                    0.030128608852638728,
+                    0.06310224816994332,
+                    0.15087244426218002,
+                    0.3937244680135618,
+                    0.07249546264959672,
+                    0.06301910457149713
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 25.953377993000686,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "load_seconds": 7.896187016000113,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        },
+        "peak_rss_kib": 5778492
+      },
+      "batch2": {
+        "mode": "batch2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch2",
+            "requested": 2,
+            "attempted_tensor_batch": 2,
+            "order": [
+              "0020",
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "b52c806ce30ac97a26c17f7e8742f66ebbb309a4d96e15125987ba994bf19836",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035334573805397174,
+                  "direction_peak_fraction": 0.3528530937845107,
+                  "autocorr_7_24px_max": 0.6863355769981796,
+                  "direction_histogram": [
+                    0.12021235804472497,
+                    0.04433412458005094,
+                    0.0337179841139586,
+                    0.018687126377043024,
+                    0.020506729315835533,
+                    0.012114378206805002,
+                    0.031832470305017964,
+                    0.07407337435261624,
+                    0.13675142082244757,
+                    0.3528530937845107,
+                    0.07169488872431667,
+                    0.08322205137267283
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a0ce328f04301cdb37e6ce9e3c72560980e66d7130e7554c2bab426d8c33b714",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03536543087212932,
+                  "direction_peak_fraction": 0.3937244680135618,
+                  "autocorr_7_24px_max": 0.6878529443193774,
+                  "direction_histogram": [
+                    0.09123188827336798,
+                    0.03855923576773664,
+                    0.03463746201560309,
+                    0.02580444158051355,
+                    0.02528478766302968,
+                    0.011139848180331263,
+                    0.030128608852638728,
+                    0.06310224816994332,
+                    0.15087244426218002,
+                    0.3937244680135618,
+                    0.07249546264959672,
+                    0.06301910457149713
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 2,
+            "generation_seconds": 69.20566436599984,
+            "tensor_shapes": {
+              "prompt_cfg [4, 77, 768]": 1,
+              "vae_encode [2, 3, 128, 128]": 1,
+              "latent_mask [2, 1, 16, 16]": 1,
+              "latent [2, 4, 16, 16]": 1,
+              "unet_cfg [4, 4, 16, 16]": 8,
+              "scheduler_step [2, 4, 16, 16]": 4,
+              "vae_decode [2, 4, 16, 16]": 1,
+              "decoded [2, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[4, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 48
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 56
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "load_seconds": 39.83039619199917,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        },
+        "peak_rss_kib": 5469464
+      },
+      "b1-5": {
+        "mode": "b1-5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "clip_checkpoint": false,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "9459f8a296fcf6151d66a7f86fc6fc06402072e83abbe204462509ac4f0e0319",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035341637960196896,
+                  "direction_peak_fraction": 0.3529072310364939,
+                  "autocorr_7_24px_max": 0.6863450843302215,
+                  "direction_histogram": [
+                    0.1201656553822357,
+                    0.04433029755457405,
+                    0.033707704754414106,
+                    0.018676244287573515,
+                    0.020512392749891317,
+                    0.012121511062585582,
+                    0.03183760601013767,
+                    0.07405949842833193,
+                    0.13674801117904728,
+                    0.3529072310364939,
+                    0.07171011507696244,
+                    0.08322373247775253
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 27.863755636999485,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a0ce328f04301cdb37e6ce9e3c72560980e66d7130e7554c2bab426d8c33b714",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03536543087212932,
+                  "direction_peak_fraction": 0.3937244680135618,
+                  "autocorr_7_24px_max": 0.6878529443193774,
+                  "direction_histogram": [
+                    0.09123188827336798,
+                    0.03855923576773664,
+                    0.03463746201560309,
+                    0.02580444158051355,
+                    0.02528478766302968,
+                    0.011139848180331263,
+                    0.030128608852638728,
+                    0.06310224816994332,
+                    0.15087244426218002,
+                    0.3937244680135618,
+                    0.07249546264959672,
+                    0.06301910457149713
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 25.844501065999793,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0022",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0022"
+            ],
+            "samples": [
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "aac1500cf4b4d42f8b4c68242237503179e1147ce868cd290d1385559985abc5",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9385129920247,
+                  489.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.037084243990909864,
+                  "direction_peak_fraction": 0.33568999459317844,
+                  "autocorr_7_24px_max": 0.6825656453503486,
+                  "direction_histogram": [
+                    0.07738434933052848,
+                    0.03395477864972635,
+                    0.03298470548688728,
+                    0.03715144298545653,
+                    0.04269039019054632,
+                    0.03466463846990149,
+                    0.05742929383147454,
+                    0.047087241218240726,
+                    0.1698002385637924,
+                    0.33568999459317844,
+                    0.07531804386571683,
+                    0.05584488281455046
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 25.600915114999225,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0023",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0023"
+            ],
+            "samples": [
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "3bed9bdad146b2e592baec70b08fb1a7dde195ee80e53a843a90e9ce0b7633ce",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.01704592613372315,
+                  "direction_peak_fraction": 0.17035762022427514,
+                  "autocorr_7_24px_max": 0.3936551499932771,
+                  "direction_histogram": [
+                    0.17035762022427514,
+                    0.12862174215958638,
+                    0.09560045712104931,
+                    0.046693136805906366,
+                    0.038182733133198594,
+                    0.021751858115326404,
+                    0.13014520356008838,
+                    0.0893442214917568,
+                    0.06876108027288333,
+                    0.08219501822407715,
+                    0.05299026425544386,
+                    0.07535666463640836
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 25.621965698999702,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": []
+          },
+          {
+            "name": "single-0024",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "b4a3a22835c4fb7b46cca2d431a32dc46182ceab9da70d30b942789d6290ae78",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.9510939510939,
+                  496.8815958815959
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.026157007157279536,
+                  "direction_peak_fraction": 0.3380402373886752,
+                  "autocorr_7_24px_max": 0.6105143608699289,
+                  "direction_histogram": [
+                    0.09862576351850566,
+                    0.041988453801137145,
+                    0.029978567725238926,
+                    0.025083973649939712,
+                    0.023446041829341624,
+                    0.015755663567108093,
+                    0.05379815586996958,
+                    0.06437242277945053,
+                    0.14566697825660088,
+                    0.3380402373886752,
+                    0.07599781100712921,
+                    0.08724593060690337
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 25.618583482999384,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 5447908,
+        "load_seconds": 11.159600475999468,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "batch5": {
+        "mode": "batch5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": false,
+        "clip_dtype": null,
+        "clip_checkpoint": false,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch5",
+            "requested": 5,
+            "attempted_tensor_batch": 5,
+            "order": [
+              "0020",
+              "0021",
+              "0022",
+              "0023",
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "886b8b81bc154bde258256e30038a02acdaf14039252fd9137a67c031f94bbbc",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035334573805397174,
+                  "direction_peak_fraction": 0.3528530937845107,
+                  "autocorr_7_24px_max": 0.6863355769981796,
+                  "direction_histogram": [
+                    0.12021235804472497,
+                    0.04433412458005094,
+                    0.0337179841139586,
+                    0.018687126377043024,
+                    0.020506729315835533,
+                    0.012114378206805002,
+                    0.031832470305017964,
+                    0.07407337435261624,
+                    0.13675142082244757,
+                    0.3528530937845107,
+                    0.07169488872431667,
+                    0.08322205137267283
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "a0ce328f04301cdb37e6ce9e3c72560980e66d7130e7554c2bab426d8c33b714",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03536543087212932,
+                  "direction_peak_fraction": 0.3937244680135618,
+                  "autocorr_7_24px_max": 0.6878529443193774,
+                  "direction_histogram": [
+                    0.09123188827336798,
+                    0.03855923576773664,
+                    0.03463746201560309,
+                    0.02580444158051355,
+                    0.02528478766302968,
+                    0.011139848180331263,
+                    0.030128608852638728,
+                    0.06310224816994332,
+                    0.15087244426218002,
+                    0.3937244680135618,
+                    0.07249546264959672,
+                    0.06301910457149713
+                  ]
+                }
+              },
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "035491a63ad309d76e037a730a0333fc44663c3efcea60293b13d1b2e17583ab",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9385129920247,
+                  489.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.0370995981873651,
+                  "direction_peak_fraction": 0.33587772522568393,
+                  "autocorr_7_24px_max": 0.6826310133033439,
+                  "direction_histogram": [
+                    0.07737457439720048,
+                    0.03396879117964585,
+                    0.03298397279197497,
+                    0.037166637046858464,
+                    0.04267589567431664,
+                    0.03466542543232251,
+                    0.05740262807476701,
+                    0.04708205312657809,
+                    0.1697869775522002,
+                    0.33587772522568393,
+                    0.07522590585184172,
+                    0.05578941364661008
+                  ]
+                }
+              },
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "df8d6485ae4820776b42fc7fc77c23c58378de326375f910440cfdb9e9cdd63b",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.017052477132993918,
+                  "direction_peak_fraction": 0.17035802935042116,
+                  "autocorr_7_24px_max": 0.3936113090550053,
+                  "direction_histogram": [
+                    0.17035802935042116,
+                    0.12864795932870107,
+                    0.09552849324583962,
+                    0.046634339043453425,
+                    0.038223051455516084,
+                    0.02175937350636478,
+                    0.1301575850453333,
+                    0.08942201929881682,
+                    0.06879847903462125,
+                    0.08216126271791148,
+                    0.05293162705105482,
+                    0.07537778092196616
+                  ]
+                }
+              },
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "5c7166effb103af3632fa0a3a109af042a438a17caccb2215fae907261d47257",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.9510939510939,
+                  496.8815958815959
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.026161594213483408,
+                  "direction_peak_fraction": 0.3380722769328398,
+                  "autocorr_7_24px_max": 0.6106349431033854,
+                  "direction_histogram": [
+                    0.09862283411203367,
+                    0.04198648036049182,
+                    0.029984461492355417,
+                    0.025085797100653662,
+                    0.02345064039850008,
+                    0.01573790111555936,
+                    0.053811816957382255,
+                    0.06436519110967787,
+                    0.14567007985945443,
+                    0.3380722769328398,
+                    0.07597307948828659,
+                    0.08723944107276504
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 5,
+            "generation_seconds": 105.3056410879999,
+            "tensor_shapes": {
+              "prompt_cfg [10, 77, 768]": 1,
+              "vae_encode [5, 3, 128, 128]": 1,
+              "latent_mask [5, 1, 16, 16]": 1,
+              "latent [5, 4, 16, 16]": 1,
+              "unet_cfg [10, 4, 16, 16]": 8,
+              "scheduler_step [5, 4, 16, 16]": 4,
+              "vae_decode [5, 4, 16, 16]": 1,
+              "decoded [5, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[10, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 120
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 128
+            },
+            "clip_calls": []
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6045472,
+        "load_seconds": 7.276734012999441,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          }
+        },
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      }
+    },
+    "comparison": {
+      "max_channel_tolerance": 1,
+      "results": [
+        {
+          "mode": "batch2",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 14,
+            "max_channel_error": 1,
+            "mean_channel_error": 4.450480143229167e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 14,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0012005831403824716,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch2",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 5,
+            "max_channel_error": 1,
+            "mean_channel_error": 1.5894571940104167e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 5,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0004287796929937398,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0022",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 106,
+            "max_channel_error": 1,
+            "mean_channel_error": 3.4014383951822914e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 106,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.009175885430066031,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0023",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 48,
+            "max_channel_error": 1,
+            "mean_channel_error": 1.52587890625e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 48,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.004116285052739903,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0024",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 15,
+            "max_channel_error": 1,
+            "mean_channel_error": 4.76837158203125e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 15,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0012863390789812194,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        }
+      ]
+    }
+  },
+  "long-on-checkpoint": {
+    "label": "16-step / 활성 CLIP",
+    "measurements": {
+      "b1-2": {
+        "mode": "b1-2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "float32",
+        "clip_checkpoint": true,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "bace6992bdd74590e67622e00ba87f0380385b0ee3b576f9c3bb7b92322c4a7d",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03533371905651789,
+                  "direction_peak_fraction": 0.3528679542479316,
+                  "autocorr_7_24px_max": 0.6863438837904003,
+                  "direction_histogram": [
+                    0.12020222699422703,
+                    0.04432968221879121,
+                    0.03371608647409592,
+                    0.01869063207661229,
+                    0.020506547404718734,
+                    0.012111349360809842,
+                    0.03184411129909968,
+                    0.07406800115087445,
+                    0.13674215378593704,
+                    0.3528679542479316,
+                    0.07170488563756544,
+                    0.08321636934933666
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 122.70962672600035,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.8252418637275696,
+                "latent_update_l2": 0.0006731040775775909,
+                "key": "0020"
+              }
+            ]
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "b34a6732a224e9e71c6be0136702525002e603c7e9120698dce7197b1c626108",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035363870341320214,
+                  "direction_peak_fraction": 0.3937050446696169,
+                  "autocorr_7_24px_max": 0.68783717738577,
+                  "direction_histogram": [
+                    0.09122011105878323,
+                    0.03855715986509626,
+                    0.03463923647866166,
+                    0.025811801608407514,
+                    0.02528828949060722,
+                    0.01113926929576489,
+                    0.030132489723860238,
+                    0.06311011741063706,
+                    0.1508696463623773,
+                    0.3937050446696169,
+                    0.07251920995784215,
+                    0.06300762407834559
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 70.59292481400007,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7874854207038879,
+                "latent_update_l2": 0.0006927934009581804,
+                "key": "0021"
+              }
+            ]
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6933468,
+        "load_seconds": 33.08427248799853,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "batch2": {
+        "mode": "batch2",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "float32",
+        "clip_checkpoint": true,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch2",
+            "requested": 2,
+            "attempted_tensor_batch": 2,
+            "order": [
+              "0020",
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "cc0c63145695e858ab44910b853d8827b9ad50429f9b9d876a2c160a91003ea3",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035334208572909684,
+                  "direction_peak_fraction": 0.352880976849672,
+                  "autocorr_7_24px_max": 0.6863371048636758,
+                  "direction_histogram": [
+                    0.12020002045392057,
+                    0.04432919668405068,
+                    0.033716523058593885,
+                    0.018691360549962798,
+                    0.020508917864684378,
+                    0.012113263224004514,
+                    0.03184283715483083,
+                    0.0740676755094755,
+                    0.13672846031135372,
+                    0.352880976849672,
+                    0.07170531118787525,
+                    0.08321545715157595
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "b34a6732a224e9e71c6be0136702525002e603c7e9120698dce7197b1c626108",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035363870341320214,
+                  "direction_peak_fraction": 0.3937050446696169,
+                  "autocorr_7_24px_max": 0.68783717738577,
+                  "direction_histogram": [
+                    0.09122011105878323,
+                    0.03855715986509626,
+                    0.03463923647866166,
+                    0.025811801608407514,
+                    0.02528828949060722,
+                    0.01113926929576489,
+                    0.030132489723860238,
+                    0.06311011741063706,
+                    0.1508696463623773,
+                    0.3937050446696169,
+                    0.07251920995784215,
+                    0.06300762407834559
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 2,
+            "generation_seconds": 99.14744083699952,
+            "tensor_shapes": {
+              "prompt_cfg [4, 77, 768]": 1,
+              "vae_encode [2, 3, 128, 128]": 1,
+              "latent_mask [2, 1, 16, 16]": 1,
+              "latent [2, 4, 16, 16]": 1,
+              "unet_cfg [4, 4, 16, 16]": 8,
+              "scheduler_step [2, 4, 16, 16]": 4,
+              "vae_decode [2, 4, 16, 16]": 1,
+              "decoded [2, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[4, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 48
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 56
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.8252418637275696,
+                "latent_update_l2": 0.0006732188630849123,
+                "key": "0020"
+              },
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7874851822853088,
+                "latent_update_l2": 0.000692911387886852,
+                "key": "0021"
+              }
+            ]
+          },
+          {
+            "name": "reversed",
+            "requested": 2,
+            "attempted_tensor_batch": 2,
+            "order": [
+              "0021",
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "b34a6732a224e9e71c6be0136702525002e603c7e9120698dce7197b1c626108",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035363870341320214,
+                  "direction_peak_fraction": 0.3937050446696169,
+                  "autocorr_7_24px_max": 0.68783717738577,
+                  "direction_histogram": [
+                    0.09122011105878323,
+                    0.03855715986509626,
+                    0.03463923647866166,
+                    0.025811801608407514,
+                    0.02528828949060722,
+                    0.01113926929576489,
+                    0.030132489723860238,
+                    0.06311011741063706,
+                    0.1508696463623773,
+                    0.3937050446696169,
+                    0.07251920995784215,
+                    0.06300762407834559
+                  ]
+                }
+              },
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "bace6992bdd74590e67622e00ba87f0380385b0ee3b576f9c3bb7b92322c4a7d",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03533371905651789,
+                  "direction_peak_fraction": 0.3528679542479316,
+                  "autocorr_7_24px_max": 0.6863438837904003,
+                  "direction_histogram": [
+                    0.12020222699422703,
+                    0.04432968221879121,
+                    0.03371608647409592,
+                    0.01869063207661229,
+                    0.020506547404718734,
+                    0.012111349360809842,
+                    0.03184411129909968,
+                    0.07406800115087445,
+                    0.13674215378593704,
+                    0.3528679542479316,
+                    0.07170488563756544,
+                    0.08321636934933666
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 2,
+            "generation_seconds": 56.836453665999215,
+            "tensor_shapes": {
+              "prompt_cfg [4, 77, 768]": 1,
+              "vae_encode [2, 3, 128, 128]": 1,
+              "latent_mask [2, 1, 16, 16]": 1,
+              "latent [2, 4, 16, 16]": 1,
+              "unet_cfg [4, 4, 16, 16]": 8,
+              "scheduler_step [2, 4, 16, 16]": 4,
+              "vae_decode [2, 4, 16, 16]": 1,
+              "decoded [2, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[4, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 48
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 56
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7874850630760193,
+                "latent_update_l2": 0.0006929447408765554,
+                "key": "0021"
+              },
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.8252419233322144,
+                "latent_update_l2": 0.0006732719484716654,
+                "key": "0020"
+              }
+            ]
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6789004,
+        "load_seconds": 18.76111818100071,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "b1-5": {
+        "mode": "b1-5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "float32",
+        "clip_checkpoint": true,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "single-0020",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0020"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "bace6992bdd74590e67622e00ba87f0380385b0ee3b576f9c3bb7b92322c4a7d",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03533371905651789,
+                  "direction_peak_fraction": 0.3528679542479316,
+                  "autocorr_7_24px_max": 0.6863438837904003,
+                  "direction_histogram": [
+                    0.12020222699422703,
+                    0.04432968221879121,
+                    0.03371608647409592,
+                    0.01869063207661229,
+                    0.020506547404718734,
+                    0.012111349360809842,
+                    0.03184411129909968,
+                    0.07406800115087445,
+                    0.13674215378593704,
+                    0.3528679542479316,
+                    0.07170488563756544,
+                    0.08321636934933666
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 126.77652872600083,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.8252418637275696,
+                "latent_update_l2": 0.0006731040775775909,
+                "key": "0020"
+              }
+            ]
+          },
+          {
+            "name": "single-0021",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0021"
+            ],
+            "samples": [
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "b34a6732a224e9e71c6be0136702525002e603c7e9120698dce7197b1c626108",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035363870341320214,
+                  "direction_peak_fraction": 0.3937050446696169,
+                  "autocorr_7_24px_max": 0.68783717738577,
+                  "direction_histogram": [
+                    0.09122011105878323,
+                    0.03855715986509626,
+                    0.03463923647866166,
+                    0.025811801608407514,
+                    0.02528828949060722,
+                    0.01113926929576489,
+                    0.030132489723860238,
+                    0.06311011741063706,
+                    0.1508696463623773,
+                    0.3937050446696169,
+                    0.07251920995784215,
+                    0.06300762407834559
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 90.52268586599894,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7874854207038879,
+                "latent_update_l2": 0.0006927934009581804,
+                "key": "0021"
+              }
+            ]
+          },
+          {
+            "name": "single-0022",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0022"
+            ],
+            "samples": [
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "f3636954b1aa1219a277eccb676ebe6df04dec06b0a58511eba11385103b37d9",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9385129920247,
+                  489.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03708567084068624,
+                  "direction_peak_fraction": 0.33573981605703956,
+                  "autocorr_7_24px_max": 0.6826390676262225,
+                  "direction_histogram": [
+                    0.07747708768632974,
+                    0.03397869709271722,
+                    0.03296292341014915,
+                    0.03709839384890258,
+                    0.042645507625632455,
+                    0.034610309500248855,
+                    0.057426862894215405,
+                    0.04704892182921458,
+                    0.16978650452895078,
+                    0.33573981605703956,
+                    0.07533156304113296,
+                    0.05589341248546671
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 53.95024226500027,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7788782119750977,
+                "latent_update_l2": 0.0007366339559666812,
+                "key": "0022"
+              }
+            ]
+          },
+          {
+            "name": "single-0023",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0023"
+            ],
+            "samples": [
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "25a80ebb53fc7ec9af79aaf41bdbe7bf711a80c1a592000b359d76e9bfc5f593",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.01705491958063675,
+                  "direction_peak_fraction": 0.17029165582138694,
+                  "autocorr_7_24px_max": 0.3935550610701767,
+                  "direction_histogram": [
+                    0.17029165582138694,
+                    0.12863925519361857,
+                    0.0955472920255671,
+                    0.04664328078312784,
+                    0.038223182560348345,
+                    0.02176208255088613,
+                    0.13018676539880591,
+                    0.08943646185884394,
+                    0.06879873693658559,
+                    0.08216066103046032,
+                    0.05296040688751118,
+                    0.07535021895285794
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 54.524044716999924,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7947772145271301,
+                "latent_update_l2": 0.000829821452498436,
+                "key": "0023"
+              }
+            ]
+          },
+          {
+            "name": "single-0024",
+            "requested": 1,
+            "attempted_tensor_batch": 1,
+            "order": [
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "15623eef078c0390785168bceb27b26a65f5a37795f70ff9adb48f86722c896d",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.9510939510939,
+                  496.8815958815959
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.026167266770250146,
+                  "direction_peak_fraction": 0.338137477958978,
+                  "autocorr_7_24px_max": 0.6105631055161578,
+                  "direction_histogram": [
+                    0.0986360267332226,
+                    0.04198449532442952,
+                    0.029972263977468827,
+                    0.025077133544126596,
+                    0.023448916331396272,
+                    0.015753454131247617,
+                    0.05379149651079123,
+                    0.06434558593662644,
+                    0.1456742651915631,
+                    0.338137477958978,
+                    0.07594336286570604,
+                    0.08723552149444383
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 1,
+            "generation_seconds": 76.97231339100108,
+            "tensor_shapes": {},
+            "unet_calls": {
+              "[2, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 24
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 32
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7837774753570557,
+                "latent_update_l2": 0.0010852450504899025,
+                "key": "0024"
+              }
+            ]
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6982752,
+        "load_seconds": 18.77769491700019,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      },
+      "batch5": {
+        "mode": "batch5",
+        "torch": "2.5.1+cpu",
+        "device": "cpu",
+        "dtype": "float32",
+        "cuda_build": null,
+        "cuda_device": null,
+        "free_vram_bytes": null,
+        "total_vram_bytes": null,
+        "cuda_allocator_cap_bytes": null,
+        "cuda_memory_fraction": null,
+        "warmup_calls": 0,
+        "clip_enabled": true,
+        "clip_dtype": "float32",
+        "clip_checkpoint": true,
+        "weight_variant": "fp16",
+        "upstream": "585198d594582f41442a779dd2f91288066092e7",
+        "threads": 4,
+        "size": 128,
+        "steps": 16,
+        "edit_fraction": 0.25,
+        "iterations": 1,
+        "calls": [
+          {
+            "name": "batch5",
+            "requested": 5,
+            "attempted_tensor_batch": 5,
+            "order": [
+              "0020",
+              "0021",
+              "0022",
+              "0023",
+              "0024"
+            ],
+            "samples": [
+              {
+                "key": "0020",
+                "seed": 42,
+                "source_sha256": "23d1c42b547611a6f09faca9f9c5b91b322425d8402b15285543640b6c84fc37",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "d10789ec89b0721f58fbe186024903874131a56b9edb1964fcd3b4fa1653184b",
+                "guide_rgb_sha256": "3b798d7f234fd6b51fd5a3125afbb1926a27fea15a2220f6bb4c3222987f8d03",
+                "crop_rgb_sha256": "ccdaf895aa8f93a8d69b38192d12c7e91a26ae70749668276000e2f5ce862eee",
+                "output_sha256": "bace6992bdd74590e67622e00ba87f0380385b0ee3b576f9c3bb7b92322c4a7d",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  466.9385129920247,
+                  506.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03533371905651789,
+                  "direction_peak_fraction": 0.3528679542479316,
+                  "autocorr_7_24px_max": 0.6863438837904003,
+                  "direction_histogram": [
+                    0.12020222699422703,
+                    0.04432968221879121,
+                    0.03371608647409592,
+                    0.01869063207661229,
+                    0.020506547404718734,
+                    0.012111349360809842,
+                    0.03184411129909968,
+                    0.07406800115087445,
+                    0.13674215378593704,
+                    0.3528679542479316,
+                    0.07170488563756544,
+                    0.08321636934933666
+                  ]
+                }
+              },
+              {
+                "key": "0021",
+                "seed": 42,
+                "source_sha256": "596db9317f8bf233951e7172dc7c0ff4e2a384bb4a974e9652b38e8d2a27d44c",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "0b8aa54b702dd033bab1ea7937ca0a960e22ab27f30c17ae437114fd4ad18468",
+                "guide_rgb_sha256": "24854092e002dbed86434dde0fe933913948eabf66f2b5fa40203c0bec319443",
+                "crop_rgb_sha256": "58960611cccfd1265ee4247b2bae36e7034e6fff23360bceee151ed05e795474",
+                "output_sha256": "b34a6732a224e9e71c6be0136702525002e603c7e9120698dce7197b1c626108",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  588.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.035363870341320214,
+                  "direction_peak_fraction": 0.3937050446696169,
+                  "autocorr_7_24px_max": 0.68783717738577,
+                  "direction_histogram": [
+                    0.09122011105878323,
+                    0.03855715986509626,
+                    0.03463923647866166,
+                    0.025811801608407514,
+                    0.02528828949060722,
+                    0.01113926929576489,
+                    0.030132489723860238,
+                    0.06311011741063706,
+                    0.1508696463623773,
+                    0.3937050446696169,
+                    0.07251920995784215,
+                    0.06300762407834559
+                  ]
+                }
+              },
+              {
+                "key": "0022",
+                "seed": 42,
+                "source_sha256": "d5624c2510d2625e2e5392aeb5d112906deb13a93d1ab1baa47a946ed59b2da8",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "db4cd05b5921be910d08851298f89953a09a80c0c1065388fa4ca7811232d4ac",
+                "guide_rgb_sha256": "fabf5f22197a76e6b06cfe92324743a39e98a6f241ef3961acd4559adb491bf2",
+                "crop_rgb_sha256": "4dffaed992a68d826d57c2aa91015809adac957d8242a7161a1fbc723edfd995",
+                "output_sha256": "b911cbea245ffd02d437ae7d206cebe3be48f643ed99f4c3c72ddf811ee8fff3",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  580.9385129920247,
+                  489.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.03710441984735847,
+                  "direction_peak_fraction": 0.33593799115229267,
+                  "autocorr_7_24px_max": 0.6825791181356559,
+                  "direction_histogram": [
+                    0.0773830715008927,
+                    0.033965729578786935,
+                    0.03298932287386218,
+                    0.03717298937288127,
+                    0.042640920430179675,
+                    0.034668813990253365,
+                    0.057381182906308524,
+                    0.04707161084581308,
+                    0.16971775029446648,
+                    0.33593799115229267,
+                    0.07524906100709215,
+                    0.05582155604717104
+                  ]
+                }
+              },
+              {
+                "key": "0023",
+                "seed": 42,
+                "source_sha256": "660177fb7721f2b02c1edb8f1fd5b256b7edce6b3d7cb596ae54285a6b0cef07",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "9b8b4b7f5d15717b40f6cea5c207ceb0f7409a2a987f51f7334597caaa4d2937",
+                "guide_rgb_sha256": "964042b22f3dad79342543934da492231effa911b4279da40f366159232b1986",
+                "crop_rgb_sha256": "b24b6f0644741d348ef3cae9cc56999e41573f520951d2c947a81fef9eedccc5",
+                "output_sha256": "b522f4bcad2a17bc47d2f62af338cadb2a5221db609d899b6fc6bcb9681be2e6",
+                "changed_pixels": 3887,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  452.9385129920247,
+                  499.8770259840494
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.01705560366202243,
+                  "direction_peak_fraction": 0.17030556106837572,
+                  "autocorr_7_24px_max": 0.39356294971015976,
+                  "direction_histogram": [
+                    0.17030556106837572,
+                    0.1286479571211311,
+                    0.09554097844696403,
+                    0.0466298684424195,
+                    0.038235408366020775,
+                    0.021756757306557163,
+                    0.13019267043638336,
+                    0.08943030302455691,
+                    0.06879696607857842,
+                    0.08216134002377547,
+                    0.052936002960179605,
+                    0.07536618672505781
+                  ]
+                }
+              },
+              {
+                "key": "0024",
+                "seed": 42,
+                "source_sha256": "9efde35eae76bb8500ebf1442dbfc69a441402a39adb8a6873a1d2007ddcefa6",
+                "prompt": "a photo of an eraser with severe large scratch",
+                "normal_prompt": "a photo of an eraser",
+                "detailed_prompt": "a photo of an eraser with severe large scratch",
+                "mask_sha256": "8084d793db6a13d377680c3431260c26fcd568a43134d45fdc14b914baabc297",
+                "guide_rgb_sha256": "a116a7521cc90510f3e45684992d50debc3cfef5a125cd348b286dbc5a437647",
+                "crop_rgb_sha256": "d8a56cbbbb286828f639d431604a440ffaaa7434f497ffa6de9afc95c6ab90fa",
+                "output_sha256": "1f92acb5517600e18a21d24e464b98c2c23b62cef2b6121d184f4fcdd27a3d02",
+                "changed_pixels": 3885,
+                "outside_changed": 0,
+                "changed_centroid": [
+                  479.9510939510939,
+                  496.8815958815959
+                ],
+                "quality": {
+                  "spectral_peak_fraction": 0.02615925484409158,
+                  "direction_peak_fraction": 0.3380783293822559,
+                  "autocorr_7_24px_max": 0.610529198088751,
+                  "direction_histogram": [
+                    0.09861954352449864,
+                    0.041991405466053844,
+                    0.02997665449629482,
+                    0.025079953589263307,
+                    0.023449153843540935,
+                    0.015751131978702378,
+                    0.05380765949027722,
+                    0.06435120749804263,
+                    0.14567563507089187,
+                    0.3380783293822559,
+                    0.07598877816653883,
+                    0.08723054749363955
+                  ]
+                }
+              }
+            ],
+            "attempts": [],
+            "successful_tensor_batch": 5,
+            "generation_seconds": 162.63291181599925,
+            "tensor_shapes": {
+              "prompt_cfg [10, 77, 768]": 1,
+              "vae_encode [5, 3, 128, 128]": 1,
+              "latent_mask [5, 1, 16, 16]": 1,
+              "latent [5, 4, 16, 16]": 1,
+              "unet_cfg [10, 4, 16, 16]": 8,
+              "scheduler_step [5, 4, 16, 16]": 4,
+              "vae_decode [5, 4, 16, 16]": 1,
+              "decoded [5, 128, 128, 3]": 1
+            },
+            "unet_calls": {
+              "[10, 4, 16, 16]": 8,
+              "[1, 4, 16, 16]": 120
+            },
+            "unet_placement": {
+              "cpu/torch.float32": 128
+            },
+            "clip_calls": [
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.8252418041229248,
+                "latent_update_l2": 0.0006731791072525084,
+                "key": "0020"
+              },
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7874854207038879,
+                "latent_update_l2": 0.0006928672082722187,
+                "key": "0021"
+              },
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7788693308830261,
+                "latent_update_l2": 0.0007365233614109457,
+                "key": "0022"
+              },
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.7947791218757629,
+                "latent_update_l2": 0.0008290247642435133,
+                "key": "0023"
+              },
+              {
+                "step": 3,
+                "timestep": 1,
+                "loss": 0.783778965473175,
+                "latent_update_l2": 0.0010853909188881516,
+                "key": "0024"
+              }
+            ]
+          }
+        ],
+        "cuda_peak_allocated": null,
+        "cuda_peak_reserved": null,
+        "peak_rss_kib": 6710468,
+        "load_seconds": 19.305548620999616,
+        "parameters": {
+          "unet": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "vae": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "text_encoder": {
+            "device": "cpu",
+            "dtype": "torch.float32"
+          },
+          "clip": {
+            "device": "cpu",
+            "dtypes": [
+              "torch.float32"
+            ]
+          }
+        },
+        "clip_weights_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+        "weights_sha256": {
+          "text_encoder/model.fp16.safetensors": "77795e2023adcf39bc29a884661950380bd093cf0750a966d473d1718dc9ef4e",
+          "unet/diffusion_pytorch_model.fp16.safetensors": "c83908253f9a64d08c25fc90874c9c8aef9a329ce1ca5fb909d73b0c83d1ea21",
+          "vae/diffusion_pytorch_model.fp16.safetensors": "4fbcf0ebe55a0984f5a5e00d8c4521d52359af7229bb4d81890039d2aa16dd7c"
+        }
+      }
+    },
+    "comparison": {
+      "max_channel_tolerance": 1,
+      "results": [
+        {
+          "mode": "batch2",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 8,
+            "max_channel_error": 1,
+            "mean_channel_error": 2.5431315104166665e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 8,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0006860475087899837,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch2",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "reversed",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          }
+        },
+        {
+          "mode": "reversed",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": {
+            "exact": false,
+            "differing_pixels": 8,
+            "max_channel_error": 1,
+            "mean_channel_error": 2.5431315104166665e-06,
+            "within_tolerance": true
+          }
+        },
+        {
+          "mode": "batch5",
+          "key": "0020",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0021",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": true,
+            "differing_pixels": 0,
+            "max_channel_error": 0,
+            "mean_channel_error": 0.0,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0022",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 107,
+            "max_channel_error": 1,
+            "mean_channel_error": 3.4332275390625e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 107,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.00926164136866478,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0023",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 39,
+            "max_channel_error": 1,
+            "mean_channel_error": 1.239776611328125e-05,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 39,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0033444816053511705,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        },
+        {
+          "mode": "batch5",
+          "key": "0024",
+          "seed": 42,
+          "matched_seed": true,
+          "outside_changed": 0,
+          "single": {
+            "exact": false,
+            "differing_pixels": 18,
+            "max_channel_error": 1,
+            "mean_channel_error": 5.7220458984375e-06,
+            "within_tolerance": true
+          },
+          "within_mask": {
+            "exact": false,
+            "differing_pixels": 18,
+            "max_channel_error": 1,
+            "mean_channel_error": 0.0015436068947774634,
+            "within_tolerance": true
+          },
+          "edit_support_iou": 1.0,
+          "edit_centroid_shift_px": 0.0,
+          "batch2_isolation": null
+        }
+      ]
+    }
+  }
+}

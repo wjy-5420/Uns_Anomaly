@@ -1,0 +1,7 @@
+{
+  "condition": "long-on, BF16 CLIP including norms, official S0020 C1",
+  "error": "RuntimeError: mixed dtype (CPU): expect parameter to have scalar type of Float",
+  "before_fix_log": "outputs/issue8-followup/long-on-bf16/b1-2.log",
+  "cause": "OpenAI CLIP LayerNorm casts input to float32; its parameters must match.",
+  "fix": "Keep LayerNorm parameters float32 while other CLIP parameters are BF16."
+}

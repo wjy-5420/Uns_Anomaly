@@ -1,0 +1,11 @@
+test_cfg_indexing_keeps_only_the_selected_samples_heads (test_anomalyany_batch.BatchAttentionTests.test_cfg_indexing_keeps_only_the_selected_samples_heads) ... ok
+test_clip_telemetry_preserves_loss_graph (test_anomalyany_batch.BatchAttentionTests.test_clip_telemetry_preserves_loss_graph) ... ok
+test_composite_preserves_original_pixels_outside_each_mask (test_anomalyany_batch.BatchAttentionTests.test_composite_preserves_original_pixels_outside_each_mask) ... ok
+test_adapter_remaps_retry_local_trace_indices (test_anomalyany_batch.CudaOomRetryTests.test_adapter_remaps_retry_local_trace_indices) ... ok
+test_rethrows_unrecoverable_errors_without_publishing_partial_results (test_anomalyany_batch.CudaOomRetryTests.test_rethrows_unrecoverable_errors_without_publishing_partial_results) ... ok
+test_split_preserves_order_seed_and_releases_failed_attempt (test_anomalyany_batch.CudaOomRetryTests.test_split_preserves_order_seed_and_releases_failed_attempt) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.116s
+
+OK
