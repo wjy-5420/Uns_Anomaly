@@ -165,7 +165,7 @@ bash scripts/serial_quality.sh "$OUT" auto-pair "$PY" -m scripts.auto_pair_edit 
 bash scripts/serial_quality.sh "$OUT" mint-c2 "$PY" -m scripts.mint_quality \
   --data "$HOME/MV/dataset" --models "$ROOT" --output "$OUT/mint-reviewed-c2" \
   --roi configs/roi/representatives.toml --guide --view C2 \
-  --annotations docs/fiveview-quality/validation-20261203/mint-roi-annotations/S0002 \
+  --annotations docs/fiveview-quality/mint-roi-issue5/annotations/S0002 \
   mint/OK/S0002/20230908131600
 "$PY" -m scripts.summarize_recovery "$OUT" "$OUT/summary.json"
 ```
