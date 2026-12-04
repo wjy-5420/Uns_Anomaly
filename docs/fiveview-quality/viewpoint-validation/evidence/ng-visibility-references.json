@@ -1,0 +1,128 @@
+{
+  "meaning": "Nonempty annotation count. Empty labels alone do not verify physical occlusion.",
+  "reference_products": [],
+  "case_selection": "first complete annotated normal-layout NG set per class and count",
+  "coverage": {
+    "audiojack": {
+      "complete_mask_sets_checked": 111,
+      "unknown_mask_sets": 406
+    },
+    "bottle_cap": {
+      "complete_mask_sets_checked": 211,
+      "unknown_mask_sets": 300
+    },
+    "button_battery": {
+      "complete_mask_sets_checked": 351,
+      "unknown_mask_sets": 166
+    },
+    "end_cap": {
+      "complete_mask_sets_checked": 378,
+      "unknown_mask_sets": 142
+    },
+    "eraser": {
+      "complete_mask_sets_checked": 178,
+      "unknown_mask_sets": 343
+    },
+    "fire_hood": {
+      "complete_mask_sets_checked": 161,
+      "unknown_mask_sets": 343
+    },
+    "mint": {
+      "complete_mask_sets_checked": 135,
+      "unknown_mask_sets": 592
+    },
+    "mounts": {
+      "complete_mask_sets_checked": 151,
+      "unknown_mask_sets": 360
+    },
+    "pcb": {
+      "complete_mask_sets_checked": 395,
+      "unknown_mask_sets": 114
+    },
+    "phone_battery": {
+      "complete_mask_sets_checked": 164,
+      "unknown_mask_sets": 353
+    },
+    "plastic_nut": {
+      "complete_mask_sets_checked": 90,
+      "unknown_mask_sets": 410
+    },
+    "plastic_plug": {
+      "complete_mask_sets_checked": 39,
+      "unknown_mask_sets": 475
+    },
+    "porcelain_doll": {
+      "complete_mask_sets_checked": 71,
+      "unknown_mask_sets": 446
+    },
+    "regulator": {
+      "complete_mask_sets_checked": 61,
+      "unknown_mask_sets": 461
+    },
+    "rolled_strip_base": {
+      "complete_mask_sets_checked": 483,
+      "unknown_mask_sets": 30
+    },
+    "sim_card_set": {
+      "complete_mask_sets_checked": 348,
+      "unknown_mask_sets": 160
+    },
+    "switch": {
+      "complete_mask_sets_checked": 99,
+      "unknown_mask_sets": 419
+    },
+    "tape": {
+      "complete_mask_sets_checked": 101,
+      "unknown_mask_sets": 419
+    },
+    "terminalblock": {
+      "complete_mask_sets_checked": 306,
+      "unknown_mask_sets": 217
+    },
+    "toothbrush": {
+      "complete_mask_sets_checked": 289,
+      "unknown_mask_sets": 223
+    },
+    "toy": {
+      "complete_mask_sets_checked": 318,
+      "unknown_mask_sets": 188
+    },
+    "toy_brick": {
+      "complete_mask_sets_checked": 208,
+      "unknown_mask_sets": 298
+    },
+    "transistor1": {
+      "complete_mask_sets_checked": 202,
+      "unknown_mask_sets": 301
+    },
+    "u_block": {
+      "complete_mask_sets_checked": 50,
+      "unknown_mask_sets": 449
+    },
+    "usb": {
+      "complete_mask_sets_checked": 228,
+      "unknown_mask_sets": 290
+    },
+    "usb_adaptor": {
+      "complete_mask_sets_checked": 144,
+      "unknown_mask_sets": 398
+    },
+    "vcpill": {
+      "complete_mask_sets_checked": 153,
+      "unknown_mask_sets": 348
+    },
+    "wooden_beads": {
+      "complete_mask_sets_checked": 82,
+      "unknown_mask_sets": 484
+    },
+    "woodstick": {
+      "complete_mask_sets_checked": 104,
+      "unknown_mask_sets": 396
+    },
+    "zipper": {
+      "complete_mask_sets_checked": 370,
+      "unknown_mask_sets": 130
+    }
+  },
+  "generated_results": 0
+}

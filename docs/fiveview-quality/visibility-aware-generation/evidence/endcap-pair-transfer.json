@@ -1,0 +1,102 @@
+{
+  "source_id": "end_cap/OK/S0001/20231009173002",
+  "anchor_view": "C2",
+  "target_view": "C4",
+  "new_anomalyany_calls": 0,
+  "used_archived_anchor_inference": true,
+  "pair_only": true,
+  "visibility_unknown": [
+    "C1",
+    "C3",
+    "C5"
+  ],
+  "surface_kind": "plane",
+  "pair_projection": {
+    "state": "VISIBLE_REGISTERED",
+    "visible_samples": 797,
+    "occluded_samples": 0,
+    "out_of_view_samples": 0,
+    "unknown_samples": 0,
+    "roi_intrusion_px": 0,
+    "cycle_p90_px": 0.2176104120812912,
+    "surface_depth_p90_fraction": 0.004824068123168624,
+    "mask_cycle_coverage": 1.0,
+    "area_px": 748,
+    "center_xy": [
+      780.5,
+      508.346256684492
+    ],
+    "length_px": 31.990623694825132,
+    "width_px": 31.966030373951885,
+    "angle_deg": 1.409235572928253,
+    "area_ratio": 0.9385194479297365
+  },
+  "reviewed_pair_manifest_sha256": "2eba45f32ada6618a98f11c3d355db1adb180e85bebb83d4684706d9b89f9f7b",
+  "independent_landmark_error_px": 0.4137630129072369,
+  "independent_landmark_uv": [
+    780.5877729197848,
+    508.0356183265656
+  ],
+  "historical_affine_refinement": {
+    "changed_pixels": 781,
+    "changed_pixels_ge2": 767,
+    "outside_roi_changed_pixels": 0,
+    "outside_mask_changed_pixels": 0,
+    "final_mask_outside_roi_pixels": 0,
+    "common_pixels": 780,
+    "strong_relief_iou": 0.39080459770114945,
+    "highpass_correlation": 0.7413561344146729,
+    "reference_strong_pixels": 120,
+    "target_strong_pixels": 122,
+    "reference_shape": {
+      "center_xy": [
+        816.9083333333333,
+        478.5083333333333
+      ],
+      "direction_deg": 11.978254040487542,
+      "components": 10
+    },
+    "target_shape": {
+      "center_xy": [
+        818.155737704918,
+        479.4836065573771
+      ],
+      "direction_deg": 74.61264398156015,
+      "components": 8
+    },
+    "center_displacement_px": 1.583406305338375,
+    "axis_displacement_deg": 62.63438994107261,
+    "rgb_delta_iou": {
+      "1": 0.9961538461538462,
+      "2": 0.9525032092426188,
+      "8": 0.6528028933092225,
+      "16": 0.5916955017301038
+    },
+    "highpass_iou": {
+      "6": 0.43457943925233644,
+      "12": 0.39080459770114945,
+      "18": 0.4069767441860465,
+      "24": 0.4222222222222222
+    },
+    "sha256": "1fb1850ca6e3a3e4e0477e4f19ebdf451df79b6887c5507fdde334a7e0472ca2",
+    "method": "real AnomalyAny single denoising step with adapted init image",
+    "timing": {
+      "model_load_seconds": 7.668582787009655,
+      "generation_seconds": 25.778840521990787
+    }
+  },
+  "historical_mask_iou": 0.9378960709759189,
+  "direct_depth_transfer": {
+    "changed_pixels": 676,
+    "changed_pixels_ge2": 553,
+    "outside_roi_changed_pixels": 0,
+    "outside_mask_changed_pixels": 0,
+    "final_mask_outside_roi_pixels": 0
+  },
+  "canonical_transfer": {
+    "canonical_sample_pixels": 748,
+    "strong_residual_iou_at_8": 0.7331838565022422,
+    "canonical_rgb_mae": 2.5868983268737793
+  },
+  "pair_map_sha256": "860a955df83ad0a7c7ab50c1a12de09b247ef1f1ead9d07b00f8c050a1f12285"
+}

@@ -124,20 +124,26 @@ def defect_layers(source, edited, mask):
             'chrominance': chroma, 'texture': texture}
 
 
+def surface_context(image, mask, roi=None):
+    """Measure adjacent, unedited luminance and texture for residual transport."""
+    from scipy.ndimage import distance_transform_edt
+    gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    distance = distance_transform_edt(~mask)
+    annulus = (distance >= 5) & (distance <= 16)
+    if roi is not None:
+        annulus &= roi
+    highpass = gray - cv2.GaussianBlur(gray, (0, 0), 2)
+    residual = highpass[annulus]
+    if not len(residual):
+        raise ValueError("No unedited annulus for residual transport")
+    mad = np.median(np.abs(residual - np.median(residual)))
+    return float(np.median(gray[annulus])), float(mad)
+
+
 def lighting_adjusted_residual(source, layers, target, target_mask, matrix):
     """Adapt luminance and texture using unedited adjacent surfaces in each view."""
-    from scipy.ndimage import distance_transform_edt
-    def context(image, mask):
-        gray = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY).astype(np.float32)
-        distance = distance_transform_edt(~mask)
-        annulus = (distance>=5)&(distance<=16)
-        highpass = gray-cv2.GaussianBlur(gray,(0,0),2)
-        residual = highpass[annulus]
-        mad = np.median(np.abs(residual-np.median(residual)))
-        return float(np.median(gray[annulus])), float(mad)
-
-    source_light, source_mad = context(source,layers['support'])
-    target_light, target_mad = context(target,target_mask)
+    source_light, source_mad = surface_context(source, layers['support'])
+    target_light, target_mad = surface_context(target, target_mask)
     brightness = float(np.clip((target_light+8)/(source_light+8),.65,1.35))
     contrast = float(np.clip((target_mad+.5)/(source_mad+.5),.7,1.3))
     toned = ((layers['luminance']-layers['texture'])*brightness

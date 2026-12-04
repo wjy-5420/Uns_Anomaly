@@ -1,0 +1,5 @@
+case,status,anomalyany_calls,generated_views,reason,direct_composites
+eraser,BLOCKED,0,0,physical_visibility_not_established,
+mint,BLOCKED,0,0,physical_visibility_not_established,
+end_cap,BLOCKED,0,0,physical_visibility_not_established,
+end_cap C2 to C4,HISTORICAL_PAIR_TRANSFER_ONLY,0,0,remaining_three_views_unknown,1
