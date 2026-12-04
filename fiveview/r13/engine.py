@@ -135,6 +135,18 @@ def prompts_for(policy, job):
         'meaning': entry['meaning']}
 
 
+def generation_identity(job, model, policy, execution, seed):
+    identity = {'model': model, 'schedule': CONFIG, 'prompt': prompts_for(policy, job),
+                'seed': job['seed'] if seed is None else seed, 'storage': execution['storage'],
+                'threads': execution['threads'], 'threshold': execution['change_threshold'],
+                'restore_attention': execution['restore_attention']}
+    # Content identity excludes absolute file paths but includes the full R12 dependency hashes.
+    key = stable_key('r13.generation.v1', job['job_id'], job['normal_image_hashes'],
+                     job['source_ng_mask_sha256'], job['guidance_mask_sha256'], job['crop'],
+                     identity)
+    return {**identity, 'generation_id': key[:32]}
+
+
 def configure_runtime(threads):
     for name in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
         os.environ[name] = str(threads)

@@ -17,4 +17,5 @@ torch = { index = "pytorch-cpu" }
 torchvision = { index = "pytorch-cpu" }
 
 [project.optional-dependencies]
+distributed = ["fastapi==0.115.12", "uvicorn==0.34.3"]
 anomalyany = ["diffusers==0.30.3", "transformers==4.44.2", "openai-clip==1.0.1", "ftfy==6.3.1", "ipython==8.30.0", "setuptools==75.8.2"]

@@ -13,8 +13,8 @@ from time import perf_counter
 import tomllib
 from uuid import uuid4
 
-from .engine import (Editor, InferenceFault, configure_runtime, footprint, monitor, prompts_for,
-                     resource_allowed, resource_sample)
+from .engine import (Editor, InferenceFault, configure_runtime, footprint, generation_identity,
+                     monitor, resource_allowed, resource_sample)
 from .jobs import load_manifest, prepare, select
 from .store import Store, audit_folder, durable_json, machine_lock, now, read_json, write_stage
 from ..r12 import atomic_text, encode, stable_key, write_csv
@@ -44,17 +44,6 @@ class Events:
             # Experimental checkpoints only. SIGSTOP leaves the real on-disk state intact.
             os.kill(os.getpid(), signal.SIGSTOP)
 
-
-def generation_identity(job, model, policy, execution, seed):
-    identity = {'model': model, 'schedule': CONFIG, 'prompt': prompts_for(policy, job),
-                'seed': job['seed'] if seed is None else seed, 'storage': execution['storage'],
-                'threads': execution['threads'], 'threshold': execution['change_threshold'],
-                'restore_attention': execution['restore_attention']}
-    # Content identity excludes absolute file paths but includes the full R12 dependency hashes.
-    key = stable_key('r13.generation.v1', job['job_id'], job['normal_image_hashes'],
-                     job['source_ng_mask_sha256'], job['guidance_mask_sha256'], job['crop'],
-                     identity)
-    return {**identity, 'generation_id': key[:32]}
 
 
 def parse(argv=None):
