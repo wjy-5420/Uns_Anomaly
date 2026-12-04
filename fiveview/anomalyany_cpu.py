@@ -169,7 +169,7 @@ class AnomalyAnyCPU:
         self.register_attention = register_attention_control
 
     def edit(self, image, mask, *, prompt, normal_prompt, detailed_prompt, token_index,
-             size, steps, seed, edit_fraction=0.5, guide_image=None):
+             size, steps, seed, edit_fraction=0.5, guide_image=None, restore_attention=False):
         import torch
 
         validate_edit_input(image, mask, size, steps, edit_fraction, guide_image)
@@ -184,16 +184,21 @@ class AnomalyAnyCPU:
         # Single probes release the encoder; independent-view previews retain it for reuse.
         self.used = True
         controller = self.attention_store()
-        self.register_attention(self.pipeline, controller)
-        images, decoded = self.pipeline(
-            prompt=[prompt], attention_store=controller, indices_to_alter=[token_index],
-            normal_prompt=normal_prompt, detailed_prompt=detailed_prompt,
-            init_image=Image.fromarray(image if guide_image is None else guide_image),
-            mask_image=guidance_mask,
-            width=size, height=size, attention_res=size // 32,
-            generator=torch.Generator(device="cpu").manual_seed(seed),
-            num_inference_steps=steps, init_image_guidance_scale=edit_fraction,
-        )
+        processors = dict(self.pipeline.unet.attn_processors) if restore_attention else None
+        try:
+            self.register_attention(self.pipeline, controller)
+            images, decoded = self.pipeline(
+                prompt=[prompt], attention_store=controller, indices_to_alter=[token_index],
+                normal_prompt=normal_prompt, detailed_prompt=detailed_prompt,
+                init_image=Image.fromarray(image if guide_image is None else guide_image),
+                mask_image=guidance_mask,
+                width=size, height=size, attention_res=size // 32,
+                generator=torch.Generator(device="cpu").manual_seed(seed),
+                num_inference_steps=steps, init_image_guidance_scale=edit_fraction,
+            )
+        finally:
+            if processors is not None:
+                self.pipeline.unet.set_attn_processor(processors)
         if not torch.isfinite(decoded).all() or decoded.shape != (1, size, size, 3):
             raise ValueError("AnomalyAny returned invalid pixels")
         return composite_edit(image, mask, images[0])

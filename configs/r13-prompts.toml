@@ -1,0 +1,52 @@
+reference = "https://realiad4ad.github.io/Real-IAD/"
+normal = "a photo of a {category}"
+edit = "{normal} with a visible {phrase}"
+detailed = "{edit}"
+
+[defects.AK]
+meaning = "pit"
+phrase = "pit"
+token = "pit"
+status = "PROVISIONAL"
+
+[defects.BX]
+meaning = "deformation"
+phrase = "deformation"
+token = "deformation"
+status = "PROVISIONAL"
+
+[defects.CH]
+meaning = "abrasion"
+phrase = "abrasion"
+token = "abrasion"
+status = "EXISTING_PREVIEW_UNVERIFIED"
+
+[defects.HS]
+meaning = "scratch"
+phrase = "scratch"
+token = "scratch"
+status = "R11_USED_QUALITY_UNREVIEWED"
+
+[defects.PS]
+meaning = "damage"
+phrase = "damage"
+token = "damage"
+status = "EXISTING_PREVIEW_UNVERIFIED"
+
+[defects.QS]
+meaning = "missing parts"
+phrase = "damage"
+token = "damage"
+status = "R11_PROVISIONAL"
+
+[defects.YW]
+meaning = "foreign objects"
+phrase = "debris"
+token = "debris"
+status = "EXISTING_PREVIEW_UNVERIFIED"
+
+[defects.ZW]
+meaning = "contamination"
+phrase = "stain"
+token = "stain"
+status = "R11_USED_QUALITY_UNREVIEWED"

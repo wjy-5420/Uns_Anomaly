@@ -4,6 +4,11 @@
 
 대표 ROI → 단일 표면 마스크 투영 → AnomalyAny 순차 생성 경로는 `roi`, `register`, `surface` 명령을 사용합니다. [실제 표본 검증과 재현 명령](docs/fiveview-quality/validation-20261203/README.md)을 확인하세요. 현재 mint·end_cap은 전체 뷰 정합 검증에 실패하여 새 투영 경로의 실제 생성을 차단합니다.
 
+R12는 실제 NG 마스크를 사용한 단일 대상 시점의 클래스 균형 작업을 준비합니다. 실행 명령과 R13 입력 계약은 [R12 문서](docs/fiveview-quality/r12/README.md)에 있습니다.
+
+R13은 R12 작업을 로컬 AnomalyAny CPU Worker에서 실행합니다. [Worker 실행과 결과 검증](docs/fiveview-quality/r13/README.md)을 참고하세요.
+R14는 로컬 CPU Worker를 중앙 작업 서버에 연결합니다. [서버 및 팀원 실행 가이드](docs/fiveview-quality/r14/README.md)를 참고하세요.
+
 ## 모델별 역할
 
 - **VGGT**는 실제 C1~C5 이미지에서 카메라 파라미터와 깊이를 추정합니다. 이 정보로 한 시점의 제품 표면에 정의한 결함 위치를 다른 시점에 투영할 수 있습니다.
