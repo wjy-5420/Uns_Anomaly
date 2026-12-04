@@ -196,10 +196,33 @@ class AnomalyAnyCPU:
         )
         if not torch.isfinite(decoded).all() or decoded.shape != (1, size, size, 3):
             raise ValueError("AnomalyAny returned invalid pixels")
-        generated = images[0]
-        if generated.size != (image.shape[1], image.shape[0]):
-            generated = generated.resize((image.shape[1], image.shape[0]), Image.Resampling.BICUBIC)
-        restored = np.asarray(generated)
-        edited = image.copy()
-        edited[mask] = restored[mask]
-        return edited
+        return composite_edit(image, mask, images[0])
+
+    def edit_batch(self, samples, *, size, steps, edit_fraction=0.5, trace=None):
+        """Edit independent inputs in order with shared-size tensor denoising."""
+        from .anomalyany_batch import generate_batch
+
+        samples = tuple(samples)
+        if not samples:
+            raise ValueError("Provide at least one edit sample")
+        if self.release_text_encoder:
+            raise ValueError("Batch execution requires retaining the text encoder")
+        if needs_clip_loss(steps, edit_fraction) and self.pipeline.cpu_clip_loss is None:
+            raise ValueError("The selected schedule requires CLIP image guidance")
+        for sample in samples:
+            validate_edit_input(sample.image, sample.mask, size, steps, edit_fraction,
+                                sample.guide_image)
+            ids = self.pipeline.tokenizer(sample.prompt)["input_ids"]
+            if not 0 < sample.token_index < min(len(ids) - 1, self.pipeline.tokenizer.model_max_length - 1):
+                raise ValueError("Token index must point to a prompt token before EOS")
+        images = generate_batch(self, samples, size, steps, edit_fraction, trace)
+        return [composite_edit(sample.image, sample.mask, generated)
+                for sample, generated in zip(samples, images, strict=True)]
+
+
+def composite_edit(image, mask, generated):
+    if generated.size != (image.shape[1], image.shape[0]):
+        generated = generated.resize((image.shape[1], image.shape[0]), Image.Resampling.BICUBIC)
+    edited = image.copy()
+    edited[mask] = np.asarray(generated)[mask]
+    return edited
