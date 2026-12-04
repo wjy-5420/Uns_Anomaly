@@ -2,6 +2,7 @@
 from contextlib import redirect_stdout
 import json
 import sys
+from time import monotonic
 
 import cv2
 import numpy as np
@@ -170,6 +171,76 @@ def comparison(output, rows):
     sheet.save(output/'comparison.jpg',quality=95)
 
 
+def finish_landmark(args, images, rois, masks, report, output):
+    if not report['input_hashes_verified']:
+        report.update(status='blocked', blocked_reason='Registration lacks verified source image hashes')
+        return
+    if args.source is None or args.weights is None or args.clip_weights is None:
+        raise ValueError('Provide the official AnomalyAny source and both sets of weights')
+    identity = {'anomalyany':model_identity(args.source,args.weights),
+                'clip_sha256':file_sha(args.clip_weights),'variant':args.variant,'defect_word':args.defect_word}
+    if 'generation_model' in report and report['generation_model'] != identity:
+        raise ValueError('Generation model or settings changed since the saved checkpoint')
+    report['generation_model'] = identity
+    try:
+        generate_surface_views(args, images, rois, masks, report, output,
+            after_edit=lambda source, generated, mask, row:
+                changed_overlay(source, generated, mask, row, output))
+    except Exception as error:
+        report.update(status='blocked', error=f'{type(error).__name__}: {error}')
+        for row in report['views']:
+            if row['generation_status'] == 'running':
+                row['generation_status'] = 'failed'
+        write_json(output/'manifest.json', report)
+        raise
+    report.pop('error', None)
+    report['status'] = ('two_view_landmark_demonstration' if report['generated_views'] == 2
+                        else 'single_view_inference')
+    comparison(output, report['views'])
+
+
+def resume_landmark(args, output):
+    from .surface import validate_surface_edit
+    started = monotonic()
+    if not args.generate:
+        raise ValueError('Landmark resume requires --generate')
+    report = json.loads((output/'manifest.json').read_text())
+    identity = {key:getattr(args,key) for key in ('source_id','defect_id','defect_code',
+                                                  'prompt','normal_prompt','seed','size','steps','edit_fraction')}
+    identity.update(radius_px=args.radius,plan_sha256=file_sha(args.landmark_plan),
+                    roi_config_sha256=file_sha(args.roi_config),
+                    registration_sha256=file_sha(args.registration/'probe.json'))
+    if not all(report.get(k)==v for k,v in identity.items()):
+        raise ValueError('Saved landmark configuration changed')
+    product, images = product_input(args.data_root,args.source_id)
+    masks, rois = [], []
+    completed = 0
+    for capture,image,row in zip(product.captures,images,report['views'],strict=True):
+        view = capture.view
+        folder = output/view
+        if row['view']!=view or row['image_sha256']!=file_sha(capture.image):
+            raise ValueError('Saved view IDs or source hashes differ')
+        for name, masks_list in (('roi',rois),('projected-mask',masks)):
+            path = folder/f'{name}.png'
+            if row['input_artifact_sha256'][name]!=file_sha(path):
+                raise ValueError('Saved ROI or mask hash differs')
+            with Image.open(path) as raster:
+                masks_list.append(np.asarray(raster.convert('L'))>0)
+        if row['generation_status']=='real_inference_success':
+            path = folder/'generated.png'
+            if file_sha(path)!=row['generated_sha256']:
+                raise ValueError('Previously generated view hash differs')
+            with Image.open(path) as raster:
+                validate_surface_edit(image,np.asarray(raster.convert('RGB')),masks[-1],rois[-1])
+            completed += 1
+    report['generated_views'] = completed
+    report['reused_generated_views'] = completed
+    finish_landmark(args,images,rois,masks,report,output)
+    report['timing']['resume_seconds'] = monotonic()-started
+    write_json(output/'manifest.json',report)
+    return report
+
+
 def run_landmark(args):
     import torch
 
@@ -180,20 +251,30 @@ def run_landmark(args):
         raise ValueError('Select a multiple-of-64 inference size and a nonempty denoising schedule')
     if args.radius < 2:
         raise ValueError('Landmark radius must be at least two pixels')
+    if args.pair_cache and args.vggt_source:
+        raise ValueError('Use a verified pair cache or infer pair VGGT, not both')
     if args.projection_review:
         raise ValueError('Full-surface review is separate from landmark transfer')
     if bool(args.mast3r_source) != bool(args.mast3r_weights) or bool(args.vggt_source) != bool(args.vggt_weights):
         raise ValueError('Supply source and weights together for each pair model')
+    run_started = monotonic()
     torch.set_num_threads(args.threads)
     output = args.output.resolve()
-    if output.exists() or args.data_root.resolve() in (output, *output.parents):
-        raise ValueError('Use a new output directory outside original data')
+    if args.data_root.resolve() in (output, *output.parents):
+        raise ValueError('Use an output directory outside original data')
+    if getattr(args,'resume_landmark',False):
+        return resume_landmark(args,output)
+    if output.exists():
+        raise ValueError('Use a new output directory or --resume-landmark')
     plan = json.loads(args.landmark_plan.read_text())
     product, images = product_input(args.data_root, args.source_id)
     image_hashes = {c.view: file_sha(c.image) for c in product.captures}
     if plan['source_id'] != product.source_id or plan['image_sha256'] != image_hashes:
         raise ValueError('Landmark annotations must match the exact source rasters')
+    phase_started = monotonic()
     rois, exclusions, roi_records = ROIRegistry(args.roi_config, args.data_root).apply(product, images)
+    roi_seconds = monotonic()-phase_started
+    phase_started = monotonic()
     registration, cameras, pairs, verified = load_registration(args.registration, product, images)
     anchor = VIEWS.index(registration['anchor_view'])
     target = VIEWS.index(plan['target_view'])
@@ -224,13 +305,34 @@ def run_landmark(args):
             models['landmark_mast3r'] = model_identity(args.mast3r_source, args.mast3r_weights)
         if args.vggt_source:
             models['landmark_vggt'] = model_identity(args.vggt_source, args.vggt_weights)
+    pair_seconds = monotonic()-phase_started
+    phase_started = monotonic()
+    if args.pair_cache:
+        cached = json.loads((args.pair_cache/'manifest.json').read_text())
+        views = {row['view']:row['image_sha256'] for row in cached['views']}
+        if (not cached['input_hashes_verified'] or views != image_hashes
+                or cached['source_id'] != args.source_id
+                or (cached['anchor_view'],cached['target_view']) != (VIEWS[anchor],VIEWS[target])
+                or cached['target_rotation_ccw_turns'] != turns):
+            raise ValueError('Pair cache does not match verified images, pair and rotation')
+        loaded=[]
+        for view in (VIEWS[anchor],VIEWS[target]):
+            path=args.pair_cache/f'{view}-pair-camera.npz'
+            expected=cached.get('pair_camera_sha256',{}).get(view)
+            if expected and file_sha(path) != expected:
+                raise ValueError('Cached pair camera checksum differs')
+            with np.load(path,allow_pickle=False) as data:
+                loaded.append(Camera(*(data[name] for name in ('extrinsic','intrinsic','depth','confidence'))))
+        anchor_camera,target_camera=loaded
+        models['landmark_vggt']=cached['models']['landmark_vggt']
     validate_cameras((anchor_camera, target_camera), (images[anchor], images[target]))
+    pair_camera_inputs = (anchor_camera, target_camera)
     refinement = {'accepted': False, 'reason': 'not_requested'}
     if args.refine_pose:
         candidates = roi_matches(matches, rois[anchor], rois[target])
         outside = np.linalg.norm(candidates.first_xy - center, axis=1) > 64
         distant = Correspondence(candidates.first_xy[outside], candidates.second_xy[outside])
-        if turns and args.vggt_source:
+        if turns and (args.vggt_source or args.pair_cache):
             # OpenCV PnP requires conventional intrinsics. Fit in the model's
             # rotated raster, then restore original pixel coordinates for checks.
             affine = rotation_affine(images[target].shape[:2], turns)
@@ -243,6 +345,7 @@ def run_landmark(args):
             target_camera, refinement = refine_pose(anchor_camera, target_camera, distant)
     proposed, local, points = check_local(
         anchor_camera, target_camera, matches, center, observed, args.radius, rois[anchor], rois[target])
+    projection_seconds = monotonic()-phase_started
     local['pose_refinement_outside_64px'] = refinement
     if plan['same_visible_feature_confirmed'] is not True or roi_records[target]['status'] != 'valid':
         local['numeric_reason'] = local['reason']
@@ -252,15 +355,26 @@ def run_landmark(args):
     masks[anchor], masks[target] = base, proposed
     output.mkdir(parents=True)
     np.savez_compressed(output/'local-matches.npz', **points)
+    pair_hashes = {}
+    if args.vggt_source or args.pair_cache:
+        for view, camera in zip((VIEWS[anchor], VIEWS[target]), pair_camera_inputs, strict=True):
+            np.savez_compressed(output/f'{view}-pair-camera.npz',
+                                extrinsic=camera.extrinsic, intrinsic=camera.intrinsic,
+                                depth=camera.depth, confidence=camera.confidence)
+            pair_hashes[view] = file_sha(output/f'{view}-pair-camera.npz')
+
     report = dict(mode='landmark_based_partial_generation', source_id=product.source_id,
                   defect_id=args.defect_id, defect_code=args.defect_code, anchor_view=VIEWS[anchor],
                   anchor_xy=center.tolist(), target_view=VIEWS[target], radius_px=args.radius,
                   plan_sha256=file_sha(args.landmark_plan), registration_sha256=file_sha(args.registration/'probe.json'),
                   roi_config_sha256=file_sha(args.roi_config), input_hashes_verified=verified,
+                  pair_camera_sha256=pair_hashes,
                   models=models, feature_rationale=plan['feature_rationale'], target_rotation_ccw_turns=turns,
                   prompt=args.prompt, normal_prompt=args.normal_prompt, seed=args.seed, size=args.size,
                   steps=args.steps, edit_fraction=args.edit_fraction, local_correspondences='local-matches.npz',
-                  generated_views=0, views=[], status='evaluated')
+                  generated_views=0, views=[], status='evaluated',
+                  timing={'roi_seconds':roi_seconds, 'pair_and_cache_seconds':pair_seconds,
+                          'projection_seconds':projection_seconds})
     for i, view in enumerate(VIEWS):
         info = {'status': 'excluded', 'reason': 'Outside the explicitly selected landmark pair'}
         if i == anchor:
@@ -278,6 +392,8 @@ def run_landmark(args):
         png(folder/'source.png', images[i])
         png(folder/'roi.png', rois[i].astype(np.uint8)*255)
         png(folder/'projected-mask.png', masks[i].astype(np.uint8)*255)
+        row['input_artifact_sha256'] = {name:file_sha(folder/f'{name}.png')
+                                       for name in ('roi','projected-mask')}
         visual = mark(overlay(images[i], rois[i], exclusions[i]), point)
         png(folder/'landmark-overlay.png', visual)
         if i == target:
@@ -292,22 +408,7 @@ def run_landmark(args):
             png(folder/'reprojection-overlay.png', np.asarray(raster))
     write_json(output/'manifest.json', report)
     if args.generate:
-        if not verified:
-            report.update(status='blocked', blocked_reason='Registration lacks verified source image hashes')
-        else:
-            try:
-                generate_surface_views(args, images, rois, masks, report, output,
-                    after_edit=lambda source, generated, mask, row:
-                        changed_overlay(source, generated, mask, row, output))
-            except Exception as error:
-                report.update(status='blocked', error=f'{type(error).__name__}: {error}')
-                for row in report['views']:
-                    if row['generation_status'] == 'running':
-                        row['generation_status'] = 'failed'
-                write_json(output/'manifest.json', report)
-                raise
-            report['status'] = ('two_view_landmark_demonstration' if report['generated_views'] == 2
-                                else 'single_view_inference')
-            comparison(output, report['views'])
+        finish_landmark(args,images,rois,masks,report,output)
+    report['timing']['total_seconds'] = monotonic()-run_started
     write_json(output/'manifest.json', report)
     return report

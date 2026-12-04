@@ -1,0 +1,16 @@
+{
+  "real_packages_submitted": 0,
+  "real_packages_verified": 0,
+  "dataset_eligible": 0,
+  "approved_split_manifest_supplied": false,
+  "synthetic_policy_truth_table": {
+    "0": "OK",
+    "1": "NG",
+    "2": "NG",
+    "3": "NG",
+    "4": "NG",
+    "5": "NG"
+  },
+  "packages": [],
+  "failures": []
+}

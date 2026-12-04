@@ -1,0 +1,16 @@
+item,view,source_id,product_roi_px,unknown_roi_px,exclusive_roi_px,shared_roi_px,global_shared_roi_px,partially_resolved_shared_support_px,product_roi_status,geometry_status,geometry_sha256
+eraser,C1,eraser/OK/S0001/20231005101953,260241,260241,0,0,0,0,"border foreground proposal, requires review",VISIBILITY_UNKNOWN,694e50c1c21a4f322089a119d4cfaca75bec2ebf9e209cceb76f5c22c22db22e
+eraser,C2,eraser/OK/S0001/20231005101953,239777,239777,0,0,0,0,"border foreground proposal, requires review",VISIBLE_REGISTERED,694e50c1c21a4f322089a119d4cfaca75bec2ebf9e209cceb76f5c22c22db22e
+eraser,C3,eraser/OK/S0001/20231005101953,215781,215781,0,0,0,0,"border foreground proposal, requires review",VISIBLE_REGISTRATION_FAILED,694e50c1c21a4f322089a119d4cfaca75bec2ebf9e209cceb76f5c22c22db22e
+eraser,C4,eraser/OK/S0001/20231005101953,260482,260482,0,0,0,0,"border foreground proposal, requires review",VISIBILITY_UNKNOWN,694e50c1c21a4f322089a119d4cfaca75bec2ebf9e209cceb76f5c22c22db22e
+eraser,C5,eraser/OK/S0001/20231005101953,206742,206742,0,0,0,0,"border foreground proposal, requires review",VISIBILITY_UNKNOWN,694e50c1c21a4f322089a119d4cfaca75bec2ebf9e209cceb76f5c22c22db22e
+mint,C1,mint/OK/S0002/20230908131600,484224,484224,0,0,0,0,"border foreground proposal, requires review",VISIBILITY_UNKNOWN,461c49f25355bda0a2df619ed9695cafd74044d76edb7ac7a9379bf41bea894d
+mint,C2,mint/OK/S0002/20230908131600,363279,363279,0,0,0,0,"border foreground proposal, requires review",VISIBLE_REGISTERED,461c49f25355bda0a2df619ed9695cafd74044d76edb7ac7a9379bf41bea894d
+mint,C3,mint/OK/S0002/20230908131600,349485,349485,0,0,0,0,"border foreground proposal, requires review",VISIBILITY_UNKNOWN,461c49f25355bda0a2df619ed9695cafd74044d76edb7ac7a9379bf41bea894d
+mint,C4,mint/OK/S0002/20230908131600,361084,361084,0,0,0,0,"border foreground proposal, requires review",VISIBILITY_UNKNOWN,461c49f25355bda0a2df619ed9695cafd74044d76edb7ac7a9379bf41bea894d
+mint,C5,mint/OK/S0002/20230908131600,324596,324596,0,0,0,0,"border foreground proposal, requires review",VISIBILITY_UNKNOWN,461c49f25355bda0a2df619ed9695cafd74044d76edb7ac7a9379bf41bea894d
+end_cap,C1,end_cap/OK/S0001/20231009173002,253221,253221,0,0,0,0,historical reviewed ROI rasters,VISIBLE_REGISTRATION_FAILED,a0f381711069a7b9134ccb38b839665005b734b38bd2f0e1905365acec1e08cf
+end_cap,C2,end_cap/OK/S0001/20231009173002,256708,256708,0,0,0,748,historical reviewed ROI rasters,VISIBLE_REGISTERED,a0f381711069a7b9134ccb38b839665005b734b38bd2f0e1905365acec1e08cf
+end_cap,C3,end_cap/OK/S0001/20231009173002,274451,274451,0,0,0,0,historical reviewed ROI rasters,VISIBLE_REGISTRATION_FAILED,a0f381711069a7b9134ccb38b839665005b734b38bd2f0e1905365acec1e08cf
+end_cap,C4,end_cap/OK/S0001/20231009173002,237144,237144,0,0,0,748,historical reviewed ROI rasters,VISIBLE_REGISTRATION_FAILED,a0f381711069a7b9134ccb38b839665005b734b38bd2f0e1905365acec1e08cf
+end_cap,C5,end_cap/OK/S0001/20231009173002,253789,253789,0,0,0,0,historical reviewed ROI rasters,VISIBILITY_UNKNOWN,a0f381711069a7b9134ccb38b839665005b734b38bd2f0e1905365acec1e08cf

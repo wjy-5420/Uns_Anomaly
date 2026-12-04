@@ -1,0 +1,139 @@
+{
+  "source_id": "mint/OK/S0002/20230908131600",
+  "views": [
+    {
+      "reviewed_edit": {
+        "final_pixels": 1026,
+        "hole_overlap_px": 0,
+        "background_overlap_px": 0
+      },
+      "view": "C1",
+      "source_sha256": "cfe5851faeb797e2d01761ddb54a9cf8bb6d5fbc7039fc7b3f132c56d815fadc",
+      "annotation_sha256": "e729503133d93de11aa4fe33551395e1e16ca74ab66170f7f4f9079ba091dffb",
+      "methods": {
+        "M1": {
+          "outer": {
+            "iou": 0.987522789933399,
+            "boundary_p95_px": 4.123105625617661
+          },
+          "hole": {
+            "iou": 0.9699089588918678,
+            "boundary_p95_px": 4.242640687119285
+          },
+          "surface": {
+            "iou": 0.9813766927967912,
+            "boundary_p95_px": 4.123105625617661
+          }
+        },
+        "M2": {
+          "outer": {
+            "iou": 0.987522789933399,
+            "boundary_p95_px": 4.123105625617661
+          },
+          "hole": {
+            "iou": 0.9581360926088839,
+            "boundary_p95_px": 5.0990195135927845
+          },
+          "surface": {
+            "iou": 0.97969696723575,
+            "boundary_p95_px": 5.0
+          }
+        }
+      },
+      "same_proposal": {
+        "M0_same_request_filled_outer": {
+          "final_pixels": 1793,
+          "hole_overlap_px": 114,
+          "background_overlap_px": 0,
+          "area_retention": 1.0
+        },
+        "M1": {
+          "final_pixels": 977,
+          "hole_overlap_px": 0,
+          "background_overlap_px": 0,
+          "area_retention": 0.5448968209704406
+        },
+        "M2": {
+          "final_pixels": 1024,
+          "hole_overlap_px": 0,
+          "background_overlap_px": 0,
+          "area_retention": 0.5711098717233687
+        },
+        "M3": {
+          "final_pixels": 169,
+          "hole_overlap_px": 0,
+          "background_overlap_px": 0,
+          "area_retention": 0.09425543781372002
+        }
+      },
+      "historical_m0_guide_overlap_px": 26565
+    },
+    {
+      "reviewed_edit": {
+        "final_pixels": 1081,
+        "hole_overlap_px": 0,
+        "background_overlap_px": 0
+      },
+      "view": "C2",
+      "source_sha256": "3d97ec7503b18d92fd21a057767e1088ba34fd6e1a182338f43f9ad1006a56d5",
+      "annotation_sha256": "ad4a01d9dc9f1a69046bf87c55a155773dfad0af5920c31bf2e5908158a78dcb",
+      "methods": {
+        "M1": {
+          "outer": {
+            "iou": 0.9814804009971888,
+            "boundary_p95_px": 6.708203932499369
+          },
+          "hole": {
+            "iou": 0.4602000970447561,
+            "boundary_p95_px": 63.09832150718125
+          },
+          "surface": {
+            "iou": 0.9150340339863864,
+            "boundary_p95_px": 60.8276253029822
+          }
+        },
+        "M2": {
+          "outer": {
+            "iou": 0.9814804009971888,
+            "boundary_p95_px": 6.708203932499369
+          },
+          "hole": {
+            "iou": 0.4473070080177453,
+            "boundary_p95_px": 64.07181541631542
+          },
+          "surface": {
+            "iou": 0.9136066155811697,
+            "boundary_p95_px": 61.72721763459053
+          }
+        }
+      },
+      "same_proposal": {
+        "M0_same_request_filled_outer": {
+          "final_pixels": 1793,
+          "hole_overlap_px": 1793,
+          "background_overlap_px": 0,
+          "area_retention": 1.0
+        },
+        "M1": {
+          "final_pixels": 996,
+          "hole_overlap_px": 996,
+          "background_overlap_px": 0,
+          "area_retention": 0.5554935861684328
+        },
+        "M2": {
+          "final_pixels": 1043,
+          "hole_overlap_px": 1043,
+          "background_overlap_px": 0,
+          "area_retention": 0.5817066369213608
+        },
+        "M3": {
+          "final_pixels": 177,
+          "hole_overlap_px": 177,
+          "background_overlap_px": 0,
+          "area_retention": 0.09871723368655884
+        }
+      },
+      "historical_m0_guide_overlap_px": 12981
+    }
+  ]
+}

@@ -288,6 +288,10 @@ def main():
     preview.add_argument("--seed", type=int, default=42)
     preview.add_argument("--threads", type=int, default=4)
     preview.add_argument("--resume", action="store_true")
+    preview.add_argument("--eraser-hs-policy", choices=["legacy", "narrow", "preserve", "adaptive"],
+                         default="legacy", help="Eraser HS only. Select adaptive for E13.")
+    preview.add_argument("--eraser-hs-calibration", type=Path,
+                         help="Calibration JSON required for nonlegacy policies and their resume runs.")
     preview.add_argument("--foreground-policy", choices=["border", "dark"],
                          help="Default: estimate border background; resume keeps the saved policy")
     preview.add_argument("--max-new-products", type=int,
@@ -326,6 +330,9 @@ def main():
     surface.add_argument('--mast3r-weights', type=Path)
     surface.add_argument('--vggt-source', type=Path)
     surface.add_argument('--vggt-weights', type=Path)
+    surface.add_argument('--resume-landmark',action='store_true',
+                         help='Resume generation from a hash-checked landmark manifest and masks')
+    surface.add_argument('--pair-cache', type=Path, help='Reuse pair cameras for the same verified images')
     args = parser.parse_args()
     try:
         if args.command == "probe":

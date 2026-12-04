@@ -1,0 +1,11 @@
+{
+  "new_inference_pixels": 1081,
+  "annotation_sha256": "ad4a01d9dc9f1a69046bf87c55a155773dfad0af5920c31bf2e5908158a78dcb",
+  "generated_sha256": "c90224a47453ceadb4768cce800a2a4ace36d807aa01c99c7aa52112d053210d",
+  "proposal_overlap_annotation_hole_px": 52,
+  "final_overlap_annotation_hole_px": 0,
+  "changed_annotation_hole_px": 0,
+  "changed_annotation_background_px": 0,
+  "changed_outside_roi_px": 0,
+  "changed_outside_edit_mask_px": 0
+}

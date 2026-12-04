@@ -1,0 +1,4 @@
+item,status,template_id,validated_training_instances,heldout_instances,reason,fallback
+eraser,BLOCKED,,0,0,No fully reviewed physical visibility vector; do not form a reusable template,instance_geometry_or_block_generation
+mint,BLOCKED,,0,0,No fully reviewed physical visibility vector; do not form a reusable template,instance_geometry_or_block_generation
+end_cap,BLOCKED,,0,0,No fully reviewed physical visibility vector; do not form a reusable template,instance_geometry_or_block_generation

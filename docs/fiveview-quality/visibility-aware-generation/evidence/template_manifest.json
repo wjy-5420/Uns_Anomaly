@@ -1,0 +1,26 @@
+{
+  "eraser": {
+    "status": "BLOCKED",
+    "validated_training_instances": 0,
+    "heldout_instances": 0,
+    "reason": "No fully reviewed physical visibility vector; do not form a reusable template",
+    "template_id": null,
+    "fallback": "instance_geometry_or_block_generation"
+  },
+  "mint": {
+    "status": "BLOCKED",
+    "validated_training_instances": 0,
+    "heldout_instances": 0,
+    "reason": "No fully reviewed physical visibility vector; do not form a reusable template",
+    "template_id": null,
+    "fallback": "instance_geometry_or_block_generation"
+  },
+  "end_cap": {
+    "status": "BLOCKED",
+    "validated_training_instances": 0,
+    "heldout_instances": 0,
+    "reason": "No fully reviewed physical visibility vector; do not form a reusable template",
+    "template_id": null,
+    "fallback": "instance_geometry_or_block_generation"
+  }
+}
