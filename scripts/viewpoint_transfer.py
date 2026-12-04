@@ -19,7 +19,7 @@ from fiveview.shared_patch import ViewState, defect_layers, surface_context
 from fiveview.surface import validate_surface_edit
 from fiveview.types import Camera, VIEWS
 from fiveview.viewpoint import fit_surface, project_patch, sample_depth, transport_layers
-from fiveview.visibility import dataset_eligible, product_label, raster_label
+from fiveview.visibility import Visibility, dataset_eligible, product_label, raster_label
 from scripts.viewpoint_validation import board, check_baseline, load_camera, read_rgb
 
 
@@ -164,12 +164,35 @@ def verified_inputs(args):
         maps.append(mapping)
     index = VIEWS.index(report["anchor_view"])
     source_mask = maps[index][..., 0] >= 0
-    for mapping in maps:
+    y, x = np.nonzero(source_mask)
+    if not np.array_equal(maps[index][source_mask], np.c_[x, y]):
+        raise ValueError("The canonical anchor map must preserve original anchor coordinates")
+    vector_file = args.geometry / "canonical-visibility.npz"
+    if not report.get("canonical_visibility_sha256") or file_sha(vector_file) != report["canonical_visibility_sha256"]:
+        raise ValueError("Reviewed whole-mask visibility is missing or changed")
+    with np.load(vector_file, allow_pickle=False) as cached:
+        vectors = cached["visibility"]
+    if (vectors.shape != (*source_mask.shape, len(VIEWS)) or vectors.dtype != np.uint8 or not source_mask.any()
+            or not np.isin(vectors[source_mask], list(Visibility)[1:]).all()
+            or np.any(vectors[~source_mask]) or not (vectors[..., index][source_mask] == Visibility.VISIBLE).all()):
+        raise ValueError("The whole canonical mask needs resolved visibility in every camera")
+    for view_index, (mapping, row) in enumerate(zip(maps, report["views"], strict=True)):
         refs = mapping[mapping[..., 0] >= 0]
-        if len(refs) and ((refs < 0).any() or (refs[:, 0] >= source_mask.shape[1]).any()
-                          or (refs[:, 1] >= source_mask.shape[0]).any()
-                          or not source_mask[refs[:, 1], refs[:, 0]].all()):
+        if (not np.issubdtype(refs.dtype, np.integer) or (refs < 0).any()
+                or (refs[:, 0] >= source_mask.shape[1]).any() or (refs[:, 1] >= source_mask.shape[0]).any()
+                or not source_mask[refs[:, 1], refs[:, 0]].all()):
             raise ValueError("Reviewed map leaves the shared canonical mask")
+        represented = np.zeros_like(source_mask)
+        represented[refs[:, 1], refs[:, 0]] = True
+        visible = vectors[..., view_index] == Visibility.VISIBLE
+        if not np.array_equal(visible, represented):
+            raise ValueError(f"{row['view']}: target map omits or adds visible canonical support")
+        if row["state"] == ViewState.OUT_OF_VIEW_VERIFIED and not (
+                vectors[..., view_index][source_mask] == Visibility.OUT_OF_VIEW_VERIFIED).all():
+            raise ValueError(f"{row['view']}: out-of-view state disagrees with canonical evidence")
+        if row["state"] == ViewState.OCCLUDED_VERIFIED and not (
+                vectors[..., view_index][source_mask] == Visibility.OCCLUDED_VERIFIED).any():
+            raise ValueError(f"{row['view']}: occlusion state disagrees with canonical evidence")
     return report, product, images, rois, maps
 
 
@@ -198,7 +221,8 @@ def generate(args):
     source = args.models / "third_party/anomalyany"
     weights = args.models / "weights/stable-diffusion-v1-5"
     clip = args.models / "weights/ViT-L-14.pt"
-    identity = {"geometry_sha256": file_sha(args.geometry / "manifest.json"), "seed": args.seed,
+    identity = {"geometry_sha256": file_sha(args.geometry / "manifest.json"),
+                "physical_review_sha256": file_sha(args.review), "seed": args.seed,
                 "model": model_identity(source, weights), "clip_sha256": file_sha(clip)}
     normal = f"a photo of a {product.item.replace('_', ' ')}"
     word = TYPES[code][1]

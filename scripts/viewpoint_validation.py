@@ -21,6 +21,7 @@ from fiveview.scratch import narrow_scratch_guide, scratch_calibration
 from fiveview.shared_patch import ViewState
 from fiveview.surface import validate_surface_edit
 from fiveview.types import Camera, Correspondence, VIEWS
+from fiveview.visibility import Visibility
 from fiveview.viewpoint import (
     MIN_CONFIDENCE, camera_pose, defect_shape, fit_surface, forward_samples, project_patch,
 )
@@ -373,10 +374,12 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         colored_pairs(images, rois[ai], pairs, rois, center, case / "correspondence_pairs.jpg", reference)
         report["stages"]["P1"] = "diagnostic_artifacts_written"
     evaluated_cameras = dict(cameras)
+    vectors = np.zeros((*mask.shape, len(VIEWS)), dtype=np.uint8)
     for index, (view, image, roi) in enumerate(zip(VIEWS, images, rois, strict=True)):
         target = cameras[view]
         yy, xx = np.indices(mask.shape)
         if index == ai:
+            vectors[..., index][mask] = Visibility.VISIBLE
             mapping = np.full((*mask.shape, 2), -1, np.int32)
             mapping[mask] = np.c_[xx[mask], yy[mask]]
             row = {"state": str(ViewState.VISIBLE_REGISTERED), "area_ratio": 1., "roi_intrusion_px": 0,
@@ -410,7 +413,8 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
             registered = support_ok(global_check, 16, 12.) and support_ok(reverse_check, 16, 12.)
             local_ok = support_ok(dense_check, 12, 8.) and support_ok(local_check, 3, 6.)
             mapping, row = project_patch(source, target, surface, mask, roi,
-                                         registered=registered, locally_matched=local_ok)
+                                         registered=registered, locally_matched=local_ok,
+                                         canonical_visibility=vectors[..., index])
             row.update(independent_reprojection_p90_px=global_check["p90_px"],
                        independent_reprojection_matches=global_check["reprojectable"],
                        independent_reverse_p90_px=reverse_check["p90_px"],
@@ -470,9 +474,13 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         board([cells, details], case / filename)
     statuses = {row["state"] for row in rows}
     visible_count = sum(row["state"] == ViewState.VISIBLE_REGISTERED for row in rows)
-    p5_pass = statuses <= ({ViewState.VISIBLE_REGISTERED} | ABSENT) and all(
+    unresolved = int((vectors[mask] == Visibility.UNKNOWN).any(axis=-1).sum())
+    vector_path = case / "canonical-visibility.npz"
+    np.savez_compressed(vector_path, visibility=vectors)
+    p5_pass = unresolved == 0 and statuses <= ({ViewState.VISIBLE_REGISTERED} | ABSENT) and all(
         row["viewing_angle_deg"] < 90 for row in rows if row["state"] == ViewState.VISIBLE_REGISTERED)
     report.update(views=rows, registered_visible_views=visible_count,
+                  canonical_visibility_sha256=file_sha(vector_path), unresolved_canonical_pixels=unresolved,
                   verified_invisible_views=sum(row["state"] in ABSENT for row in rows),
                   validated_one_or_two_views=p5_pass and visible_count in (1, 2))
     report["off_center_visibility_screen"] = shallow_visibility_candidates(
