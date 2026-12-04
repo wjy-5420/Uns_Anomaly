@@ -1,0 +1,17 @@
+[model]
+source = "~/Uns_Anomaly/third_party/anomalyany"
+weights = "~/Uns_Anomaly/weights/stable-diffusion-v1-5"
+clip_weights = "~/Uns_Anomaly/weights/ViT-L-14.pt"
+variant = "fp16"
+
+[execution]
+threads = 4
+change_threshold = 2
+min_available_mib = 1400
+min_disk_mib = 1024
+resource_interval = 15
+storage = "reference"
+reload_each_job = false
+restore_attention = true
+
+# The crop, internal size and diffusion schedule come from the fixed R12 contract.
