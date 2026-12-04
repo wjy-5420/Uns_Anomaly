@@ -1,0 +1,17 @@
+{
+  "categories": 4,
+  "candidates": 8,
+  "transferred": 0,
+  "geometry_numerically_ready": 0,
+  "exclusive_rois": 0,
+  "shared_rois": 0,
+  "partial_shared_regression": 1,
+  "unknown_candidates": 8,
+  "new_anomalyany_calls": 0,
+  "new_real_images": 0,
+  "approved_dataset_packages": 0,
+  "new_mast3r_pairs": 4,
+  "reused_mast3r_pairs": 0,
+  "input_manifest_sha256": "c846d1a956bfeb94461a7a9d68abb46144ab7d7655180e52e3d1a9a0f37d9af5",
+  "mast3r_checkpoint_sha256": "0a615eb05fa9db654050aa655945ee5696e7c6c1b7f93f1ee8c37249010f6feb"
+}

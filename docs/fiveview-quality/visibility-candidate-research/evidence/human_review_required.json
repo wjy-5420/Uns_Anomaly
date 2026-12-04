@@ -1,0 +1,1070 @@
+{
+  "proposals": [
+    {
+      "candidate_id": "eraser-01",
+      "source_id": "eraser/OK/S0001/20231005101953",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "Registration, visibility or view direction not established in all views",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 0,
+            "occluded_samples": 0,
+            "out_of_view_samples": 3054,
+            "unknown_samples": 0
+          }
+        },
+        "C2": {
+          "visibility": "VISIBLE",
+          "registration": "REGISTERED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": null,
+            "occluded_samples": null,
+            "out_of_view_samples": null,
+            "unknown_samples": null
+          }
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 2063,
+            "occluded_samples": 0,
+            "out_of_view_samples": 0,
+            "unknown_samples": 991
+          }
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 0,
+            "occluded_samples": 0,
+            "out_of_view_samples": 0,
+            "unknown_samples": 3054
+          }
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 2596,
+            "occluded_samples": 0,
+            "out_of_view_samples": 0,
+            "unknown_samples": 458
+          }
+        }
+      },
+      "image_sha256": {
+        "C1": "4adb20c65497eb8141d195837bf33934e96b7f7d4b2247a2df902f3de7234b4c",
+        "C2": "47c2b7f0527cc3af21ad32ba50b7eaee8e7d594f717a227a103b0249dd4d0d86",
+        "C3": "ff1fde9e4a83250247b7d3e6fcddb3479acc6114436a4559594c5025bd3e8f93",
+        "C4": "0a0b56b6a771984f259b162857c88ef98d3368c9f10f291b1d721f7a274ecff9",
+        "C5": "ef81557c3e568659b47ab3f199e251b8c25a5156721a06847b2a30252421c502"
+      },
+      "candidate_geometry_sha256": "d2751c4fdab565f8a27ed66508acf3174cd44d41dab04c6c68e1da60ad149aa2",
+      "review_image_directory": "five_view_review/eraser-01",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "eraser-02",
+      "source_id": "eraser/OK/S0001/20231005101953",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "all NG→normal methods failed candidate transfer screening",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "4adb20c65497eb8141d195837bf33934e96b7f7d4b2247a2df902f3de7234b4c",
+        "C2": "47c2b7f0527cc3af21ad32ba50b7eaee8e7d594f717a227a103b0249dd4d0d86",
+        "C3": "ff1fde9e4a83250247b7d3e6fcddb3479acc6114436a4559594c5025bd3e8f93",
+        "C4": "0a0b56b6a771984f259b162857c88ef98d3368c9f10f291b1d721f7a274ecff9",
+        "C5": "ef81557c3e568659b47ab3f199e251b8c25a5156721a06847b2a30252421c502"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/eraser-02",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "mint-01",
+      "source_id": "mint/OK/S0002/20230908131600",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "cfe5851faeb797e2d01761ddb54a9cf8bb6d5fbc7039fc7b3f132c56d815fadc",
+        "C2": "3d97ec7503b18d92fd21a057767e1088ba34fd6e1a182338f43f9ad1006a56d5",
+        "C3": "dfc011f0a96e69cb2e05a651d7389b4ee5bc2b5bb194c0ff48e70e49afe19c95",
+        "C4": "3be58a388a1b71aa0cc83527208242da2855c2c9f5de17ab1441afe3b39df182",
+        "C5": "789a59f71dc00936043415c851f7ffd83bcdb75b992cc1b8bd9a264b877860a0"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/mint-01",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "mint-02",
+      "source_id": "mint/OK/S0002/20230908131600",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "all NG→normal methods failed candidate transfer screening",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "cfe5851faeb797e2d01761ddb54a9cf8bb6d5fbc7039fc7b3f132c56d815fadc",
+        "C2": "3d97ec7503b18d92fd21a057767e1088ba34fd6e1a182338f43f9ad1006a56d5",
+        "C3": "dfc011f0a96e69cb2e05a651d7389b4ee5bc2b5bb194c0ff48e70e49afe19c95",
+        "C4": "3be58a388a1b71aa0cc83527208242da2855c2c9f5de17ab1441afe3b39df182",
+        "C5": "789a59f71dc00936043415c851f7ffd83bcdb75b992cc1b8bd9a264b877860a0"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/mint-02",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "end_cap-01",
+      "source_id": "end_cap/OK/S0001/20231009173002",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+        "C2": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+        "C3": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+        "C4": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+        "C5": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/end_cap-01",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "end_cap-02",
+      "source_id": "end_cap/OK/S0001/20231009173002",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+        "C2": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+        "C3": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+        "C4": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+        "C5": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/end_cap-02",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "audiojack-01",
+      "source_id": "audiojack/OK/S0001/20231021130235",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "c3fe72a9ecf88dc56afad09e882032666828121387db4c9e9feaf9cbfcdb6a93",
+        "C2": "d71bf8c2a40ad2998c37dbae3ef0c051d08d398b99264b2101b6a5a0da03fce6",
+        "C3": "ad27ee878631ea7ebcc0e4aa244883fb026a2356391e3bbb7536b856912cd79f",
+        "C4": "6970df3dbb091285438d4e13237093cb846aaf65f50c9f0542ace50ab3387e31",
+        "C5": "e0d67446aa414f294c47dd4d195370c1dac8ab04e9864945d51c32230bd9bcf0"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/audiojack-01",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "audiojack-02",
+      "source_id": "audiojack/OK/S0001/20231021130235",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "Registration, visibility or view direction not established in all views",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 173,
+            "occluded_samples": 0,
+            "out_of_view_samples": 0,
+            "unknown_samples": 447
+          }
+        },
+        "C2": {
+          "visibility": "VISIBLE",
+          "registration": "REGISTERED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": null,
+            "occluded_samples": null,
+            "out_of_view_samples": null,
+            "unknown_samples": null
+          }
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 620,
+            "occluded_samples": 0,
+            "out_of_view_samples": 0,
+            "unknown_samples": 0
+          }
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 620,
+            "occluded_samples": 0,
+            "out_of_view_samples": 0,
+            "unknown_samples": 0
+          }
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 554,
+            "occluded_samples": 66,
+            "out_of_view_samples": 0,
+            "unknown_samples": 0
+          }
+        }
+      },
+      "image_sha256": {
+        "C1": "c3fe72a9ecf88dc56afad09e882032666828121387db4c9e9feaf9cbfcdb6a93",
+        "C2": "d71bf8c2a40ad2998c37dbae3ef0c051d08d398b99264b2101b6a5a0da03fce6",
+        "C3": "ad27ee878631ea7ebcc0e4aa244883fb026a2356391e3bbb7536b856912cd79f",
+        "C4": "6970df3dbb091285438d4e13237093cb846aaf65f50c9f0542ace50ab3387e31",
+        "C5": "e0d67446aa414f294c47dd4d195370c1dac8ab04e9864945d51c32230bd9bcf0"
+      },
+      "candidate_geometry_sha256": "eee0fab88e7d49f9379d6063ec92ee3e210680d0948d84e1e069e481bbbf7341",
+      "review_image_directory": "five_view_review/audiojack-02",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "woodstick-01",
+      "source_id": "woodstick/OK/S0001/20230925153625",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "b290937bc557663e965bdc10bd42ee65111be237bb8c6a8da4edbcd877c974f7",
+        "C2": "1ae367d6a079d4e537307483eed6a7873715d975ce45d9f9d4d3c646200feba5",
+        "C3": "c33075f6aac9feef6bfde7578cac7a18c911abe65b8a36ba8eb417cf830d8f2e",
+        "C4": "90e80cefde0a5a35a921ab6bfd7fc3aaa8066345a126f201a95bffff715d5b1f",
+        "C5": "520baf52d6b2a38c41be3658ac585bc759056ae3c15cf9ea68f2e3e2de8be5fd"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/woodstick-01",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "woodstick-02",
+      "source_id": "woodstick/OK/S0001/20230925153625",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "b290937bc557663e965bdc10bd42ee65111be237bb8c6a8da4edbcd877c974f7",
+        "C2": "1ae367d6a079d4e537307483eed6a7873715d975ce45d9f9d4d3c646200feba5",
+        "C3": "c33075f6aac9feef6bfde7578cac7a18c911abe65b8a36ba8eb417cf830d8f2e",
+        "C4": "90e80cefde0a5a35a921ab6bfd7fc3aaa8066345a126f201a95bffff715d5b1f",
+        "C5": "520baf52d6b2a38c41be3658ac585bc759056ae3c15cf9ea68f2e3e2de8be5fd"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/woodstick-02",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "usb_adaptor-01",
+      "source_id": "usb_adaptor/OK/S0001/20230923183216",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "7e1e7f7af21dc740269176af5a018ac3224cd008d9d993152b22a4011c41fe5f",
+        "C2": "5bff7cf221f14ca591c776f6c345563e0365916fb4426b36b7574bfaf441d33e",
+        "C3": "0af3a4e5e1c03ab7fd2c115d84140b08f642c386d9bed6aeeb3c9a29f9a4a2bf",
+        "C4": "afb92ad850428c9cf96435535725f862994f5243477ae4f4c9063a3101a34353",
+        "C5": "c4e040b710320b7c12417bbb527ac102e8e0555ce12f087db63b1bcf1a406017"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/usb_adaptor-01",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "usb_adaptor-02",
+      "source_id": "usb_adaptor/OK/S0001/20230923183216",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "NG patch outside candidate product support or empty",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "7e1e7f7af21dc740269176af5a018ac3224cd008d9d993152b22a4011c41fe5f",
+        "C2": "5bff7cf221f14ca591c776f6c345563e0365916fb4426b36b7574bfaf441d33e",
+        "C3": "0af3a4e5e1c03ab7fd2c115d84140b08f642c386d9bed6aeeb3c9a29f9a4a2bf",
+        "C4": "afb92ad850428c9cf96435535725f862994f5243477ae4f4c9063a3101a34353",
+        "C5": "c4e040b710320b7c12417bbb527ac102e8e0555ce12f087db63b1bcf1a406017"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/usb_adaptor-02",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "mounts-01",
+      "source_id": "mounts/OK/S0001/20231009090955",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "Registration, visibility or view direction not established in all views",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 793,
+            "occluded_samples": 0,
+            "out_of_view_samples": 0,
+            "unknown_samples": 71
+          }
+        },
+        "C2": {
+          "visibility": "VISIBLE",
+          "registration": "REGISTERED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": null,
+            "occluded_samples": null,
+            "out_of_view_samples": null,
+            "unknown_samples": null
+          }
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 0,
+            "occluded_samples": 864,
+            "out_of_view_samples": 0,
+            "unknown_samples": 0
+          }
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 0,
+            "occluded_samples": 864,
+            "out_of_view_samples": 0,
+            "unknown_samples": 0
+          }
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "REGISTRATION_FAILED",
+          "evidence_scope": "automatic numerical evidence",
+          "depth_counts": {
+            "visible_samples": 0,
+            "occluded_samples": 864,
+            "out_of_view_samples": 0,
+            "unknown_samples": 0
+          }
+        }
+      },
+      "image_sha256": {
+        "C1": "57a5a32acaaad113e40b51ad6d415eba23a6a3763891252f2bd9928077b7f098",
+        "C2": "f68fcb49b77e515a831ac848772c7ec6e75132727ae9cf17e8c6fa43dc6fc36d",
+        "C3": "d913494ef7afe10935d8d13fa041e3156153238d6aa604b2444ad5e24456f8fe",
+        "C4": "24949a0da9964503a8db6b6e19526d0b64247f685d230b46be92e8f2255bc55c",
+        "C5": "d4ac56a0bb6b6c5d5174340a8ee3c274b74c0208d5c94a7856211986d034080e"
+      },
+      "candidate_geometry_sha256": "bdd169516dde43efbeffe30448a6e8becd0c17aaeab5bc219e4cf7e0272724ce",
+      "review_image_directory": "five_view_review/mounts-01",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "mounts-02",
+      "source_id": "mounts/OK/S0001/20231009090955",
+      "reference_view": "C2",
+      "status": "BLOCKED",
+      "reason": "all NG→normal methods failed candidate transfer screening",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "57a5a32acaaad113e40b51ad6d415eba23a6a3763891252f2bd9928077b7f098",
+        "C2": "f68fcb49b77e515a831ac848772c7ec6e75132727ae9cf17e8c6fa43dc6fc36d",
+        "C3": "d913494ef7afe10935d8d13fa041e3156153238d6aa604b2444ad5e24456f8fe",
+        "C4": "24949a0da9964503a8db6b6e19526d0b64247f685d230b46be92e8f2255bc55c",
+        "C5": "d4ac56a0bb6b6c5d5174340a8ee3c274b74c0208d5c94a7856211986d034080e"
+      },
+      "candidate_geometry_sha256": null,
+      "review_image_directory": "five_view_review/mounts-02",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    },
+    {
+      "candidate_id": "endcap-historical-patch",
+      "source_id": "end_cap/OK/S0001/20231009173002",
+      "reference_view": "C2",
+      "status": "REVIEW_REQUIRED",
+      "reason": "Independently reviewed C2–C4 pair only; C1/C3/C5 need new evidence",
+      "views": {
+        "C1": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C2": {
+          "visibility": "VISIBLE",
+          "registration": "REGISTERED",
+          "evidence_scope": "historical independently reviewed C2–C4 pair only"
+        },
+        "C3": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        },
+        "C4": {
+          "visibility": "VISIBLE",
+          "registration": "REGISTERED",
+          "evidence_scope": "historical independently reviewed C2–C4 pair only"
+        },
+        "C5": {
+          "visibility": "UNKNOWN",
+          "registration": "UNKNOWN",
+          "evidence_scope": "upstream transfer or reconstruction blocked"
+        }
+      },
+      "image_sha256": {
+        "C1": "c709c6cb7d5d3992e597208ff73703848f4695099f7139f154d28e9972cdcb5c",
+        "C2": "67e2c30729de907fe7aa645ea197a8802cc500eef9f713bc4fea000ad5241eec",
+        "C3": "799101bc56f7f8ec0d437baa286ba0ce157b252e41fc6ff23cf0299b5d6d7966",
+        "C4": "85f8a07141319a107a78d8c7c6975ec3a04b1f811f1dcc91cf6ccaefa0ae2180",
+        "C5": "ff0f64d5f3b5c69c7d4eb689f0224fd9678e04de06e14fab7caca9eab81a98be"
+      },
+      "candidate_geometry_sha256": "4f04177f3df16adbfa136ef94f00df1356eb1285fb725017328b3f12401704b7",
+      "review_image_directory": "five_view_review/endcap-historical-patch",
+      "image_sizes": {
+        "C1": [
+          1024,
+          1024
+        ],
+        "C2": [
+          1024,
+          1024
+        ],
+        "C3": [
+          1024,
+          1024
+        ],
+        "C4": [
+          1024,
+          1024
+        ],
+        "C5": [
+          1024,
+          1024
+        ]
+      }
+    }
+  ],
+  "automatic_landmarks_are_human_reviewed": false
+}

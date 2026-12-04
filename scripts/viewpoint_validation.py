@@ -21,6 +21,7 @@ from fiveview.scratch import narrow_scratch_guide, scratch_calibration
 from fiveview.shared_patch import ViewState
 from fiveview.surface import validate_surface_edit
 from fiveview.types import Camera, Correspondence, VIEWS
+from fiveview.visibility import Visibility
 from fiveview.viewpoint import (
     MIN_CONFIDENCE, camera_pose, defect_shape, fit_surface, forward_samples, project_patch,
 )
@@ -312,7 +313,7 @@ def shallow_visibility_candidates(source, cameras, roi, primary, evidence, refer
 
 
 def run_case(case, product, images, baseline, code, center_override=None, model_cache=None, calibration=None,
-             reference=ANCHOR):
+             reference=ANCHOR, mask_override=None):
     cameras, pairs, provenance = cache_for_case(model_cache or case, product, baseline, reference)
     report = {"source_id": product.source_id, "defect_code": code, "anchor_view": reference,
               "image_sha256": {c.view: file_sha(c.image) for c in product.captures},
@@ -338,9 +339,26 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         anchor_center = center_override
         if anchor_center is None and signed_roi and reference == ANCHOR:
             anchor_center = np.array([813., 482.])
-        center, curve, mask = anchor_patch(rois[ai], anchor_center)
-        source = cameras[reference]
         radius = 26
+        if mask_override is None:
+            center, curve, mask = anchor_patch(rois[ai], anchor_center)
+        else:
+            if (mask_override.shape != rois[ai].shape or mask_override.dtype != bool or mask_override.sum() < 8
+                    or (mask_override & ~rois[ai]).any()):
+                raise ValueError("Transferred candidate must lie inside the original-grid surface ROI")
+            if product.item == "eraser" and code == "HS" and calibration is not None:
+                raise ValueError("E13 needs its own calibration-bound mask around the transferred center")
+            mask = mask_override
+            # Sample the long axis of the transferred shape for the line diagnostic.
+            y, x = np.nonzero(mask)
+            coords = np.c_[x, y].astype(float)
+            center = coords.mean(axis=0)
+            radius = max(radius, float(np.linalg.norm(coords - center, axis=1).max()))
+            _, axes = np.linalg.eigh(np.cov(coords.T))
+            along = coords @ axes[:, 1]
+            curve = np.array([section.mean(axis=0)
+                              for section in np.array_split(coords[np.argsort(along)], 7)])
+        source = cameras[reference]
         if product.item == "eraser" and code == "HS" and calibration is not None:
             typical, cap = scratch_calibration(json.loads(calibration.read_text())["reference"])
             y, x = np.ogrid[:mask.shape[0], :mask.shape[1]]
@@ -373,10 +391,12 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         colored_pairs(images, rois[ai], pairs, rois, center, case / "correspondence_pairs.jpg", reference)
         report["stages"]["P1"] = "diagnostic_artifacts_written"
     evaluated_cameras = dict(cameras)
+    vectors = np.zeros((*mask.shape, len(VIEWS)), dtype=np.uint8)
     for index, (view, image, roi) in enumerate(zip(VIEWS, images, rois, strict=True)):
         target = cameras[view]
         yy, xx = np.indices(mask.shape)
         if index == ai:
+            vectors[..., index][mask] = Visibility.VISIBLE
             mapping = np.full((*mask.shape, 2), -1, np.int32)
             mapping[mask] = np.c_[xx[mask], yy[mask]]
             row = {"state": str(ViewState.VISIBLE_REGISTERED), "area_ratio": 1., "roi_intrusion_px": 0,
@@ -410,7 +430,8 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
             registered = support_ok(global_check, 16, 12.) and support_ok(reverse_check, 16, 12.)
             local_ok = support_ok(dense_check, 12, 8.) and support_ok(local_check, 3, 6.)
             mapping, row = project_patch(source, target, surface, mask, roi,
-                                         registered=registered, locally_matched=local_ok)
+                                         registered=registered, locally_matched=local_ok,
+                                         canonical_visibility=vectors[..., index])
             row.update(independent_reprojection_p90_px=global_check["p90_px"],
                        independent_reprojection_matches=global_check["reprojectable"],
                        independent_reverse_p90_px=reverse_check["p90_px"],
@@ -457,6 +478,8 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         if row.get("pose_refinement_accepted"):
             row["evaluated_extrinsic"] = target.extrinsic.tolist()
         png(case / view / "projected-mask.png", target_mask.astype(np.uint8) * 255)
+        if center_override is not None or mask_override is not None:
+            png(case / view / "diagnostic-forward-mask.png", candidate * 255)
         png(case / view / "roi.png", roi.astype(np.uint8) * 255)
         np.savez_compressed(case / view / "canonical-map.npz", anchor_xy=mapping)
         row["mapping_sha256"] = file_sha(case / view / "canonical-map.npz")
@@ -470,9 +493,13 @@ def run_case(case, product, images, baseline, code, center_override=None, model_
         board([cells, details], case / filename)
     statuses = {row["state"] for row in rows}
     visible_count = sum(row["state"] == ViewState.VISIBLE_REGISTERED for row in rows)
-    p5_pass = statuses <= ({ViewState.VISIBLE_REGISTERED} | ABSENT) and all(
+    unresolved = int((vectors[mask] == Visibility.UNKNOWN).any(axis=-1).sum())
+    vector_path = case / "canonical-visibility.npz"
+    np.savez_compressed(vector_path, visibility=vectors)
+    p5_pass = unresolved == 0 and statuses <= ({ViewState.VISIBLE_REGISTERED} | ABSENT) and all(
         row["viewing_angle_deg"] < 90 for row in rows if row["state"] == ViewState.VISIBLE_REGISTERED)
     report.update(views=rows, registered_visible_views=visible_count,
+                  canonical_visibility_sha256=file_sha(vector_path), unresolved_canonical_pixels=unresolved,
                   verified_invisible_views=sum(row["state"] in ABSENT for row in rows),
                   validated_one_or_two_views=p5_pass and visible_count in (1, 2))
     report["off_center_visibility_screen"] = shallow_visibility_candidates(

@@ -1,0 +1,82 @@
+{
+  "files": {
+    ".jpg": 151050,
+    ".png": 51329
+  },
+  "capture_groups": 30210,
+  "categories": 30,
+  "states": {
+    "NG_ANNOTATED": 51295,
+    "UNKNOWN_ANNOTATION": 26915,
+    "OK_VERIFIED": 72840
+  },
+  "complete_patterns": {
+    "00001": 0,
+    "00010": 0,
+    "00011": 0,
+    "00100": 0,
+    "00101": 0,
+    "00110": 0,
+    "00111": 0,
+    "01000": 0,
+    "01001": 0,
+    "01010": 0,
+    "01011": 0,
+    "01100": 0,
+    "01101": 0,
+    "01110": 0,
+    "01111": 0,
+    "10000": 0,
+    "10001": 0,
+    "10010": 0,
+    "10011": 0,
+    "10100": 0,
+    "10101": 0,
+    "10110": 0,
+    "10111": 0,
+    "11000": 0,
+    "11001": 0,
+    "11010": 0,
+    "11011": 0,
+    "11100": 0,
+    "11101": 0,
+    "11110": 0,
+    "11111": 5976
+  },
+  "positive_counts": [
+    {
+      "known_positive_views": 0,
+      "has_unknown": true,
+      "captures": 1
+    },
+    {
+      "known_positive_views": 1,
+      "has_unknown": true,
+      "captures": 3472
+    },
+    {
+      "known_positive_views": 2,
+      "has_unknown": true,
+      "captures": 2699
+    },
+    {
+      "known_positive_views": 3,
+      "has_unknown": true,
+      "captures": 1431
+    },
+    {
+      "known_positive_views": 4,
+      "has_unknown": true,
+      "captures": 2063
+    },
+    {
+      "known_positive_views": 5,
+      "has_unknown": false,
+      "captures": 5976
+    }
+  ],
+  "input_manifest_sha256": "c846d1a956bfeb94461a7a9d68abb46144ab7d7655180e52e3d1a9a0f37d9af5",
+  "revalidated": "live path inventory and capture identities",
+  "mask_pixel_measurements": "reused prior full scan; bytes were not redecoded",
+  "generation_priors_approved": false
+}

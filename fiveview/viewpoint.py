@@ -129,7 +129,8 @@ def dense_mapping(anchor, target, surface, source_mask, target_roi, uv, expected
     return mapping, outside_roi
 
 
-def project_patch(anchor, target, surface, source_mask, target_roi, *, registered, locally_matched):
+def project_patch(anchor, target, surface, source_mask, target_roi, *, registered, locally_matched,
+                  canonical_visibility=None):
     """Keep camera/registration uncertainty distinct from a physically absent defect."""
     y, x = np.nonzero(source_mask)
     xy = np.c_[x, y]
@@ -176,6 +177,28 @@ def project_patch(anchor, target, surface, source_mask, target_roi, *, registere
     metrics["area_ratio"] = metrics["area_px"] / len(x)
     if state != ViewState.VISIBLE_REGISTERED:
         mapping.fill(-1)
+    if canonical_visibility is not None:
+        from .visibility import Visibility
+
+        if canonical_visibility.shape != source_mask.shape or canonical_visibility.dtype != np.uint8:
+            raise ValueError("Canonical visibility must be an anchor-sized uint8 raster")
+        canonical_visibility.fill(Visibility.UNKNOWN)
+        if state in {ViewState.VISIBLE_REGISTERED, ViewState.OCCLUDED_VERIFIED, ViewState.OUT_OF_VIEW_VERIFIED}:
+            canonical_visibility[y[occluded], x[occluded]] = Visibility.OCCLUDED_VERIFIED
+            canonical_visibility[y[outside], x[outside]] = Visibility.OUT_OF_VIEW_VERIFIED
+        if state == ViewState.VISIBLE_REGISTERED:
+            # Every certified visible canonical pixel needs an inverse-mapped target pixel.
+            eligible = np.zeros_like(source_mask)
+            eligible[y[visible], x[visible]] = True
+            active = mapping[..., 0] >= 0
+            sx, sy = mapping[active].T
+            drop = active.copy()
+            drop[active] = ~eligible[sy, sx]
+            mapping[drop] = -1
+            sx, sy = mapping[mapping[..., 0] >= 0].T
+            canonical_visibility[sy, sx] = Visibility.VISIBLE
+            metrics.update(defect_shape(mapping[..., 0] >= 0))
+            metrics["area_ratio"] = metrics["area_px"] / len(x)
     return mapping, metrics
 
 
