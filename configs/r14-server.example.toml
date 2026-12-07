@@ -1,0 +1,12 @@
+root = "../outputs/r14-server"
+dataset = "~/MV/dataset"
+model = "../outputs/r14-pinned-model.json"
+prompts = "./r13-prompts.toml"
+
+[queue]
+heartbeat_seconds = 10
+lease_seconds = 120
+max_attempts = 4
+max_source = 3
+max_capture = 1
+max_target = 1

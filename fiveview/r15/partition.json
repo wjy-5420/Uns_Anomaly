@@ -1,0 +1,5 @@
+{
+  "1": ["audiojack", "bottle_cap", "button_battery", "end_cap", "eraser", "fire_hood", "mint", "usb", "usb_adaptor", "vcpill"],
+  "2": ["mounts", "pcb", "phone_battery", "plastic_nut", "plastic_plug", "porcelain_doll", "regulator", "rolled_strip_base", "sim_card_set", "woodstick"],
+  "3": ["switch", "tape", "terminalblock", "toothbrush", "toy", "toy_brick", "transistor1", "u_block", "wooden_beads", "zipper"]
+}
