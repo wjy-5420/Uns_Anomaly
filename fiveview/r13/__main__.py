@@ -212,6 +212,9 @@ def process_job(store, row, job, args, editor, event, execution):
         budget_start = attempts
         emit('MISSING_COMMITTED_OUTPUT')
     while attempts - budget_start < 1 + args.max_retries:
+        before_attempt = getattr(args, 'before_attempt', None)
+        if before_attempt and (blocked := before_attempt()):
+            return blocked
         sample = resource_sample(args.output)
         if not resource_allowed(sample, execution):
             emit('RESOURCE_BLOCKED', **sample)

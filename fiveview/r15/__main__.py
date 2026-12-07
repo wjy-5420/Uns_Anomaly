@@ -32,12 +32,15 @@ def absolute(value):
     return Path(value).expanduser().resolve()
 
 
-def write_config(path, model, execution):
+def write_config(path, model, execution, *, local=None):
     # JSON string escaping is compatible with TOML basic strings for these paths.
     lines = ['[model]']
     lines.extend(f'{k} = {json.dumps(str(v), ensure_ascii=False)}' for k, v in model.items())
     lines.append('\n[execution]')
     lines.extend(f'{k} = {json.dumps(v)}' for k, v in execution.items())
+    if local:
+        lines.append('\n[local]')
+        lines.extend(f'{k} = {json.dumps(str(v), ensure_ascii=False)}' for k, v in local.items())
     path.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive creation: never replace a team's existing configuration.
     with path.open('x', encoding='utf-8') as stream:
@@ -45,6 +48,15 @@ def write_config(path, model, execution):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    legacy_options = any(arg.split('=')[0] in ('--dataset', '--output', '--pin') for arg in argv)
+    legacy = argv and ((argv[0] == 'diagnose' and legacy_options) or
+                       (argv[0] == 'configure' and not any(
+                           arg.split('=')[0] in ('--worker-id', '--campaign') for arg in argv)
+                           and '--help' not in argv))
+    if not legacy:
+        from .local_cli import main as local_main
+        return local_main(argv)
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
     for command in ('configure', 'diagnose'):

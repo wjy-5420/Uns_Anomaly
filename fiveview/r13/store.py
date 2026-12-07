@@ -93,7 +93,7 @@ def sha_fields(folder):
     return {p.name: file_sha(p) for p in sorted(folder.iterdir()) if p.name != 'result.json'}
 
 
-def audit_folder(folder, job, prepared, identity, result=None):
+def audit_folder(folder, job, prepared, identity, result=None, *, transport=False):
     result = read_json(folder / 'result.json') if result is None else result
     gid = identity['generation_id']
     require(result['schema_version'] == SCHEMA and result['identity'] == identity
@@ -105,7 +105,10 @@ def audit_folder(folder, job, prepared, identity, result=None):
     files = {'generated.png', 'guidance_mask.png', 'changed_mask.png', 'comparison.png'}
     if identity['storage'] == 'copy':
         files.update(f'{v}.jpg' for v in VIEWS if v != job['target_view'])
-    require(set(result['files']) == files and sha_fields(folder) == result['files']
+    hashes = dict(result['files'])
+    if transport:
+        hashes.pop('comparison.png', None)
+    require(set(result['files']) == files and sha_fields(folder) == hashes
             and result['output_image_sha256'] == result['files']['generated.png'], 'Result file SHA-256 mismatch')
     edited = raster(folder / 'generated.png')
     changed, metrics = pixels(prepared.original, edited, prepared.mask, identity['threshold'])

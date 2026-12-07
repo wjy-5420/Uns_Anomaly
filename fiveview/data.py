@@ -22,15 +22,19 @@ RESOLVED_CODES = {
 }
 
 
-def inventory(root: Path):
+def inventory(root: Path, *, categories=None, normal_only=False):
     if not root.is_dir():
         raise ValueError(f"Invalid Real-IAD root: {root}")
     grouped = defaultdict(lambda: defaultdict(list))
     source_types = defaultdict(set)
     errors = Counter()
     resolutions = Counter()
-    for folder, _, filenames in os.walk(root):
+    for folder, directories, filenames in os.walk(root):
         relative = Path(folder).relative_to(root).parts
+        if not relative and categories is not None:
+            directories[:] = [name for name in directories if name in categories]
+        if normal_only and 'NG' in directories:
+            directories.remove('NG')
         names = set(filenames)
         for name in filenames:
             if not name.lower().endswith(".jpg"):
@@ -41,6 +45,8 @@ def inventory(root: Path):
                 continue
             item, serial, status, code, view, stamp = match.groups()
             code = code or "OK"
+            if normal_only and code != "OK":
+                continue
             tree = relative[1:] if relative[:2] == (item, item) else relative
             serial_folder = tree[-1] if tree else ""
             same_serial = (serial_folder.startswith("S") and serial_folder[1:].isdigit()
